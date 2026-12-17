@@ -12,14 +12,14 @@
       tt_stock_check: 'Stock and rate check', tt_notebook_lookup: 'Shortage notebook', tt_status_read: 'Ordering status', tt_request_check: 'Request check',
       tt_chat_read: 'WhatsApp read in Chrome', tt_question: 'Eplus question', tt_owner_review: 'Review', tt_wa_send: 'WhatsApp message', doneTag: 'done',
       sending: 'Sending to the laptop…', applying: 'The laptop is doing it…', actFailed: 'Not done', laptopOn: 'Laptop connected', laptopOff: 'Laptop not connected: answers wait until it is back',
-      workerOff: 'Laptop connected, answers not linked yet', handoff: 'Assistant: review and do it', moneyNote: 'Money card', confirmSendRun: 'This run sends WhatsApp messages. Start it?', chatEmpty: 'No messages yet. Ask about tasks, orders or suppliers.', aiTaskState: 'Task', eplusEmpty: 'No messages yet. Write to the Eplus session as if you were at the laptop.', itItems: 'Items', itStock: 'Stock', itRate: 'Rate', itInNb: 'in the notebook', itNotInNb: 'not in the notebook', itOrdered: 'Ordered tonight', itAsk: 'Ask the Eplus session', itNever: 'Never order again', itRecheck: 'Check again', itNeverMsg: 'Add {name} to the never-order list. My decision.' },
+      workerOff: 'Laptop connected, answers not linked yet', handoff: 'Assistant: review and do it', moneyNote: 'Money card', confirmSendRun: 'This run sends WhatsApp messages. Start it?', chatEmpty: 'No messages yet. Ask about tasks, orders or suppliers.', aiTaskState: 'Task', eplusEmpty: 'No messages yet. Write to the Eplus session as if you were at the laptop.', itItems: 'Items', itStock: 'Stock', itRate: 'Rate', itInNb: 'in the notebook', itNotInNb: 'not in the notebook', itOrdered: 'Ordered tonight', itAsk: 'Ask the Eplus session', itNever: 'Never order again', itRecheck: 'Check again', itNeverMsg: 'Add {name} to the never-order list. My decision.', teamMsg: 'My message to the team (optional): sent exactly as written' },
     ar: { testNote: 'نسخة تجربة. الردود هنا بتتنفذ على اللابتوب بالتطبيق الحالي.', laptopSync: 'مزامنة اللابتوب', notYetSync: 'لسه', syncOld: 'متأخرة',
       notInTest: 'لسه مش موجودة في نسخة التجربة.', signIn: 'دخول', email: 'الإيميل', password: 'كلمة السر', signOut: 'خروج', latestTasks: 'آخر المهام',
       moneyOnly: 'فلوس: للعرض بس', options: 'الاختيارات', taskOpen: 'مفتوحة', invLines: 'سطر',
       tt_stock_check: 'فحص رصيد ومعدل', tt_notebook_lookup: 'كشكول النواقص', tt_status_read: 'حالة الطلبيات', tt_request_check: 'فحص طلب',
       tt_chat_read: 'قراءة واتساب في كروم', tt_question: 'سؤال من Eplus', tt_owner_review: 'مراجعة', tt_wa_send: 'رسالة واتساب', doneTag: 'خلص',
       sending: 'بيتبعت للابتوب…', applying: 'اللابتوب بينفذ…', actFailed: 'ما اتنفذش', laptopOn: 'اللابتوب متصل', laptopOff: 'اللابتوب مش متصل: الردود هتستنى لحد ما يرجع',
-      workerOff: 'اللابتوب متصل، بس الردود لسه مش مربوطة', handoff: 'المساعد يراجعها وينفذ', moneyNote: 'كارت فلوس', confirmSendRun: 'التشغيل ده بيبعت رسايل واتساب. أبدأ؟', chatEmpty: 'لسه مفيش رسائل. اسأل عن المهام أو الطلبيات أو الموردين.', aiTaskState: 'المهمة', eplusEmpty: 'لسه مفيش رسائل. اكتب لجلسة EPlus كأنك على اللابتوب.', itItems: 'الأصناف', itStock: 'الرصيد', itRate: 'المعدل', itInNb: 'في الكشكول', itNotInNb: 'مش في الكشكول', itOrdered: 'اتطلب الليلة', itAsk: 'اسأل جلسة EPlus', itNever: 'متطلبش تاني', itRecheck: 'افحص تاني', itNeverMsg: 'ضيف {name} لقايمة متطلبش تاني — قراري' },
+      workerOff: 'اللابتوب متصل، بس الردود لسه مش مربوطة', handoff: 'المساعد يراجعها وينفذ', moneyNote: 'كارت فلوس', confirmSendRun: 'التشغيل ده بيبعت رسايل واتساب. أبدأ؟', chatEmpty: 'لسه مفيش رسائل. اسأل عن المهام أو الطلبيات أو الموردين.', aiTaskState: 'المهمة', eplusEmpty: 'لسه مفيش رسائل. اكتب لجلسة EPlus كأنك على اللابتوب.', itItems: 'الأصناف', itStock: 'الرصيد', itRate: 'المعدل', itInNb: 'في الكشكول', itNotInNb: 'مش في الكشكول', itOrdered: 'اتطلب الليلة', itAsk: 'اسأل جلسة EPlus', itNever: 'متطلبش تاني', itRecheck: 'افحص تاني', itNeverMsg: 'ضيف {name} لقايمة متطلبش تاني — قراري', teamMsg: 'رسالتي للفريق (اختياري): تتبعت زي ما هي' },
   };
   let lang = localStorage.getItem('lang') || 'ar';
   const t = (k) => (X[lang] && X[lang][k]) || (L[lang] && L[lang][k]) || X.en[k] || (L.en && L.en[k]) || k;
@@ -115,7 +115,7 @@
     const add = (btn) => {
       const v = String(qty.value || '').trim(); if (!/^[0-9]{1,4}(\.[0-9]{1,2})?$/.test(v) || Number(v) <= 0) { qty.focus(); return; }
       let next = false; if (retry) { if (!confirm(nl(t('orderDoneQ')))) return; next = true; }
-      const pl = { task: tn, i, qty: v }; if (note.value.trim()) pl.note = note.value.trim(); if (ack) pl.ack = ack.on(); if (next) pl.nextNight = true;
+      const pl = { task: tn, i, qty: v }; if (note.value.trim()) pl.note = note.value.trim(); if (ack) Object.assign(pl, ack.pl()); if (next) pl.nextNight = true;
       delete view.dataset.dirty; sendCmd('item_add', pl, out, btn);
     };
     const facts2 = [it.orderedTonight && it.orderedTonight !== false ? t('itOrdered') + ': ' + it.orderedTonight : null, it.verdict, it.note].filter(Boolean);
@@ -169,7 +169,15 @@
     const rows = await q(sb.from('card_action').select('id,card_id,verb,state,error,created_at').gte('created_at', since).order('id', { ascending: true }));
     recentActs = {}; rows.forEach((a) => { recentActs[a.card_id] = a; });
   };
-  const ackBox = () => { const cb = h('input', { type: 'checkbox', checked: true }); return { el: h('label', { class: 'check small ack' }, cb, t('ackTeam')), on: () => cb.checked }; };
+  // v10: an optional box for his own words; with text, the team gets exactly that (through the Eplus chat) instead of the standard reply
+  const ackBox = () => {
+    const cb = h('input', { type: 'checkbox', checked: true });
+    const tx = h('textarea', { class: 'teammsg', dir: 'auto', rows: '2', maxlength: '500', placeholder: t('teamMsg'), 'aria-label': t('teamMsg') });
+    tx.addEventListener('input', () => { view.dataset.dirty = '1'; });
+    cb.addEventListener('change', () => tx.classList.toggle('hidden', !cb.checked));
+    return { el: h('div', { class: 'ackwrap' }, h('label', { class: 'check small ack' }, cb, t('ackTeam')), tx), on: () => cb.checked,
+      pl: () => { const o = { ack: cb.checked }; const v = tx.value.trim(); if (cb.checked && v) o.teamText = v; return o; } };
+  };
   const allListed = (names, on) => { const same = arr(on).filter((m) => m.match === 'same').map((m) => m.item); return names.length > 0 && names.every((n) => same.includes(n)); };
   const nl = (s) => String(s || '').replace(/\\n/g, '\n');
   async function act(c, verb, payload, btn, out) {
@@ -184,7 +192,7 @@
     if (c.state === 'answered') return h('div', { class: 'small muted' }, t('applying'));
     if (last && last.state === 'failed') { out.className = 'small bad'; out.textContent = t('actFailed') + ': ' + (last.error === 'orderDone' ? nl(t('orderDoneQ')).split('\n')[0] : (last.error || '')); }
     const b = (label, cls, fn) => h('button', { class: cls, type: 'button', onclick: (e) => fn(e.target) }, label);
-    const dismissBtn = (label, ack) => b(t(label), 'quiet', (el) => act(c, 'dismiss', { ack: ack ? ack.on() : false }, el, out));
+    const dismissBtn = (label, ack) => b(t(label), 'quiet', (el) => act(c, 'dismiss', ack ? ack.pl() : { ack: false }, el, out));
     if (k === 'question') {
       const tb = h('input', { dir: 'auto', maxlength: '300', placeholder: t('yourAnswer'), 'aria-label': t('yourAnswer') });
       const send = (ans, el) => { if (ans) act(c, 'answer', { answer: ans }, el, out); };
@@ -221,7 +229,7 @@
         const picks = boxes.filter((y) => y.cb.checked).map((y) => ({ i: y.i, qty: y.qv.value.trim(), note: y.nt.value.trim() || undefined }));
         if (!picks.length) return;
         if (picks.some((p) => !p.qty && (res[p.i].suggested === null || res[p.i].suggested === undefined))) { out.textContent = t('qtyNeeded'); return; }
-        const pl = { picks, ack: ack ? ack.on() : false }; if (nextNight) pl.nextNight = true;
+        const pl = { picks, ...(ack ? ack.pl() : { ack: false }) }; if (nextNight) pl.nextNight = true;
         act(c, 'add_tonight', pl, el, out);
       };
       const retry = last && last.state === 'failed' && last.error === 'orderDone';
@@ -231,8 +239,8 @@
     }
     if (k === 'dontorder') {
       const ack = ackBox();
-      return [ack.el, h('div', { class: 'actions' }, b(t('keepOrdering'), 'quiet', (el) => act(c, 'keep', { ack: ack.on() }, el, out)),
-        b(t('neverOrder'), 'primary', (el) => act(c, 'never', { ack: ack.on() }, el, out))), out];
+      return [ack.el, h('div', { class: 'actions' }, b(t('keepOrdering'), 'quiet', (el) => act(c, 'keep', ack.pl(), el, out)),
+        b(t('neverOrder'), 'primary', (el) => act(c, 'never', ack.pl(), el, out))), out];
     }
     if (k === 'invoices') {
       const rows = arr(x.finished).map((it) => {
