@@ -269,7 +269,7 @@ button.linkbtn { background: transparent; color: var(--accent); min-height: 36px
 .card.q.focus { box-shadow: 0 0 0 2.5px var(--accent), var(--shadow); }
 
 /* Decide: the owner's note for EPlus under a ticked item (owner 29/11) */
-.rline .rnote { margin-top: 8px; min-height: 38px; font-size: 14px; padding: 8px 10px; }
+.rline .rnote { margin-top: 8px; min-height: 64px; font-size: 14px; padding: 8px 10px; }
 
 /* Orders: tap the suppliers in tonight's order, numbered in the order tapped (owner 29/11) */
 .seqchips { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 10px; }

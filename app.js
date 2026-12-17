@@ -106,9 +106,9 @@
       it.inNotebook === true ? t('itInNb') : it.inNotebook === false ? t('itNotInNb') : (it.inNotebook ? String(it.inNotebook) : null)].filter(Boolean).join(' · ');
     const out = h('div', { class: 'small' });
     const qty = h('input', { type: 'number', min: '1', max: '1000', step: '1', inputmode: 'numeric', class: 'qty', value: String(it.suggestedQty || it.qty || ''), 'aria-label': t('qty') });
-    const note = h('input', { dir: 'auto', maxlength: '200', placeholder: t('noteForEplus'), 'aria-label': t('noteForEplus') });
+    const note = h('textarea', { class: 'teammsg', rows: '3', dir: 'auto', maxlength: '200', placeholder: t('noteForEplus'), 'aria-label': t('noteForEplus') });
     [qty, note].forEach((el) => el.addEventListener('input', () => { view.dataset.dirty = '1'; }));
-    const ack = task.from_team ? ackBox() : null;
+    const ack = task.from_team ? ackBox(false) : null;
     const last = arr(cmds).find((c) => c.verb === 'item_add' && c.payload && c.payload.task === tn && Number(c.payload.i) === i);
     const retry = last && last.state === 'failed' && last.error === 'orderDone';
     const lastLine = last ? h('div', { class: 'small ' + (last.state === 'failed' ? 'bad' : 'muted'), dir: 'auto' }, last.state === 'failed' ? t('actFailed') + ': ' + (last.error === 'orderDone' ? nl(t('orderDoneQ')).split('\n')[0] : (last.error || '')) : last.state === 'done' ? t('doneTag') : t('applying')) : null;
@@ -170,13 +170,13 @@
     recentActs = {}; rows.forEach((a) => { recentActs[a.card_id] = a; });
   };
   // v10: an optional box for his own words; with text, the team gets exactly that (through the Eplus chat) instead of the standard reply
-  const ackBox = () => {
+  const ackBox = (withText = true) => {
     const cb = h('input', { type: 'checkbox', checked: true });
-    const tx = h('textarea', { class: 'teammsg', dir: 'auto', rows: '2', maxlength: '500', placeholder: t('teamMsg'), 'aria-label': t('teamMsg') });
+    const tx = h('textarea', { class: 'teammsg' + (withText ? '' : ' hidden'), dir: 'auto', rows: '2', maxlength: '500', placeholder: t('teamMsg'), 'aria-label': t('teamMsg') });
     tx.addEventListener('input', () => { view.dataset.dirty = '1'; });
-    cb.addEventListener('change', () => tx.classList.toggle('hidden', !cb.checked));
+    cb.addEventListener('change', () => tx.classList.toggle('hidden', !withText || !cb.checked));
     return { el: h('div', { class: 'ackwrap' }, h('label', { class: 'check small ack' }, cb, t('ackTeam')), tx), on: () => cb.checked,
-      pl: () => { const o = { ack: cb.checked }; const v = tx.value.trim(); if (cb.checked && v) o.teamText = v; return o; } };
+      pl: () => { const o = { ack: cb.checked }; const v = tx.value.trim(); if (withText && cb.checked && v) o.teamText = v; return o; } };
   };
   const allListed = (names, on) => { const same = arr(on).filter((m) => m.match === 'same').map((m) => m.item); return names.length > 0 && names.every((n) => same.includes(n)); };
   const nl = (s) => String(s || '').replace(/\\n/g, '\n');
@@ -210,13 +210,13 @@
         b(t('checkEplusShort'), 'primary', (el) => act(c, 'check', {}, el, out))), out];
     }
     if (k === 'check') {
-      const ck = x.check || {}, res = arr(ck.result).map((it) => ({ ...it, suggested: it.suggested ?? it.suggestedQty })), added = arr(ck.added).map(Number), structured = ck.structured !== false, ack = ck.messageId ? ackBox() : null;
+      const ck = x.check || {}, res = arr(ck.result).map((it) => ({ ...it, suggested: it.suggested ?? it.suggestedQty })), added = arr(ck.added).map(Number), structured = ck.structured !== false, ack = ck.messageId ? ackBox(false) : null;
       const boxes = [];
       const rows = res.map((it, i) => {
         if (added.includes(i)) return null;
         const qv = h('input', { class: 'qty', inputmode: 'numeric', value: it.suggested === null || it.suggested === undefined ? '' : String(it.suggested), 'aria-label': t('qty') });
         const cb = h('input', { type: 'checkbox', checked: Number(it.suggested) > 0 });
-        const nt = h('input', { class: 'rnote' + (cb.checked ? '' : ' hidden'), dir: 'auto', maxlength: '200', placeholder: t('noteForEplus'), 'aria-label': t('noteForEplus') });
+        const nt = h('textarea', { rows: '3', class: 'rnote teammsg' + (cb.checked ? '' : ' hidden'), dir: 'auto', maxlength: '200', placeholder: t('noteForEplus'), 'aria-label': t('noteForEplus') });
         cb.addEventListener('change', () => nt.classList.toggle('hidden', !cb.checked));
         if (!structured) qv.addEventListener('input', () => { cb.checked = !!qv.value.trim(); nt.classList.toggle('hidden', !cb.checked); });
         boxes.push({ i, cb, qv, nt });
