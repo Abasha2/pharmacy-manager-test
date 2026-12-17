@@ -297,3 +297,4 @@ button.swipedel { position: absolute; top: 0; bottom: 0; right: 0; width: 96px; 
 /* v8: the AI | Eplus switch stays under the sticky header while the chat scrolls */
 .seg { position: sticky; top: var(--toph, 56px); z-index: 4; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
 .teammsg { width: 100%; margin-top: 6px; } .ackwrap { margin: 4px 0; }
+.asksup { margin-top: 8px; padding: 8px; border: 1px solid var(--line); border-radius: 12px; } .asksup select { margin-inline-start: 8px; }
