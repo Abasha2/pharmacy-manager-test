@@ -13,7 +13,7 @@
 <div id="status">Not signed in</div>
 <form id="login"><input id="email" type="email" placeholder="Email" autocomplete="username" required>
 <input id="pw" type="password" placeholder="Password" autocomplete="current-password" required><button>Sign in</button></form>
-<div id="app" hidden><button id="out">Sign out</button><h2 style="font-size:16px">Open cards</h2><div id="cards"></div></div>
+<div id="app" hidden><button id="out">Sign out</button><div id="sync" class="meta"></div><h2 style="font-size:16px">Decide</h2><div id="cards"></div><h2 style="font-size:16px">Tasks (latest 30)</h2><div id="tasks"></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 <script>
@@ -27,7 +27,11 @@ async function load(){
   $('cards').innerHTML = data.length ? data.map(c => `<div class="card ${c.is_money?'money':''}">
     <b>${esc(c.title)}</b><div>${esc(c.body)}</div>
     <div class="meta">${esc(c.section)} · ${esc(c.kind)} · ${cairo(c.updated_at)}${c.repeats>1?' · asked '+c.repeats+'x':''}${c.is_money?' · money: display only':''}</div></div>`).join('')
-    : '<div class="meta">No open cards (or this login is not in app_user).</div>';
+    : '<div class="meta">Nothing to decide.</div>';
+  const t = await sb.from('task').select('id,title,state,session,updated_at').order('updated_at',{ascending:false}).limit(30);
+  $('tasks').innerHTML = (t.data||[]).map(x => `<div class="card"><b>${esc(x.title)}</b><div class="meta">${esc(x.state)} · ${esc(x.session)} · ${cairo(x.updated_at)}</div></div>`).join('');
+  const b = await sb.from('bridge_status').select('at').maybeSingle();
+  $('sync').textContent = b.data ? 'Laptop sync: ' + cairo(b.data.at) : 'Laptop sync: not yet';
   $('status').textContent = 'Loaded ' + cairo(new Date());
 }
 let chan;
@@ -36,7 +40,7 @@ async function show(session){
   if (!session) { $('status').textContent = 'Not signed in'; if (chan) sb.removeChannel(chan); return; }
   await load();
   if (chan) sb.removeChannel(chan);
-  chan = sb.channel('cards').on('postgres_changes',{event:'*',schema:'public',table:'card'}, load).subscribe();
+  chan = sb.channel('live').on('postgres_changes',{event:'*',schema:'public',table:'card'}, load).on('postgres_changes',{event:'*',schema:'public',table:'bridge_status'}, load).subscribe();
 }
 $('login').onsubmit = async e => { e.preventDefault();
   const {error} = await sb.auth.signInWithPassword({email:$('email').value, password:$('pw').value});
