@@ -12,14 +12,14 @@
       tt_stock_check: 'Stock and rate check', tt_notebook_lookup: 'Shortage notebook', tt_status_read: 'Ordering status', tt_request_check: 'Request check',
       tt_chat_read: 'WhatsApp read in Chrome', tt_question: 'Eplus question', tt_owner_review: 'Review', tt_wa_send: 'WhatsApp message', doneTag: 'done',
       sending: 'Sending to the laptop…', applying: 'The laptop is doing it…', actFailed: 'Not done', laptopOn: 'Laptop connected', laptopOff: 'Laptop not connected: answers wait until it is back',
-      workerOff: 'Laptop connected, answers not linked yet', handoff: 'Assistant: review and do it', moneyNote: 'Money card', confirmSendRun: 'This run sends WhatsApp messages. Start it?', chatEmpty: 'No messages yet. Ask about tasks, orders or suppliers.', aiTaskState: 'Task' },
+      workerOff: 'Laptop connected, answers not linked yet', handoff: 'Assistant: review and do it', moneyNote: 'Money card', confirmSendRun: 'This run sends WhatsApp messages. Start it?', chatEmpty: 'No messages yet. Ask about tasks, orders or suppliers.', aiTaskState: 'Task', eplusEmpty: 'No messages yet. Write to the Eplus session as if you were at the laptop.' },
     ar: { testNote: 'نسخة تجربة. الردود هنا بتتنفذ على اللابتوب بالتطبيق الحالي.', laptopSync: 'مزامنة اللابتوب', notYetSync: 'لسه', syncOld: 'متأخرة',
       notInTest: 'لسه مش موجودة في نسخة التجربة.', signIn: 'دخول', email: 'الإيميل', password: 'كلمة السر', signOut: 'خروج', latestTasks: 'آخر المهام',
       moneyOnly: 'فلوس: للعرض بس', options: 'الاختيارات', taskOpen: 'مفتوحة', invLines: 'سطر',
       tt_stock_check: 'فحص رصيد ومعدل', tt_notebook_lookup: 'كشكول النواقص', tt_status_read: 'حالة الطلبيات', tt_request_check: 'فحص طلب',
       tt_chat_read: 'قراءة واتساب في كروم', tt_question: 'سؤال من Eplus', tt_owner_review: 'مراجعة', tt_wa_send: 'رسالة واتساب', doneTag: 'خلص',
       sending: 'بيتبعت للابتوب…', applying: 'اللابتوب بينفذ…', actFailed: 'ما اتنفذش', laptopOn: 'اللابتوب متصل', laptopOff: 'اللابتوب مش متصل: الردود هتستنى لحد ما يرجع',
-      workerOff: 'اللابتوب متصل، بس الردود لسه مش مربوطة', handoff: 'المساعد يراجعها وينفذ', moneyNote: 'كارت فلوس', confirmSendRun: 'التشغيل ده بيبعت رسايل واتساب. أبدأ؟', chatEmpty: 'لسه مفيش رسائل. اسأل عن المهام أو الطلبيات أو الموردين.', aiTaskState: 'المهمة' },
+      workerOff: 'اللابتوب متصل، بس الردود لسه مش مربوطة', handoff: 'المساعد يراجعها وينفذ', moneyNote: 'كارت فلوس', confirmSendRun: 'التشغيل ده بيبعت رسايل واتساب. أبدأ؟', chatEmpty: 'لسه مفيش رسائل. اسأل عن المهام أو الطلبيات أو الموردين.', aiTaskState: 'المهمة', eplusEmpty: 'لسه مفيش رسائل. اكتب لجلسة EPlus كأنك على اللابتوب.' },
   };
   let lang = localStorage.getItem('lang') || 'ar';
   const t = (k) => (X[lang] && X[lang][k]) || (L[lang] && L[lang][k]) || X.en[k] || (L.en && L.en[k]) || k;
@@ -411,8 +411,9 @@
     const out = h('div', { class: 'small' });
     const action = p.status === 'used'
       ? h('span', { class: 'pill ok' }, (isMsg ? t('sentToEplus') : t('createdAs')) + ' ' + (p.task || '') + (p.taskState ? ' · ' + p.taskState : ''))
-      : h('button', { class: 'primary', type: 'button', onclick: (e) => sendCmd('chat_act', { turn: turn.id, index: i }, out, e.target) },
-          p.type === 'wa.send' ? t('prepareApproval') : isMsg ? t('sendToEplusBtn') : t('createTask'));
+      : [isMsg ? h('button', { class: 'quiet', type: 'button', onclick: () => { sessionStorage.setItem('eplusDraft', p.text); location.hash = '#eplus'; } }, t('editFirst')) : null,
+        h('button', { class: 'primary', type: 'button', onclick: (e) => sendCmd('chat_act', { turn: turn.id, index: i }, out, e.target) },
+          p.type === 'wa.send' ? t('prepareApproval') : isMsg ? t('sendToEplusBtn') : t('createTask'))];
     return h('div', { class: 'proposal' }, h('strong', {}, t(PROP_LABEL[p.type] || p.type)), body, h('div', { class: 'actions' }, action), out);
   }
   function turnEl(x) {
@@ -439,9 +440,101 @@
     const thread = h('div', { class: 'chat', 'aria-live': 'polite' }, turns.length ? turns.map(turnEl) : h('div', { class: 'card muted small' }, t('chatEmpty')));
     if (busy && location.hash === '#ai') setTimeout(() => { if (location.hash === '#ai') route(true); }, 3000);
     setTimeout(() => { if (thread.lastElementChild && turns.length) thread.lastElementChild.scrollIntoView({ block: 'nearest' }); }, 0);
-    return [h('h1', {}, t('aiTitle')), laptopLine(s), thread,
-      h('div', { class: 'card' }, box, h('div', { class: 'actions' }, newBtn, askBtn), waiting ? h('div', { class: 'small muted' }, t('applying')) : null,
+    // stock and rate check (the live tab's box at the top): one box, digits only = an Eplus code, else a name
+    const item = h('input', { dir: 'auto', placeholder: t('skPlaceholder'), 'aria-label': t('skPlaceholder'), maxlength: '120', enterkeyhint: 'search' });
+    item.addEventListener('input', () => { if (item.value) view.dataset.dirty = '1'; else delete view.dataset.dirty; });
+    const skOut = h('div', { class: 'small' });
+    const skLast = arr(cmds).find((c) => c.verb === 'stock_check');
+    const checkBtn = h('button', { class: 'primary', type: 'button', onclick: (e) => { const v = item.value.trim(); if (!v) { item.focus(); return; } delete view.dataset.dirty; sendCmd('stock_check', { item: v }, skOut, e.target); } }, t('skBtn'));
+    item.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); checkBtn.click(); } });
+    const checks = arr(d.checks);
+    const recent = h('div', { class: 'skrecent' }, h('div', { class: 'sub' }, t('skRecent')), checks.length ? checks.map((x) => h('div', { class: 'rline small' },
+      h('div', { class: 'row' }, h('strong', {}, (x.type === 'eplus.stock_check' ? t('stockCheck') : t(PROP_LABEL[x.type] || x.type)) + ' · T-' + x.id), statePill(x.state)),
+      x.result_summary ? h('div', { dir: 'auto' }, x.result_summary) : h('div', { class: 'muted' }, FINAL.includes(x.state) ? '' : t('skWaiting')),
+      h('div', { class: 'muted' }, fmtTime(x.updated_at)))) : h('div', { class: 'small muted' }, t('skNone')));
+    const skLine = skLast ? h('div', { class: 'small ' + (skLast.state === 'failed' ? 'bad' : 'muted'), dir: 'auto' }, skLast.state === 'failed' ? t('actFailed') + ': ' + (skLast.error || '') : skLast.state === 'done' ? t('sent') + ' ' + ((skLast.result || {}).task || '') : t('applying')) : null;
+    return [aiSeg('ai'), h('div', { class: 'card stockq' }, h('div', { class: 'sqhead' }, t('skTitle')), h('div', { class: 'sqrow' }, item, checkBtn), h('div', { class: 'small muted' }, t('skNote')), skLine, skOut, recent),
+      h('div', { class: 'row' }, h('h1', {}, t('aiTitle')), newBtn), h('p', { class: 'muted small' }, t('aiIntro')), laptopLine(s), thread,
+      h('div', { class: 'card composer' }, box, h('div', { class: 'actions' }, askBtn), waiting ? h('div', { class: 'small muted' }, t('applying')) : null,
         failed && failed === chatCmds[0] ? h('div', { class: 'small bad', dir: 'auto' }, t('actFailed') + ': ' + (failed.error || '')) : null, out),
+      testNote()];
+  }
+  // AI Manager | Eplus: two chats in the same tab, as in the live app
+  const aiSeg = (on) => h('nav', { class: 'seg', 'aria-label': t('tAi') },
+    h('a', { href: '#ai', class: on === 'ai' ? 'on' : null, 'aria-current': on === 'ai' ? 'page' : null }, t('aiTitle')),
+    h('a', { href: '#eplus', class: on === 'eplus' ? 'on' : null, 'aria-current': on === 'eplus' ? 'page' : null }, t('tEplusChat')));
+  // ---------------- Eplus chat: the live app's thread with the Eplus session (its /api/eplus), through the worker ----------------
+  const fmtClock = (iso) => (iso ? new Date(iso).toLocaleTimeString(lang === 'ar' ? 'ar-EG' : 'en-GB', tz({ hour: '2-digit', minute: '2-digit' })) : '');
+  const tickEl = (state, ringFailed) => {
+    const mk = (n, read, key) => h('span', { class: 'ticks' + (read ? ' read' : ''), role: 'img', title: t(key), 'aria-label': t(key) }, n === 2 ? '✓✓' : '✓');
+    if (state === 'queued' && !ringFailed) return mk(1, false, 'eSending');
+    if (state === 'waiting_for_agent') return mk(2, false, 'eDelivered');
+    if (state === 'running') return mk(2, true, 'ePicked');
+    if (state === 'completed') return mk(2, true, 'eReplied');
+    return null;
+  };
+  function eStatus(m) {
+    if (m.state === 'canceled') return [m.expired ? t('eExpired') : t('eCanceled'), ''];
+    if (m.state === 'queued') return m.ringFailed ? [t('eNotDelivered'), 'bad'] : [t('eSending'), 'info'];
+    if (m.state === 'waiting_for_agent') return [t('eDelivered'), 'info'];
+    if (m.state === 'running') return [t('ePicked'), 'warn'];
+    if (m.state === 'requires_manual_review') return [t('eNeedsYou'), 'bad'];
+    if (m.state === 'failed') return [t('eFailed'), 'bad'];
+    if (m.state === 'completed') return [t('eReplied'), 'ok'];
+    return [m.state, ''];
+  }
+  function eQuestionEl(q) {
+    if (q.state !== 'open') return h('div', { class: 'eq done' }, h('div', { class: 'small muted' }, t('eAsks')), h('div', { dir: 'auto' }, q.question),
+      h('div', { class: 'small' }, t('eYouAnswered') + ': ', h('strong', { dir: 'auto' }, q.answer || '')));
+    const box = h('input', { dir: 'auto', maxlength: '300', placeholder: t('yourAnswer'), 'aria-label': t('yourAnswer') });
+    const out = h('div', { class: 'small' });
+    const send = (ans, btn) => { if (ans) sendCmd('eplus_answer', { q: q.q, answer: ans }, out, btn); };
+    return h('div', { class: 'eq' }, h('div', { class: 'small' }, h('strong', {}, t('eAsks'))), h('div', { class: 'qtext', dir: 'auto' }, q.question),
+      arr(q.options).length ? h('div', { class: 'actions' }, arr(q.options).map((o) => h('button', { class: 'primary', type: 'button', onclick: (e) => send(o, e.target) }, o))) : null,
+      h('div', { class: 'row' }, box, h('button', { class: 'quiet', type: 'button', onclick: (e) => send(box.value.trim(), e.target) }, t('sendAnswer'))), out);
+  }
+  function eplusMsgEl(m) {
+    const [stTxt, stCls] = eStatus(m);
+    const out = h('div', { class: 'small' });
+    const canCancel = m.state === 'queued' || m.state === 'waiting_for_agent';
+    const els = [h('div', { class: 'bubble me', dir: 'auto' }, m.text),
+      h('div', { class: 'emeta' }, h('span', {}, fmtTime(m.at)), tickEl(m.state, m.ringFailed) || pill(stTxt, stCls), m.via === 'ai-draft' ? h('span', {}, t('eViaAi')) : m.via === 'decide-ack' ? h('span', {}, t('eViaAck')) : null,
+        canCancel && m.ringFailed ? h('button', { class: 'quiet', type: 'button', onclick: (e) => sendCmd('eplus_ring', { task: m.task }, out, e.target) }, t('eRetry')) : null,
+        canCancel ? h('button', { class: 'quiet', type: 'button', onclick: (e) => sendCmd('eplus_cancel', { task: m.task }, out, e.target) }, t('eCancel')) : null),
+      out];
+    const prog = arr(m.progress), qs = arr(m.questions);
+    if (prog.length || qs.length || m.reply || m.state === 'running') {
+      const parts = [h('div', { class: 'who' }, t('eplusName'))];
+      const lines = m.reply ? prog.filter((p) => p.text !== m.reply) : prog;
+      if (lines.length) parts.push(h('ul', { class: 'prog' }, lines.slice(-6).map((p) => h('li', { dir: 'auto' }, h('span', { class: 'muted' }, fmtClock(p.at) + ' '), p.text))));
+      qs.forEach((qq) => parts.push(eQuestionEl(qq)));
+      if (m.reply) parts.push(h('div', { class: 'txt', dir: 'auto' }, m.reply), h('div', { class: 'small muted' }, fmtClock(m.replyAt)));
+      else if (!lines.length && !qs.length) parts.push(h('div', { class: 'small muted' }, t('ePicked') + '…'));
+      els.push(h('div', { class: 'bubble ai' + (m.state === 'failed' ? ' fail' : '') }, parts));
+    }
+    return els;
+  }
+  async function eplusView() {
+    const [d, s, cmds] = await Promise.all([viewData('eplus'), syncInfo(), loadCmds()]); setDot(s);
+    const msgs = arr(d.messages), estop = !!d.emergencyStop;
+    const eCmds = arr(cmds).filter((c) => c.verb.startsWith('eplus_'));
+    const waiting = eCmds.some((c) => c.state === 'queued' || c.state === 'taken');
+    const failed = eCmds[0] && eCmds[0].state === 'failed' ? eCmds[0] : null;
+    const out = h('div', { class: 'small' });
+    const box = h('textarea', { dir: 'auto', rows: '3', maxlength: '2000', placeholder: t('eplusPlaceholder'), 'aria-label': t('eplusPlaceholder') });
+    const draft = sessionStorage.getItem('eplusDraft'); if (draft) { box.value = draft; sessionStorage.removeItem('eplusDraft'); view.dataset.dirty = '1'; }     // "Edit first" on an AI draft
+    box.addEventListener('input', () => { if (box.value) view.dataset.dirty = '1'; else delete view.dataset.dirty; });
+    const sendBtn = h('button', { class: 'primary', type: 'button', disabled: estop }, t('sendEplus'));
+    const send = () => { const text = box.value.trim(); if (!text || estop) return; delete view.dataset.dirty; sendCmd('eplus_send', { text }, out, sendBtn); };
+    sendBtn.addEventListener('click', send);
+    box.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); send(); } });
+    const clearBtn = h('button', { class: 'quiet', type: 'button', onclick: (e) => sendCmd('eplus_clear', {}, out, e.target) }, t('eClear'));
+    const thread = h('div', { class: 'chat', 'aria-live': 'polite' }, msgs.length ? msgs.map(eplusMsgEl).flat() : h('div', { class: 'card muted small' }, t('eplusEmpty')));
+    setTimeout(() => { if (thread.lastElementChild && msgs.length) thread.lastElementChild.scrollIntoView({ block: 'nearest' }); }, 0);
+    if ((d.open || waiting) && location.hash === '#eplus') setTimeout(() => { if (location.hash === '#eplus') route(true); }, 3000);
+    return [aiSeg('eplus'), h('div', { class: 'row' }, h('h1', {}, t('eplusTitle')), clearBtn), h('p', { class: 'muted small' }, t('eplusIntro')), laptopLine(s),
+      thread, h('div', { class: 'card composer' }, box, estop ? h('div', { class: 'small warnline' }, t('eStopped')) : null, h('div', { class: 'actions' }, sendBtn),
+        waiting ? h('div', { class: 'small muted' }, t('applying')) : null, failed ? h('div', { class: 'small bad', dir: 'auto' }, t('actFailed') + ': ' + (failed.error || '')) : null, out),
       testNote()];
   }
   const notYet = (key) => async () => [h('h1', {}, t(key)), h('div', { class: 'card muted' }, t('notInTest'))];
@@ -467,7 +560,7 @@
       h('div', { class: 'actions' }, h('button', { class: 'primary', type: 'button', onclick: go }, t('signIn')))), testNote());
   }
 
-  const routes = { today, decide, orders, inbox, ai, more, tasks };
+  const routes = { today, decide, orders, inbox, ai, eplus: eplusView, more, tasks };
   let busy = false, again = false;
   async function route(soft) {
     if (busy) { again = true; return; }
@@ -476,7 +569,7 @@
     busy = true;
     const name = (location.hash || '#today').slice(1);
     const fn = routes[name] || today;
-    document.querySelectorAll('.tabs a').forEach((a) => a.classList.toggle('on', a.dataset.tab === name || (name === 'tasks' && a.dataset.tab === 'more')));
+    document.querySelectorAll('.tabs a').forEach((a) => a.classList.toggle('on', a.dataset.tab === name || (name === 'tasks' && a.dataset.tab === 'more') || (name === 'eplus' && a.dataset.tab === 'ai')));
     const y = window.scrollY;
     if (!soft) view.replaceChildren(h('p', { class: 'muted' }, t('loading')));
     try { const out = await fn(); view.replaceChildren(...[out].flat(Infinity).filter((x) => x !== null && x !== undefined && x !== false)); if (soft) window.scrollTo(0, y); }
@@ -491,8 +584,8 @@
     if (chan) sb.removeChannel(chan);
     chan = sb.channel('live')
       .on('postgres_changes', { event: '*', schema: 'public', table: 'card' }, () => route(true))
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'view_snapshot' }, () => { const n = (location.hash || '#today').slice(1); if (n === 'orders' || n === 'inbox' || n === 'ai') route(true); })
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'owner_command' }, () => { const n = (location.hash || '#today').slice(1); if (n === 'orders' || n === 'ai') route(true); })
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'view_snapshot' }, () => { const n = (location.hash || '#today').slice(1); if (n === 'orders' || n === 'inbox' || n === 'ai' || n === 'eplus') route(true); })
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'owner_command' }, () => { const n = (location.hash || '#today').slice(1); if (n === 'orders' || n === 'ai' || n === 'eplus') route(true); })
       .on('postgres_changes', { event: '*', schema: 'public', table: 'card_action' }, () => { const n = (location.hash || '#today').slice(1); if (n === 'decide') route(true); })
       .on('postgres_changes', { event: '*', schema: 'public', table: 'task' }, () => { const n = (location.hash || '#today').slice(1); if (n === 'today' || n === 'tasks') route(true); })
       .on('postgres_changes', { event: '*', schema: 'public', table: 'bridge_status' }, (p) => { setDot(p.new); const n = (location.hash || '#today').slice(1); if (n === 'today' || n === 'more') route(true); })
