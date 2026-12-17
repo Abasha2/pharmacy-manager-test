@@ -12,14 +12,14 @@
       tt_stock_check: 'Stock and rate check', tt_notebook_lookup: 'Shortage notebook', tt_status_read: 'Ordering status', tt_request_check: 'Request check',
       tt_chat_read: 'WhatsApp read in Chrome', tt_question: 'Eplus question', tt_owner_review: 'Review', tt_wa_send: 'WhatsApp message', doneTag: 'done',
       sending: 'Sending to the laptop…', applying: 'The laptop is doing it…', actFailed: 'Not done', laptopOn: 'Laptop connected', laptopOff: 'Laptop not connected: answers wait until it is back',
-      workerOff: 'Laptop connected, answers not linked yet', handoff: 'Assistant: review and do it', moneyNote: 'Money card', confirmSendRun: 'This run sends WhatsApp messages. Start it?', chatEmpty: 'No messages yet. Ask about tasks, orders or suppliers.', aiTaskState: 'Task', eplusEmpty: 'No messages yet. Write to the Eplus session as if you were at the laptop.', itItems: 'Items', itStock: 'Stock', itRate: 'Rate', itInNb: 'in the notebook', itNotInNb: 'not in the notebook', itOrdered: 'Ordered tonight', itAsk: 'Ask the Eplus session', itNever: 'Never order again', itRecheck: 'Check again', itNeverMsg: 'Add {name} to the never-order list. My decision.', teamMsg: 'My message to the team (optional): sent exactly as written', itAskSup: 'Ask a supplier', supPick: 'Supplier', sendQ: 'Send the question', askSupConfirm: 'Send this question to {sup} on WhatsApp (through the Eplus session)?', errNoQty: 'No quantity', errOrdered: 'Already ordered tonight: {x}' },
+      workerOff: 'Laptop connected, answers not linked yet', handoff: 'Assistant: review and do it', moneyNote: 'Money card', confirmSendRun: 'This run sends WhatsApp messages. Start it?', chatEmpty: 'No messages yet. Ask about tasks, orders or suppliers.', aiTaskState: 'Task', eplusEmpty: 'No messages yet. Write to the Eplus session as if you were at the laptop.', itItems: 'Items', itStock: 'Stock', itRate: 'Rate', itInNb: 'in the notebook', itNotInNb: 'not in the notebook', itOrdered: 'Ordered tonight', itAsk: 'Ask the Eplus session', itNever: 'Never order again', itRecheck: 'Check again', itNeverMsg: 'Add {name} to the never-order list. My decision.', teamMsg: 'My message to the team (optional): sent exactly as written', itAskSup: 'Ask a supplier', supPick: 'Supplier', sendQ: 'Send the question', askSupConfirm: 'Send this question to {sup} on WhatsApp (through the Eplus session)?', errNoQty: 'No quantity', execBtn: 'Do it', execConfirm: 'Send these instructions?', errOrdered: 'Already ordered tonight: {x}' },
     ar: { testNote: 'نسخة تجربة. الردود هنا بتتنفذ على اللابتوب بالتطبيق الحالي.', laptopSync: 'مزامنة اللابتوب', notYetSync: 'لسه', syncOld: 'متأخرة',
       notInTest: 'لسه مش موجودة في نسخة التجربة.', signIn: 'دخول', email: 'الإيميل', password: 'كلمة السر', signOut: 'خروج', latestTasks: 'آخر المهام',
       moneyOnly: 'فلوس: للعرض بس', options: 'الاختيارات', taskOpen: 'مفتوحة', invLines: 'سطر',
       tt_stock_check: 'فحص رصيد ومعدل', tt_notebook_lookup: 'كشكول النواقص', tt_status_read: 'حالة الطلبيات', tt_request_check: 'فحص طلب',
       tt_chat_read: 'قراءة واتساب في كروم', tt_question: 'سؤال من Eplus', tt_owner_review: 'مراجعة', tt_wa_send: 'رسالة واتساب', doneTag: 'خلص',
       sending: 'بيتبعت للابتوب…', applying: 'اللابتوب بينفذ…', actFailed: 'ما اتنفذش', laptopOn: 'اللابتوب متصل', laptopOff: 'اللابتوب مش متصل: الردود هتستنى لحد ما يرجع',
-      workerOff: 'اللابتوب متصل، بس الردود لسه مش مربوطة', handoff: 'المساعد يراجعها وينفذ', moneyNote: 'كارت فلوس', confirmSendRun: 'التشغيل ده بيبعت رسايل واتساب. أبدأ؟', chatEmpty: 'لسه مفيش رسائل. اسأل عن المهام أو الطلبيات أو الموردين.', aiTaskState: 'المهمة', eplusEmpty: 'لسه مفيش رسائل. اكتب لجلسة EPlus كأنك على اللابتوب.', itItems: 'الأصناف', itStock: 'الرصيد', itRate: 'المعدل', itInNb: 'في الكشكول', itNotInNb: 'مش في الكشكول', itOrdered: 'اتطلب الليلة', itAsk: 'اسأل جلسة EPlus', itNever: 'متطلبش تاني', itRecheck: 'افحص تاني', itNeverMsg: 'ضيف {name} لقايمة متطلبش تاني — قراري', teamMsg: 'رسالتي للفريق (اختياري): تتبعت زي ما هي', itAskSup: 'اسأل المورد', supPick: 'المورد', sendQ: 'ابعت السؤال', askSupConfirm: 'تبعت السؤال ده لـ {sup} على واتساب (من خلال جلسة EPlus)؟', errNoQty: 'مفيش كمية', errOrdered: 'اتطلب خلاص الليلة: {x}' },
+      workerOff: 'اللابتوب متصل، بس الردود لسه مش مربوطة', handoff: 'المساعد يراجعها وينفذ', moneyNote: 'كارت فلوس', confirmSendRun: 'التشغيل ده بيبعت رسايل واتساب. أبدأ؟', chatEmpty: 'لسه مفيش رسائل. اسأل عن المهام أو الطلبيات أو الموردين.', aiTaskState: 'المهمة', eplusEmpty: 'لسه مفيش رسائل. اكتب لجلسة EPlus كأنك على اللابتوب.', itItems: 'الأصناف', itStock: 'الرصيد', itRate: 'المعدل', itInNb: 'في الكشكول', itNotInNb: 'مش في الكشكول', itOrdered: 'اتطلب الليلة', itAsk: 'اسأل جلسة EPlus', itNever: 'متطلبش تاني', itRecheck: 'افحص تاني', itNeverMsg: 'ضيف {name} لقايمة متطلبش تاني — قراري', teamMsg: 'رسالتي للفريق (اختياري): تتبعت زي ما هي', itAskSup: 'اسأل المورد', supPick: 'المورد', sendQ: 'ابعت السؤال', askSupConfirm: 'تبعت السؤال ده لـ {sup} على واتساب (من خلال جلسة EPlus)؟', errNoQty: 'مفيش كمية', execBtn: 'نفّذ', execConfirm: 'تبعت التعليمات دي؟', errOrdered: 'اتطلب خلاص الليلة: {x}' },
   };
   let lang = localStorage.getItem('lang') || 'ar';
   const t = (k) => (X[lang] && X[lang][k]) || (L[lang] && L[lang][k]) || X.en[k] || (L.en && L.en[k]) || k;
@@ -106,7 +106,7 @@
       it.inNotebook === true ? t('itInNb') : it.inNotebook === false ? t('itNotInNb') : (it.inNotebook ? String(it.inNotebook) : null)].filter(Boolean).join(' · ');
     const out = h('div', { class: 'small' });
     const qty = h('input', { type: 'number', min: '1', max: '1000', step: '1', inputmode: 'numeric', class: 'qty', value: String(it.suggestedQty || it.qty || ''), 'aria-label': t('qty') });
-    const note = h('textarea', { class: 'teammsg', rows: '3', dir: 'auto', maxlength: '200', placeholder: t('noteForEplus'), 'aria-label': t('noteForEplus') });
+    const note = h('textarea', { class: 'teammsg', rows: '3', dir: 'auto', maxlength: '1000', placeholder: t('noteForEplus'), 'aria-label': t('noteForEplus') });
     [qty, note].forEach((el) => el.addEventListener('input', () => { view.dataset.dirty = '1'; }));
     const ack = task.from_team ? ackBox(false) : null;
     const last = arr(cmds).find((c) => c.verb === 'item_add' && c.payload && c.payload.task === tn && Number(c.payload.i) === i);
@@ -115,44 +115,20 @@
     const add = (btn) => {
       const v = String(qty.value || '').trim(); if (!/^[0-9]{1,4}(\.[0-9]{1,2})?$/.test(v) || Number(v) <= 0) { qty.focus(); return; }
       let next = false; if (retry) { if (!confirm(nl(t('orderDoneQ')))) return; next = true; }
-      const pl = { task: tn, i, qty: v }; if (note.value.trim()) pl.note = note.value.trim(); if (ack) Object.assign(pl, ack.pl()); if (next) pl.nextNight = true;
+      const pl = { task: tn, i, qty: v }; if (note.value.trim()) pl.note = note.value.trim().slice(0, 200); if (ack) Object.assign(pl, ack.pl()); if (next) pl.nextNight = true;
       delete view.dataset.dirty; sendCmd('item_add', pl, out, btn);
     };
-    const ask = askSupplier(itemLabel(it), tn, out);
     const facts2 = [it.orderedTonight && it.orderedTonight !== false ? t('itOrdered') + ': ' + it.orderedTonight : null, it.verdict, it.note].filter(Boolean);
     return h('div', { class: 'proposal' },
       h('strong', { dir: 'auto' }, itemLabel(it)), facts ? h('div', { class: 'small' }, facts) : null,
       facts2.map((x) => h('div', { class: 'small muted', dir: 'auto' }, x)),
-      h('div', { class: 'row' }, h('label', { class: 'small' }, t('qty')), qty), note, ack ? ack.el : null,
+      h('div', { class: 'row' }, h('label', { class: 'small' }, t('qty')), qty), note, h('div', { class: 'actions' }, execBtn(note, it, tn, out)), ack ? ack.el : null,
       h('div', { class: 'actions' },
         h('button', { class: 'primary', type: 'button', onclick: (e) => add(e.target) }, t('addTonightList')),
         h('button', { class: 'quiet', type: 'button', onclick: (e) => sendCmd('stock_check', { item: it.code || it.name || it.asked }, out, e.target) }, t('itRecheck')),
         h('button', { class: 'quiet', type: 'button', onclick: () => toEplus(itemLabel(it) + (facts ? ': ' + facts : '') + '. ') }, t('itAsk')),
-        h('button', { class: 'quiet', type: 'button', onclick: () => toEplus(t('itNeverMsg').replace('{name}', itemLabel(it))) }, t('itNever')), ask.btn),
-      ask.panel, lastLine, out);
-  }
-  // v12: ask a supplier about an item (owner 17/12). The supplier list comes from the live app's data (orders view), never
-  // from this file; the question goes to the Eplus chat (eplus_send), which asks on WhatsApp and answers on the task.
-  let supCache = null;
-  function askSupplier(label, taskRef, out) {
-    const panel = h('div', { class: 'asksup hidden' });
-    const sel = h('select', { 'aria-label': t('supPick') });
-    const tx = h('textarea', { class: 'teammsg', rows: '3', dir: 'auto', maxlength: '1500', 'aria-label': t('itAskSup') }); tx.value = label + ': ';
-    tx.addEventListener('input', () => { view.dataset.dirty = '1'; });
-    const send = h('button', { class: 'primary', type: 'button', onclick: (e) => {
-      const sup = sel.value, qtxt = tx.value.trim(); if (!sup || qtxt.length <= label.length + 1) { tx.focus(); return; }
-      if (!confirm(t('askSupConfirm').replace('{sup}', sup))) return;
-      const text = 'اسأل ' + sup + ' على واتساب بالنص ده بالظبط، من غير توقيع: ' + qtxt + (taskRef ? ' — وارجعلي برده على ' + taskRef : '');
-      delete view.dataset.dirty; sendCmd('eplus_send', { text }, out, e.target); panel.classList.add('hidden');
-    } }, t('sendQ'));
-    panel.append(h('div', { class: 'row' }, h('label', { class: 'small' }, t('supPick')), sel), tx, h('div', { class: 'actions' }, send));
-    const btn = h('button', { class: 'quiet', type: 'button', onclick: async () => {
-      panel.classList.toggle('hidden'); if (panel.classList.contains('hidden')) return; view.dataset.dirty = '1';
-      if (!supCache) supCache = arr((await viewData('orders')).mainSup);
-      if (!sel.options.length) supCache.forEach((n) => sel.append(h('option', { value: n }, n)));
-      tx.focus();
-    } }, t('itAskSup'));
-    return { btn, panel };
+        h('button', { class: 'quiet', type: 'button', onclick: () => toEplus(t('itNeverMsg').replace('{name}', itemLabel(it))) }, t('itNever'))),
+      lastLine, out);
   }
   // v12: the live "nothing to add" error in Arabic: already ordered tonight (from the check's own data) or no quantity
   function errText(err, items) {
@@ -161,6 +137,19 @@
     const ord = arr(items).map((it) => it && it.orderedTonight).filter((o) => o && o !== true && typeof o === 'string');
     if (!ord.length) return t('errNoQty');
     return ord.map((o) => { const m = o.match(/(\d+(?:\.\d+)?)\s+from\s+([^,(;]+)/i); return t('errOrdered').replace('{x}', m ? m[1] + ' من ' + m[2].trim() : o); }).join(' · ');
+  }
+  // v13 (owner 17/12): "نفّذ" sends the note box as a free instruction about this item to the Eplus chat (eplus_send):
+  // a supplier question, an order, something for the team. The same box is still the Eplus note for "add to tonight".
+  function execBtn(box, it, taskRef, out) {
+    return h('button', { class: 'quiet', type: 'button', onclick: (e) => {
+      const v = box.value.trim(); if (!v) { box.focus(); return; }
+      if (!confirm(t('execConfirm'))) return;
+      const facts = [((it.name || it.asked || '') + (it.code ? ' ' + it.code : '')).trim(),
+        it.stock !== null && it.stock !== undefined ? 'الرصيد ' + it.stock : null, it.rate !== null && it.rate !== undefined ? 'المعدل ' + it.rate : null,
+        typeof it.orderedTonight === 'string' && it.orderedTonight ? it.orderedTonight : null].filter(Boolean).join('، ');
+      const text = 'تعليماتي على ' + taskRef + ' (' + facts + '): ' + v + ' — نفّذ ورجّعلي النتيجة على ' + taskRef;
+      delete view.dataset.dirty; sendCmd('eplus_send', { text }, out, e.target);
+    } }, t('execBtn'));
   }
   function taskList(rows, cmds) {
     if (!rows.length) return h('div', { class: 'card muted' }, t('none'));
@@ -248,17 +237,16 @@
         if (added.includes(i)) return null;
         const qv = h('input', { class: 'qty', inputmode: 'numeric', value: it.suggested === null || it.suggested === undefined ? '' : String(it.suggested), 'aria-label': t('qty') });
         const cb = h('input', { type: 'checkbox', checked: Number(it.suggested) > 0 });
-        const nt = h('textarea', { rows: '3', class: 'rnote teammsg' + (cb.checked ? '' : ' hidden'), dir: 'auto', maxlength: '200', placeholder: t('noteForEplus'), 'aria-label': t('noteForEplus') });
-        cb.addEventListener('change', () => nt.classList.toggle('hidden', !cb.checked));
-        if (!structured) qv.addEventListener('input', () => { cb.checked = !!qv.value.trim(); nt.classList.toggle('hidden', !cb.checked); });
-        boxes.push({ i, cb, qv, nt }); const ask = askSupplier((it.name || it.asked || '?') + (it.code ? ' (' + it.code + ')' : ''), ck.task || '', out);
+        const nt = h('textarea', { rows: '3', class: 'rnote teammsg', dir: 'auto', maxlength: '1000', placeholder: t('noteForEplus'), 'aria-label': t('noteForEplus') });
+        if (!structured) qv.addEventListener('input', () => { cb.checked = !!qv.value.trim(); });
+        boxes.push({ i, cb, qv, nt });
         return h('div', { class: 'rline' }, h('div', { class: 'row small' }, h('label', { class: 'check', dir: 'auto' }, cb, (it.name || '?') + (it.code ? ' · ' + it.code : '')), qv),
           structured ? h('div', { class: 'small muted' }, t('stock') + ' ' + (it.stock ?? '?') + ' · ' + t('rate') + ' ' + (it.rate ?? '?') + ' · ' + t('suggested') + ' ' + (it.suggested === 0 ? t('notNeeded') : (it.suggested ?? '?'))) : null,
-          it.note && structured ? h('div', { class: 'small muted', dir: 'auto' }, it.note) : null, nt, ask.btn, ask.panel);
+          it.note && structured ? h('div', { class: 'small muted', dir: 'auto' }, it.note) : null, nt, h('div', { class: 'actions' }, execBtn(nt, it, ck.task || '', out)));
       });
       const leftNames = res.map((it, i) => (added.includes(i) ? null : (it.name || it.code || ''))).filter((n) => n !== null);
       const add = (el, nextNight) => {
-        const picks = boxes.filter((y) => y.cb.checked).map((y) => ({ i: y.i, qty: y.qv.value.trim(), note: y.nt.value.trim() || undefined }));
+        const picks = boxes.filter((y) => y.cb.checked).map((y) => ({ i: y.i, qty: y.qv.value.trim(), note: y.nt.value.trim().slice(0, 200) || undefined }));
         if (!picks.length) return;
         if (picks.some((p) => !p.qty && (res[p.i].suggested === null || res[p.i].suggested === undefined))) { out.textContent = t('qtyNeeded'); return; }
         const pl = { picks, ...(ack ? ack.pl() : { ack: false }) }; if (nextNight) pl.nextNight = true;
