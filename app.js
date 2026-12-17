@@ -243,7 +243,8 @@
   // v13 (owner 17/12): "نفّذ" sends the note box as a free instruction about this item to the Eplus chat (eplus_send):
   // a supplier question, an order, something for the team. The same box is still the Eplus note for "add to tonight".
   // v18: where = the reference for a card with no T-n (a "don't order again" card: its chat and message id); Eplus then looks up code, stock and rate itself
-  function execBtn(box, it, taskRef, out, where) {
+  // v19: after(text, btn), when given, sends the text itself (a "don't order again" card sends and then closes the card)
+  function execBtn(box, it, taskRef, out, where, after) {
     return h('button', { class: 'quiet', type: 'button', onclick: (e) => {
       const v = box.value.trim(); if (!v) { box.focus(); return; }
       if (!confirm(t('execConfirm'))) return;
@@ -253,7 +254,8 @@
       const ref = taskRef || where || '';
       const look = where && !(it.code && it.stock !== null && it.stock !== undefined && it.rate !== null && it.rate !== undefined) ? ' — هات الكود والرصيد والمعدل من Eplus الأول' : '';
       const text = 'تعليماتي على ' + ref + ' (' + facts + ')' + look + ': ' + v + ' — نفّذ ورجّعلي النتيجة على ' + ref;
-      delete view.dataset.dirty; sendCmd('eplus_send', { text }, out, e.target);
+      delete view.dataset.dirty;
+      if (after) after(text, e.target); else sendCmd('eplus_send', { text }, out, e.target);
     } }, t('execBtn'));
   }
   function taskList(rows, cmds) {
@@ -370,8 +372,27 @@
       const eb = its.map((it) => {
         const nt = h('textarea', { rows: '3', class: 'rnote teammsg', dir: 'auto', maxlength: '1000', placeholder: t('doEplusNote'), 'aria-label': t('doEplusNote') });
         nt.addEventListener('input', () => { view.dataset.dirty = '1'; });
-        return h('div', { class: 'rline' }, its.length > 1 ? h('div', { class: 'small', dir: 'auto' }, it.name || '') : null, nt, h('div', { class: 'actions' }, execBtn(nt, it, tn, out, where)));
+        return h('div', { class: 'rline' }, its.length > 1 ? h('div', { class: 'small', dir: 'auto' }, it.name || '') : null, nt, h('div', { class: 'actions' }, execBtn(nt, it, tn, out, where, sendThenClose)));
       });
+      // v19 (owner 17/12): a successful نفّذ also closes the card: send to Eplus, wait for the laptop to take it, then dismiss
+      // (no never-order, no keep). The team gets the usual reply only if the box is ticked, and Eplus sends it, since the main app's dismiss never replies on these cards.
+      async function sendThenClose(text, btn) {
+        const full = text + ' — ' + (ack.on() ? 'وبعدها ابعت للفريق الرد المعتاد على رسالتهم' : 'ومن غير أي رد على الفريق');
+        const box = btn.closest('.card'), lock = (on) => box && box.querySelectorAll('button, input, textarea').forEach((x) => { x.disabled = on; });
+        lock(true); out.className = 'small muted'; out.textContent = t('sending');
+        try {
+          const row = await q(sb.rpc('submit_command', { p_verb: 'eplus_send', p_payload: { text: full } }));
+          const id = (Array.isArray(row) ? row[0] : row || {}).id; out.textContent = t('applying');
+          let cmd = null;
+          for (let i = 0; i < 60 && id; i++) {
+            await new Promise((r) => setTimeout(r, 3000));
+            cmd = (await q(sb.from('owner_command').select('state,error,result').eq('id', id)))[0];
+            if (cmd && (cmd.state === 'done' || cmd.state === 'failed')) break;
+          }
+          if (!cmd || cmd.state !== 'done') throw new Error(cmd && cmd.state === 'failed' ? errText(cmd.error) : t('errLiveDown'));
+          lock(false); await act(c, 'dismiss', { ack: false, via: 'eplus_instruction', task: (cmd.result || {}).task || null, teamReply: ack.on() }, btn, out);
+        } catch (e) { lock(false); out.className = 'small bad'; out.textContent = t('actFailed') + ': ' + (e.message || e); }
+      }
       // v19 (owner 17/12): a misread card can be closed outright: dismiss with ack false (whatever the checkbox says),
       // so no never-order entry, no keep, no team reply and nothing to Eplus; the main app marks it seen so it does not come back
       const ignore = h('button', { class: 'linkbtn small', type: 'button', onclick: (e) => { if (confirm(t('ignoreAsk'))) act(c, 'dismiss', { ack: false }, e.target, out); } }, t('neglect'));
