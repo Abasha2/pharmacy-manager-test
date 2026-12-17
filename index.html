@@ -6,15 +6,19 @@
   <meta name="theme-color" content="#f2f4f3" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0a0e0d" media="(prefers-color-scheme: dark)">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Manager TEST">
+  <meta name="apple-mobile-web-app-title" content="Manager">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="icon" href="icon-192.png">
+  <meta http-equiv="Cache-Control" content="no-cache">
   <meta name="robots" content="noindex">
-  <title>Manager TEST</title>
-  <link rel="stylesheet" href="app.css?v=14">
+  <title>Manager</title>
   <style>.tappable{cursor:pointer}.items-view{margin-top:8px}.items-view .qty{max-width:90px}.testtag{background:var(--warn);color:#fff;font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;margin-inline-start:6px}</style>
 </head>
 <body>
   <header class="top">
-    <div class="brand"><span class="dot" id="dot"></span><span data-t="appName">Manager</span><span class="testtag">TEST</span></div>
+    <div class="brand"><span class="dot" id="dot"></span><span data-t="appName">Manager</span></div>
   </header>
   <div id="offline" class="banner hidden"></div>
   <main id="view" aria-live="polite"></main>
@@ -27,8 +31,28 @@
     <a href="#more" data-tab="more"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></span><span data-t="tMore">More</span></a>
   </nav>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="config.js?v=14"></script>
-  <script src="labels.js?v=14"></script>
-  <script src="app.js?v=14"></script>
+  <script>
+  // One stable address: the newest version number comes from version.json (never cached), so no ?v= is ever needed in the link.
+  // An open page checks again every 5 minutes and when it comes back to the front, and reloads itself when a new version is out.
+  (function () {
+    var loaded = null;
+    function ver() { return fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) { return String(j.v); }); }
+    function load(v) {
+      loaded = v;
+      var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'app.css?v=' + v; document.head.appendChild(css);
+      var files = ['config.js', 'labels.js', 'app.js'], i = 0;
+      (function next() { if (i >= files.length) return; var s = document.createElement('script'); s.src = files[i++] + '?v=' + v; s.onload = next; document.body.appendChild(s); })();
+    }
+    ver().then(load, function () { load('15'); });
+    function check() {
+      if (!loaded || document.hidden) return;
+      ver().then(function (v) {
+        var a = document.activeElement, typing = a && (a.tagName === 'TEXTAREA' || a.tagName === 'INPUT') && a.value;
+        if (v !== loaded && !typing) location.reload();
+      }, function () {});
+    }
+    setInterval(check, 300000); document.addEventListener('visibilitychange', check);
+  })();
+  </script>
 </body>
 </html>
