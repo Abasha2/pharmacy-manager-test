@@ -1,20 +1,25 @@
 // Manager TEST (Supabase copy). Same look and labels as the live app, data from Supabase (mirrored by the laptop bridge).
-// DISPLAY ONLY: nothing here answers, dismisses, orders or sends. Untrusted text is always set as text, never HTML.
+// Answers go to Supabase (submit_card_action); the laptop worker applies them through the live app's own API, so the live rules,
+// approvals, audit and team replies stay exactly as in the live app. Untrusted text is always set as text, never HTML.
 (() => {
   'use strict';
   const L = window.PM_LABELS || { en: {}, ar: {} };
   // labels the TEST copy adds (the rest are the live app's own)
   const X = {
-    en: { testNote: 'TEST copy: display only. Decisions are made in the current app.', laptopSync: 'Laptop sync', notYetSync: 'not yet', syncOld: 'late',
+    en: { testNote: 'TEST copy. Answers here are applied on the laptop by the current app.', laptopSync: 'Laptop sync', notYetSync: 'not yet', syncOld: 'late',
       notInTest: 'Not in the TEST copy yet.', signIn: 'Sign in', email: 'Email', password: 'Password', signOut: 'Sign out', latestTasks: 'Latest tasks',
       moneyOnly: 'Money: display only', options: 'Choices', taskOpen: 'open', invLines: 'lines',
       tt_stock_check: 'Stock and rate check', tt_notebook_lookup: 'Shortage notebook', tt_status_read: 'Ordering status', tt_request_check: 'Request check',
-      tt_chat_read: 'WhatsApp read in Chrome', tt_question: 'Eplus question', tt_owner_review: 'Review', tt_wa_send: 'WhatsApp message', doneTag: 'done' },
-    ar: { testNote: 'نسخة تجربة: للعرض بس. القرارات في التطبيق الحالي.', laptopSync: 'مزامنة اللابتوب', notYetSync: 'لسه', syncOld: 'متأخرة',
+      tt_chat_read: 'WhatsApp read in Chrome', tt_question: 'Eplus question', tt_owner_review: 'Review', tt_wa_send: 'WhatsApp message', doneTag: 'done',
+      sending: 'Sending to the laptop…', applying: 'The laptop is doing it…', actFailed: 'Not done', laptopOn: 'Laptop connected', laptopOff: 'Laptop not connected: answers wait until it is back',
+      workerOff: 'Laptop connected, answers not linked yet', handoff: 'Assistant: review and do it', moneyNote: 'Money card' },
+    ar: { testNote: 'نسخة تجربة. الردود هنا بتتنفذ على اللابتوب بالتطبيق الحالي.', laptopSync: 'مزامنة اللابتوب', notYetSync: 'لسه', syncOld: 'متأخرة',
       notInTest: 'لسه مش موجودة في نسخة التجربة.', signIn: 'دخول', email: 'الإيميل', password: 'كلمة السر', signOut: 'خروج', latestTasks: 'آخر المهام',
       moneyOnly: 'فلوس: للعرض بس', options: 'الاختيارات', taskOpen: 'مفتوحة', invLines: 'سطر',
       tt_stock_check: 'فحص رصيد ومعدل', tt_notebook_lookup: 'كشكول النواقص', tt_status_read: 'حالة الطلبيات', tt_request_check: 'فحص طلب',
-      tt_chat_read: 'قراءة واتساب في كروم', tt_question: 'سؤال من Eplus', tt_owner_review: 'مراجعة', tt_wa_send: 'رسالة واتساب', doneTag: 'خلص' },
+      tt_chat_read: 'قراءة واتساب في كروم', tt_question: 'سؤال من Eplus', tt_owner_review: 'مراجعة', tt_wa_send: 'رسالة واتساب', doneTag: 'خلص',
+      sending: 'بيتبعت للابتوب…', applying: 'اللابتوب بينفذ…', actFailed: 'ما اتنفذش', laptopOn: 'اللابتوب متصل', laptopOff: 'اللابتوب مش متصل: الردود هتستنى لحد ما يرجع',
+      workerOff: 'اللابتوب متصل، بس الردود لسه مش مربوطة', handoff: 'المساعد يراجعها وينفذ', moneyNote: 'كارت فلوس' },
   };
   let lang = localStorage.getItem('lang') || 'ar';
   const t = (k) => (X[lang] && X[lang][k]) || (L[lang] && L[lang][k]) || X.en[k] || (L.en && L.en[k]) || k;
@@ -33,7 +38,7 @@
   }
   const pill = (txt, cls) => h('span', { class: 'pill ' + (cls || '') }, txt);
   const arr = (v) => (Array.isArray(v) ? v : (v === null || v === undefined ? [] : [v]));
-  const statePill = (s) => pill(s === 'completed' ? t('doneTag') : s, s === 'completed' ? 'ok' : s === 'failed' || s === 'requires_manual_review' ? 'bad' : s === 'canceled' ? '' : 'warn');
+  const statePill = (s) => pill(s === 'completed' ? t('doneTag') : s === 'running' ? t('running') : s, s === 'completed' ? 'ok' : s === 'failed' || s === 'requires_manual_review' ? 'bad' : s === 'canceled' ? '' : 'warn');
   const LOCAL_TZ = 'Africa/Cairo';
   const TZ_OK = (() => { try { new Intl.DateTimeFormat('en-GB', { timeZone: LOCAL_TZ }); return true; } catch (e) { return false; } })();
   const tz = (o) => (TZ_OK ? Object.assign({ timeZone: LOCAL_TZ }, o) : o);
@@ -56,7 +61,7 @@
 
   // ---------------- data (Supabase, read only) ----------------
   async function q(p) { const { data, error } = await p; if (error) throw new Error(error.message); return data; }
-  const openCards = () => q(sb.from('card').select('*').eq('state', 'open').like('dedupe_key', 'live|%'));
+  const openCards = () => q(sb.from('card').select('*').in('state', ['open', 'answered']).like('dedupe_key', 'live|%'));
   const syncInfo = () => q(sb.from('bridge_status').select('at,info').maybeSingle());
   const latestTasks = (n) => q(sb.from('task').select('id,type,state,session,summary,updated_at').order('updated_at', { ascending: false }).limit(n));
   const SECS = ['items', 'accounts', 'other'];
@@ -69,7 +74,7 @@
   // ---------------- views ----------------
   const testNote = () => h('p', { class: 'muted small center' }, t('testNote'));
   async function today() {
-    const [cards, s, tasks] = await Promise.all([openCards(), syncInfo(), latestTasks(5)]);
+    const [all, s, tasks] = await Promise.all([openCards(), syncInfo(), latestTasks(5)]); const cards = all.filter((c) => c.state === 'open');
     setDot(s); setBadge(cards.length);
     const go = (hash) => () => { location.hash = hash; };
     const widget = (cls, hash, title, status, body) => h('div', { class: 'card widget ' + (cls || ''), role: 'link', tabindex: '0', onclick: go(hash) },
@@ -113,16 +118,107 @@
     return h('div', { class: 'onlist small' }, h('div', { class: 'muted' }, t('onListTitle')),
       ls.map((m) => h('div', { dir: 'auto' }, (m.match === 'similar' ? t('similarOn') + ': ' : '') + m.name + (m.qty ? ' ×' + m.qty : '') + ' · ' + where(m) + (m.approved ? ' (' + m.approved + ')' : ''))));
   };
-  const money = (c) => (c.is_money ? pill(t('moneyOnly'), 'warn') : null);
+  const money = (c) => (c.is_money ? pill(t('moneyNote'), 'warn') : null);
 
-  // one Decide card, drawn like the live app's but without its buttons
+  // ---------------- answers (S3): Supabase queue -> laptop worker -> the live app's own API ----------------
+  let recentActs = {};     // card id -> its latest action (last 6 h)
+  const loadActs = async () => {
+    const since = new Date(Date.now() - 6 * 3600000).toISOString();
+    const rows = await q(sb.from('card_action').select('id,card_id,verb,state,error,created_at').gte('created_at', since).order('id', { ascending: true }));
+    recentActs = {}; rows.forEach((a) => { recentActs[a.card_id] = a; });
+  };
+  const ackBox = () => { const cb = h('input', { type: 'checkbox', checked: true }); return { el: h('label', { class: 'check small ack' }, cb, t('ackTeam')), on: () => cb.checked }; };
+  const allListed = (names, on) => { const same = arr(on).filter((m) => m.match === 'same').map((m) => m.item); return names.length > 0 && names.every((n) => same.includes(n)); };
+  const nl = (s) => String(s || '').replace(/\\n/g, '\n');
+  async function act(c, verb, payload, btn, out) {
+    const box = btn && btn.closest('.card'); if (box) box.querySelectorAll('button, input').forEach((e) => { e.disabled = true; });
+    out.className = 'small muted'; out.textContent = t('sending');
+    try { await q(sb.rpc('submit_card_action', { p_card: c.id, p_verb: verb, p_payload: payload || {} })); out.textContent = t('applying'); }
+    catch (e) { out.className = 'small bad'; out.textContent = t('actFailed') + ': ' + e.message; if (box) box.querySelectorAll('button, input').forEach((x) => { x.disabled = false; }); }
+  }
+  function controls(c) {
+    const x = c.context || {}, k = c.kind, out = h('div', { class: 'small' });
+    const last = recentActs[c.id];
+    if (c.state === 'answered') return h('div', { class: 'small muted' }, t('applying'));
+    if (last && last.state === 'failed') { out.className = 'small bad'; out.textContent = t('actFailed') + ': ' + (last.error === 'orderDone' ? nl(t('orderDoneQ')).split('\n')[0] : (last.error || '')); }
+    const b = (label, cls, fn) => h('button', { class: cls, type: 'button', onclick: (e) => fn(e.target) }, label);
+    const dismissBtn = (label, ack) => b(t(label), 'quiet', (el) => act(c, 'dismiss', { ack: ack ? ack.on() : false }, el, out));
+    if (k === 'question') {
+      const tb = h('input', { dir: 'auto', maxlength: '300', placeholder: t('yourAnswer'), 'aria-label': t('yourAnswer') });
+      const send = (ans, el) => { if (ans) act(c, 'answer', { answer: ans }, el, out); };
+      return [arr(x.options).length ? h('div', { class: 'actions' }, arr(x.options).map((o) => b(o, 'primary', (el) => send(o, el)))) : null,
+        h('div', { class: 'row' }, tb, b(t('sendAnswer'), 'quiet', (el) => send(tb.value.trim(), el))), out];
+    }
+    if (k === 'approval') {
+      const a = x.approval || {};
+      return [h('div', { class: 'actions' }, b(t('reject'), 'quiet', (el) => act(c, 'reject', {}, el, out)),
+        b(t('approve'), 'primary', (el) => { if (confirm(t('confirmApprove') + ' ' + (a.to || '') + '?\n\n' + (a.text || '') + '\n\n' + t('code') + ' ' + (a.code || ''))) act(c, 'approve', {}, el, out); })), out];
+    }
+    if (k === 'request') {
+      const m = x.request || {}, ack = ackBox();
+      return [ack.el, h('div', { class: 'actions' }, dismissBtn(allListed(arr(m.items).map((it) => it.name), x.onList) ? 'alreadyListed' : 'neglect', ack),
+        b(t('checkEplusShort'), 'primary', (el) => act(c, 'check', {}, el, out))), out];
+    }
+    if (k === 'check') {
+      const ck = x.check || {}, res = arr(ck.result), added = arr(ck.added).map(Number), structured = ck.structured !== false, ack = ck.messageId ? ackBox() : null;
+      const boxes = [];
+      const rows = res.map((it, i) => {
+        if (added.includes(i)) return null;
+        const qv = h('input', { class: 'qty', inputmode: 'numeric', value: it.suggested === null || it.suggested === undefined ? '' : String(it.suggested), 'aria-label': t('qty') });
+        const cb = h('input', { type: 'checkbox', checked: Number(it.suggested) > 0 });
+        const nt = h('input', { class: 'rnote' + (cb.checked ? '' : ' hidden'), dir: 'auto', maxlength: '200', placeholder: t('noteForEplus'), 'aria-label': t('noteForEplus') });
+        cb.addEventListener('change', () => nt.classList.toggle('hidden', !cb.checked));
+        if (!structured) qv.addEventListener('input', () => { cb.checked = !!qv.value.trim(); nt.classList.toggle('hidden', !cb.checked); });
+        boxes.push({ i, cb, qv, nt });
+        return h('div', { class: 'rline' }, h('div', { class: 'row small' }, h('label', { class: 'check', dir: 'auto' }, cb, (it.name || '?') + (it.code ? ' · ' + it.code : '')), qv),
+          structured ? h('div', { class: 'small muted' }, t('stock') + ' ' + (it.stock ?? '?') + ' · ' + t('rate') + ' ' + (it.rate ?? '?') + ' · ' + t('suggested') + ' ' + (it.suggested === 0 ? t('notNeeded') : (it.suggested ?? '?'))) : null,
+          it.note && structured ? h('div', { class: 'small muted', dir: 'auto' }, it.note) : null, nt);
+      });
+      const leftNames = res.map((it, i) => (added.includes(i) ? null : (it.name || it.code || ''))).filter((n) => n !== null);
+      const add = (el, nextNight) => {
+        const picks = boxes.filter((y) => y.cb.checked).map((y) => ({ i: y.i, qty: y.qv.value.trim(), note: y.nt.value.trim() || undefined }));
+        if (!picks.length) return;
+        if (picks.some((p) => !p.qty && (res[p.i].suggested === null || res[p.i].suggested === undefined))) { out.textContent = t('qtyNeeded'); return; }
+        const pl = { picks, ack: ack ? ack.on() : false }; if (nextNight) pl.nextNight = true;
+        act(c, 'add_tonight', pl, el, out);
+      };
+      const retry = last && last.state === 'failed' && last.error === 'orderDone';
+      return [!structured ? h('div', { class: 'small muted' }, t('checkWordsOnly')) : null, rows, ack ? ack.el : null,
+        h('div', { class: 'actions' }, dismissBtn(allListed(leftNames, x.onList) ? 'alreadyListed' : 'neglect', ack),
+          b(t('addTonightList'), 'primary', (el) => { if (retry) { if (confirm(nl(t('orderDoneQ')))) add(el, true); } else add(el, false); })), out];
+    }
+    if (k === 'dontorder') {
+      const ack = ackBox();
+      return [ack.el, h('div', { class: 'actions' }, b(t('keepOrdering'), 'quiet', (el) => act(c, 'keep', { ack: ack.on() }, el, out)),
+        b(t('neverOrder'), 'primary', (el) => act(c, 'never', { ack: ack.on() }, el, out))), out];
+    }
+    if (k === 'invoices') {
+      const rows = arr(x.finished).map((it) => {
+        const cb = h('input', { type: 'checkbox', checked: true });
+        return { it, cb, el: h('div', { class: 'rline' }, h('label', { class: 'check', dir: 'auto' }, cb, [it.company, it.serial, it.date].filter(Boolean).join(' · ')),
+          h('div', { class: 'small', dir: 'auto' }, (it.item || '') + ' ×' + (it.qty ?? '') + (it.net ? ' · ' + it.net : ''))) };
+      });
+      return [rows.map((r) => r.el), h('div', { class: 'actions' }, dismissBtn('invLater', null),
+        b(t('invQueue'), 'primary', (el) => { const picked = rows.filter((r) => r.cb.checked).map((r) => r.it.row); if (!picked.length) { out.textContent = t('invPick'); return; } act(c, 'inv_queue', { rows: picked }, el, out); })), out];
+    }
+    if (k === 'urgent') return [h('div', { class: 'actions' }, dismissBtn('dismiss', null), b(t('handoff'), 'primary', (el) => act(c, 'handoff', {}, el, out))), out];
+    if (k === 'run' || k === 'missed') return [h('div', { class: 'actions' }, dismissBtn('dismiss', null)), out];
+    return out;     // held: in the current app for now
+  }
+  const laptopLine = (s) => {
+    const age = s ? (Date.now() - new Date(s.at).getTime()) / 1000 : 1e9;
+    const on = age < 90, paired = !!(s && s.info && s.info.worker);
+    return h('div', { class: 'small ' + (on && paired ? 'muted' : 'bad') }, on ? (paired ? t('laptopOn') : t('workerOff')) : t('laptopOff'));
+  };
+
+  // one Decide card
   function cardEl(c) {
     const x = c.context || {}; const k = c.kind;
     const head = (title, right) => h('div', { class: 'row small' }, h('strong', { dir: 'auto' }, title), right);
     let body = [];
     if (k === 'question') {
       body = [h('div', { class: 'row' }, h('strong', {}, (x.skill ? t(SKILL_LABEL[x.skill] || x.skill) : t('eplusAsks')) + ' · ' + (x.task || '')), pill(t('answer'), 'warn')),
-        h('div', { class: 'qtext', dir: 'auto' }, x.question || c.body), arr(x.options).length ? h('div', { class: 'small muted', dir: 'auto' }, t('options') + ': ' + arr(x.options).join(' · ')) : null];
+        h('div', { class: 'qtext', dir: 'auto' }, x.question || c.body)];
     } else if (k === 'approval') {
       const a = x.approval || {};
       body = [h('div', { class: 'row' }, h('strong', {}, t('apprTitle') + ' · ' + (a.task || '')), pill(t('code') + ' ' + (a.code || ''), 'warn')),
@@ -131,8 +227,6 @@
       const ck = x.check || {}; const res = arr(ck.result), added = arr(ck.added).map(Number), open = ck.state === 'completed';
       body = [head((open ? t('checkReady') : ck.state === 'failed' ? t('checkFailed') : t('checkNeedsYou')) + ' · ' + (ck.requestedBy || ck.conversation || ck.task || ''), pill(ck.task || '', open ? 'info' : 'warn')),
         (!open && (ck.summary || ck.error)) ? h('div', { class: 'qtext', dir: 'auto' }, ck.summary || ck.error) : null,
-        res.map((it, i) => (added.includes(i) ? null : h('div', { class: 'rline' }, h('div', { class: 'small', dir: 'auto' }, (it.name || '?') + (it.code ? ' · ' + it.code : '')),
-          h('div', { class: 'small muted' }, t('stock') + ' ' + (it.stock ?? '?') + ' · ' + t('rate') + ' ' + (it.rate ?? '?') + ' · ' + t('suggested') + ' ' + (it.suggested === 0 ? t('notNeeded') : (it.suggested ?? '?')))))),
         onListBox(x.onList)];
     } else if (k === 'request') {
       const m = x.request || {};
@@ -143,8 +237,7 @@
         h('ul', { class: 'items' }, arr(x.items).map((it) => h('li', { dir: 'auto' }, it.name)))];
     } else if (k === 'invoices') {
       const rest = [x.selling ? x.selling + ' ' + t('invSelling') : '', x.unmatched ? x.unmatched + ' ' + t('invUnmatched') : ''].filter(Boolean).join(' · ');
-      body = [h('div', { class: 'row' }, h('strong', {}, t('invTitle') + ' · ' + arr(x.finished).length), pill(x.task || '', 'info')), rest ? h('div', { class: 'small muted' }, rest) : null,
-        itemList(x.finished, (it) => [it.company, it.serial, it.date].filter(Boolean).join(' · ') + ' — ' + (it.item || '') + ' ×' + (it.qty ?? '') + (it.net ? ' · ' + it.net : ''), 6)];
+      body = [h('div', { class: 'row' }, h('strong', {}, t('invTitle') + ' · ' + arr(x.finished).length), pill(x.task || '', 'info')), rest ? h('div', { class: 'small muted' }, rest) : null];
     } else if (k === 'run') {
       body = [h('div', { class: 'row' }, h('strong', {}, t(SKILL_LABEL[x.skill] || x.skill || '') + ' · ' + (x.task || '')), statePill(x.state || '')), h('div', { class: 'small', dir: 'auto' }, x.summary || '')];
     } else if (k === 'urgent' || k === 'missed') {
@@ -155,11 +248,11 @@
     } else {
       body = [head(c.title, null), h('div', { class: 'small', dir: 'auto' }, c.body || '')];
     }
-    return h('div', { class: 'card rsec' }, body, money(c));
+    return h('div', { class: 'card rsec' }, body, money(c), controls(c));
   }
 
   async function decide() {
-    const cards = sortCards(await openCards()); setBadge(cards.length);
+    const [cs, s] = await Promise.all([openCards(), syncInfo(), loadActs()]); const cards = sortCards(cs); setBadge(cards.filter((c) => c.state === 'open').length); setDot(s);
     const shown = cards.map((c) => ({ el: cardEl(c), sec: SECS.includes(c.section) ? c.section : 'other' }));
     const counts = {}; SECS.forEach((s) => { counts[s] = shown.filter((x) => x.sec === s).length; });
     let tab = sessionStorage.getItem('decideTab') || 'items';
@@ -172,8 +265,48 @@
       list.replaceChildren(...(mine.length ? mine : [h('div', { class: 'card muted' }, t('secEmpty'))]));
     };
     draw();
-    return [h('h1', {}, t('tDecide') + (cards.length ? ' · ' + cards.length : '')),
+    return [h('h1', {}, t('tDecide') + (cards.length ? ' · ' + cards.length : '')), laptopLine(s),
       cards.length ? [h('div', { class: 'actions decidetabs', role: 'group', 'aria-label': t('tDecide') }, segBtns), list] : h('div', { class: 'card muted' }, t('nothingNeeds')), testNote()];
+  }
+
+  // ---------------- Orders + WhatsApp (S3): the live app's own data for these screens, copied by the bridge ----------------
+  const viewData = async (name) => { const r = await q(sb.from('view_snapshot').select('data').eq('name', name).maybeSingle()); return (r && r.data) || {}; };
+  const FINAL = ['completed', 'failed', 'canceled'];
+  async function orders() {
+    const [d, s] = await Promise.all([viewData('orders'), syncInfo()]); setDot(s);
+    if (d.error) return [h('h1', {}, t('ordersTitle')), h('div', { class: 'card bad' }, d.error)];
+    const st = d.state || {}, runs = arr(d.runs), log = d.log || {}, rq = d.requests || {};
+    const stateCard = h('div', { class: 'card rsec' }, h('div', { class: 'row' }, h('strong', {}, t('rOrderingStatus')),
+        st.paused ? pill(t('paused'), 'warn') : st.freeze === true ? pill(t('freezeOn'), 'warn') : st.freeze === false ? pill(t('freezeOff'), 'ok') : null),
+      st.latest ? h('div', { class: 'small', dir: 'auto' }, st.latest) : null);
+    const runEl = (x) => h('div', { class: 'card rsec' }, h('div', { class: 'row' }, h('strong', {}, t(SKILL_LABEL[x.skill] || x.skill || '') + ' · ' + x.task), statePill(x.state)),
+      h('div', { class: 'small muted' }, fmtTime(x.updatedAt || x.createdAt)),
+      x.summary ? h('div', { class: 'small', dir: 'auto' }, x.summary) : null, x.error ? h('div', { class: 'small bad', dir: 'auto' }, x.error) : null,
+      !FINAL.includes(x.state) ? arr(x.events).filter((e) => e.text).map((e) => h('div', { class: 'small muted', dir: 'auto' }, fmtTime(e.at) + ' · ' + e.text)) : null);
+    const open = runs.filter((x) => !FINAL.includes(x.state)), done = runs.filter((x) => FINAL.includes(x.state)).slice(0, 4);
+    const tonight = arr(rq.tonight);
+    const reqCard = h('div', { class: 'card rsec' }, h('div', { class: 'row' }, h('strong', {}, t('tonightRequests')), pill(String(tonight.length), 'info')),
+      tonight.length ? h('ul', { class: 'items' }, tonight.map((x) => h('li', { dir: 'auto' }, (x.name || x.code) + (x.qty ? ' ×' + x.qty : '') + (x.requestedBy ? ' · ' + x.requestedBy : '')))) : null);
+    const byVendor = {}; for (const x of arr(log.rows)) (byVendor[x.vendor] = byVendor[x.vendor] || []).push(x);
+    const blocks = Object.keys(byVendor).sort().map((v) => h('div', { class: 'card' }, h('div', { class: 'row' }, h('strong', {}, v), pill(byVendor[v].length + ' ' + t('items'), 'info')),
+      h('table', {}, h('tbody', {}, ...byVendor[v].map((x) => h('tr', {}, h('td', { class: 'small muted' }, x.code), h('td', { dir: 'auto' }, x.name), h('td', { class: 'num' }, x.required)))))));
+    return [h('h1', {}, t('ordersTitle')), stateCard, open.map(runEl), reqCard,
+      h('h2', {}, t('ordersLog') + (log.date ? ' · ' + log.date : '')), blocks.length ? blocks : h('div', { class: 'card muted' }, t('noOrders')),
+      done.length ? [h('h2', {}, t('tasks')), done.map(runEl)] : null, testNote()];
+  }
+  async function inbox() {
+    const [d, s] = await Promise.all([viewData('inbox'), syncInfo()]); setDot(s);
+    if (d.error) return [h('h1', {}, t('inboxTitle')), h('div', { class: 'card bad' }, d.error)];
+    const items = arr(d.messages).map((m) => {
+      const urg = (m.urgency || '').toLowerCase();
+      return h('div', { class: 'card msg' },
+        h('div', { class: 'row' }, h('span', { class: 'who', dir: 'auto' }, m.conversation), h('span', { class: 'small muted' }, fmtTime(m.message_time || m.processed_at))),
+        m.summary ? h('div', { class: 'sum', dir: 'auto' }, m.summary) : null,
+        m.preview_issue ? h('div', { class: 'small muted', dir: 'auto' }, t('previewIssue') + ' ' + m.preview_issue) : null,
+        h('div', { class: 'meta' }, m.category ? pill(m.category, 'info') : null, urg ? pill(urg, urg === 'high' ? 'bad' : urg === 'normal' ? 'warn' : '') : null,
+          m.needs_approval ? pill(t('needApproval'), 'warn') : null, m.kind === 'group' ? pill(t('group')) : null));
+    });
+    return [h('h1', {}, t('inboxTitle')), h('div', { class: 'small muted' }, t('hours72')), items.length ? items : h('div', { class: 'card muted' }, t('noMessages')), testNote()];
   }
 
   const notYet = (key) => async () => [h('h1', {}, t(key)), h('div', { class: 'card muted' }, t('notInTest'))];
@@ -199,10 +332,12 @@
       h('div', { class: 'actions' }, h('button', { class: 'primary', type: 'button', onclick: go }, t('signIn')))), testNote());
   }
 
-  const routes = { today, decide, orders: notYet('tOrders'), inbox: notYet('tInbox'), ai: notYet('tAi'), more, tasks };
+  const routes = { today, decide, orders, inbox, ai: notYet('tAi'), more, tasks };
   let busy = false, again = false;
   async function route(soft) {
-    if (busy) { again = true; return; } busy = true;
+    if (busy) { again = true; return; }
+    if (soft && view.contains(document.activeElement) && document.activeElement.matches('input, textarea')) { setTimeout(() => route(true), 4000); return; }
+    busy = true;
     const name = (location.hash || '#today').slice(1);
     const fn = routes[name] || today;
     document.querySelectorAll('.tabs a').forEach((a) => a.classList.toggle('on', a.dataset.tab === name || (name === 'tasks' && a.dataset.tab === 'more')));
@@ -220,6 +355,8 @@
     if (chan) sb.removeChannel(chan);
     chan = sb.channel('live')
       .on('postgres_changes', { event: '*', schema: 'public', table: 'card' }, () => route(true))
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'view_snapshot' }, () => { const n = (location.hash || '#today').slice(1); if (n === 'orders' || n === 'inbox') route(true); })
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'card_action' }, () => { const n = (location.hash || '#today').slice(1); if (n === 'decide') route(true); })
       .on('postgres_changes', { event: '*', schema: 'public', table: 'task' }, () => { const n = (location.hash || '#today').slice(1); if (n === 'today' || n === 'tasks') route(true); })
       .on('postgres_changes', { event: '*', schema: 'public', table: 'bridge_status' }, (p) => { setDot(p.new); const n = (location.hash || '#today').slice(1); if (n === 'today' || n === 'more') route(true); })
       .subscribe();
