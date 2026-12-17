@@ -12,14 +12,14 @@
       tt_stock_check: 'Stock and rate check', tt_notebook_lookup: 'Shortage notebook', tt_status_read: 'Ordering status', tt_request_check: 'Request check',
       tt_chat_read: 'WhatsApp read in Chrome', tt_question: 'Eplus question', tt_owner_review: 'Review', tt_wa_send: 'WhatsApp message', doneTag: 'done',
       sending: 'Sending to the laptop…', applying: 'The laptop is doing it…', actFailed: 'Not done', laptopOn: 'Laptop connected', laptopOff: 'Laptop not connected: answers wait until it is back',
-      workerOff: 'Laptop connected, answers not linked yet', handoff: 'Assistant: review and do it', moneyNote: 'Money card' },
+      workerOff: 'Laptop connected, answers not linked yet', handoff: 'Assistant: review and do it', moneyNote: 'Money card', confirmSendRun: 'This run sends WhatsApp messages. Start it?' },
     ar: { testNote: 'نسخة تجربة. الردود هنا بتتنفذ على اللابتوب بالتطبيق الحالي.', laptopSync: 'مزامنة اللابتوب', notYetSync: 'لسه', syncOld: 'متأخرة',
       notInTest: 'لسه مش موجودة في نسخة التجربة.', signIn: 'دخول', email: 'الإيميل', password: 'كلمة السر', signOut: 'خروج', latestTasks: 'آخر المهام',
       moneyOnly: 'فلوس: للعرض بس', options: 'الاختيارات', taskOpen: 'مفتوحة', invLines: 'سطر',
       tt_stock_check: 'فحص رصيد ومعدل', tt_notebook_lookup: 'كشكول النواقص', tt_status_read: 'حالة الطلبيات', tt_request_check: 'فحص طلب',
       tt_chat_read: 'قراءة واتساب في كروم', tt_question: 'سؤال من Eplus', tt_owner_review: 'مراجعة', tt_wa_send: 'رسالة واتساب', doneTag: 'خلص',
       sending: 'بيتبعت للابتوب…', applying: 'اللابتوب بينفذ…', actFailed: 'ما اتنفذش', laptopOn: 'اللابتوب متصل', laptopOff: 'اللابتوب مش متصل: الردود هتستنى لحد ما يرجع',
-      workerOff: 'اللابتوب متصل، بس الردود لسه مش مربوطة', handoff: 'المساعد يراجعها وينفذ', moneyNote: 'كارت فلوس' },
+      workerOff: 'اللابتوب متصل، بس الردود لسه مش مربوطة', handoff: 'المساعد يراجعها وينفذ', moneyNote: 'كارت فلوس', confirmSendRun: 'التشغيل ده بيبعت رسايل واتساب. أبدأ؟' },
   };
   let lang = localStorage.getItem('lang') || 'ar';
   const t = (k) => (X[lang] && X[lang][k]) || (L[lang] && L[lang][k]) || X.en[k] || (L.en && L.en[k]) || k;
@@ -272,27 +272,109 @@
   // ---------------- Orders + WhatsApp (S3): the live app's own data for these screens, copied by the bridge ----------------
   const viewData = async (name) => { const r = await q(sb.from('view_snapshot').select('data').eq('name', name).maybeSingle()); return (r && r.data) || {}; };
   const FINAL = ['completed', 'failed', 'canceled'];
+  // ---------------- Orders screen commands (S3): the live app's "Tonight" form, sent through the worker to /api/skill ----------------
+  // Same form, fields and defaults as the live app (supplier lists come from the live app at runtime); same confirmations:
+  // none to start a run (owner 01/12, fewer popups), one before "stop and unsend".
+  const loadCmds = async () => q(sb.from('owner_command').select('id,verb,payload,state,error,result,created_at').gte('created_at', new Date(Date.now() - 15 * 60000).toISOString()).order('id', { ascending: false }).limit(5));
+  async function sendCmd(verb, payload, out, btn) {
+    if (btn) btn.disabled = true; out.className = 'small muted'; out.textContent = t('sending');
+    try { await q(sb.rpc('submit_command', { p_verb: verb, p_payload: payload })); out.textContent = t('applying'); }
+    catch (e) { out.className = 'small bad'; out.textContent = t('actFailed') + ': ' + e.message; if (btn) btn.disabled = false; }
+  }
+  function cmdLine(c) {
+    if (!c) return null;
+    const what = c.verb === 'skill_start' ? t(SKILL_LABEL[{ order: 'Order', review: 'Review', close: 'Close', clean_notebook: 'Clean notebook', invoices: 'Invoices' }[(c.payload || {}).skill]] || 'open') : t('stopRun') + ' ' + ((c.payload || {}).task || '');
+    const st = c.state === 'failed' ? t('actFailed') + ': ' + (c.error || '') : c.state === 'done' ? t('doneTag') + ((c.result || {}).task ? ' · ' + c.result.task : '') : t('applying');
+    return h('div', { class: 'small ' + (c.state === 'failed' ? 'bad' : 'muted'), dir: 'auto' }, fmtTime(c.created_at) + ' · ' + what + ' · ' + st);
+  }
+  function stopBtn(x, out) {
+    if (x.state === 'queued') return h('button', { class: 'quiet', type: 'button', onclick: (e) => sendCmd('skill_cancel', { task: x.task, unsend: false }, out, e.target) }, t('cancelRun'));
+    const panel = h('div', { class: 'stopchoice hidden' }, h('div', { class: 'small' }, t('stopAsk')),
+      h('button', { class: 'danger', type: 'button', onclick: (e) => { if (confirm(t('stopUnsend') + ' — ' + x.task + '?')) sendCmd('skill_cancel', { task: x.task, unsend: true }, out, e.target); } }, t('stopUnsend')),
+      h('button', { class: 'quiet', type: 'button', onclick: (e) => sendCmd('skill_cancel', { task: x.task, unsend: false }, out, e.target) }, t('stopKeep')),
+      h('div', { class: 'small muted' }, t('stopConfirm')));
+    return h('div', { class: 'stopwrap' }, h('button', { class: 'danger', type: 'button', onclick: () => panel.classList.toggle('hidden') }, t('stopRun')), panel);
+  }
+  function runCard(x) {
+    const p = x.params || {}, out = h('div', { class: 'small' }), seqs = arr(p.sequence).filter(Boolean);
+    return h('div', { class: 'card rsec' },
+      h('div', { class: 'row' }, h('strong', {}, x.task + ' · ' + t(SKILL_LABEL[x.skill] || x.skill || '')), h('span', {}, p.dryRun ? pill(t('testTag'), 'info') : null, ' ', statePill(x.state))),
+      seqs.length ? h('div', { class: 'small muted' }, seqs.join(' → ') + (p.supplyDays ? ' · ' + p.supplyDays + ' ' + t('daysWord') : '')) : null,
+      p.note ? h('div', { class: 'small muted', dir: 'auto' }, p.note) : null,
+      arr(x.events).filter((e) => e.event !== 'created').map((e) => h('div', { class: 'rline small' }, h('span', { class: 'muted' }, fmtTime(e.at) + ' · '), h('span', { dir: 'auto' }, e.text || e.event))),
+      x.summary && FINAL.includes(x.state) ? h('div', { class: 'small', dir: 'auto' }, x.summary) : null,
+      arr(x.questions).length ? h('div', { class: 'proposal' }, h('strong', { class: 'small' }, t('questionsLabel')), h('ul', { class: 'items' }, arr(x.questions).map((qq) => h('li', { dir: 'auto' }, qq)))) : null,
+      arr(x.plan).length ? h('details', { class: 'rdetails' }, h('summary', {}, t('planLabel') + ' (' + arr(x.plan).length + ')'), h('ol', { class: 'items' }, arr(x.plan).map((qq) => h('li', { dir: 'auto' }, qq)))) : null,
+      !FINAL.includes(x.state) ? h('div', { class: 'actions' }, stopBtn(x, out)) : null, out);
+  }
+  function tonightSection(d, cmds) {
+    const st = d.state || {}, runs = arr(d.runs);
+    const isOpen = (x) => !FINAL.includes(x.state), isMain = (x) => x.skill !== 'Manual order';
+    const open = runs.find((x) => isOpen(x) && isMain(x)) || runs.find(isOpen);
+    const pending = arr(cmds).some((c) => c.verb === 'skill_start' && (c.state === 'queued' || c.state === 'taken'));
+    const busy = runs.some((x) => isOpen(x) && isMain(x)) || d.emergencyStop || pending;
+    const out = h('div', { class: 'small' });
+    const note = h('textarea', { rows: '2', maxlength: '300', dir: 'auto', placeholder: t('skillNote'), 'aria-label': t('skillNote') });
+    const dry = h('input', { type: 'checkbox' });
+    const dirty = () => { view.dataset.dirty = '1'; };     // his choices on the form: a timed refresh waits (as the live app)
+    note.addEventListener('input', dirty); dry.addEventListener('change', dirty);
+    const SENDS = ['order', 'close'];
+    const start = (skill, params, btn) => { if (SENDS.includes(skill) && !dry.checked && !confirm(t(skill === 'order' ? 'startOrder' : 'closeDay') + ': ' + t('confirmSendRun'))) return; delete view.dataset.dirty; params.note = note.value.trim(); params.dryRun = dry.checked; sendCmd('skill_start', { skill, params }, out, btn); };
+    let days = 8;
+    const DAYS = [3, 5, 8, 10];
+    const dayBtns = DAYS.map((dd) => h('button', { type: 'button', class: dd === days ? 'primary' : 'quiet', 'aria-pressed': dd === days ? 'true' : 'false', onclick: () => { dirty(); days = dd; dayBtns.forEach((b, i) => { const on = DAYS[i] === dd; b.className = on ? 'primary' : 'quiet'; b.setAttribute('aria-pressed', on ? 'true' : 'false'); }); } }, String(dd)));
+    const daysRow = h('div', { class: 'daysrow' }, h('label', { class: 'small' }, t('supplyDays')), h('div', { class: 'daybtns', role: 'group', 'aria-label': t('supplyDays') }, dayBtns, h('span', { class: 'small muted' }, t('daysWord'))));
+    const MAIN = arr(d.mainSup), ALL = arr(d.allOrder);
+    const sunday = new Date().toLocaleDateString('en-US', tz({ weekday: 'long' })) === 'Sunday';
+    let seq = arr(d.defaultSeq).filter((x) => !(sunday && x === d.sundaySkip));
+    const preview = h('div', { class: 'small', dir: 'ltr' });
+    const chipWrap = h('div', { class: 'seqchips', role: 'group', 'aria-label': t('seqLabel') });
+    const startBtn = h('button', { class: 'primary', type: 'button', disabled: busy, onclick: (e) => {
+      if (!seq.length) return; const sq = seq.slice();
+      start('order', { firstSupplier: sq[0], sequence: sq, skip: MAIN.filter((x) => !sq.includes(x)), supplyDays: days }, e.target); } }, t('startOrder'));
+    const draw = () => {
+      chipWrap.replaceChildren(...ALL.map((sname) => {
+        const n = seq.indexOf(sname) + 1;
+        return h('button', { type: 'button', class: 'seqchip' + (n ? ' on' : ''), 'aria-pressed': n ? 'true' : 'false', onclick: () => { dirty(); const i = seq.indexOf(sname); if (i >= 0) seq.splice(i, 1); else seq.push(sname); draw(); } },
+          h('span', { class: 'seqnum', 'aria-hidden': 'true' }, n ? String(n) : ''), h('span', {}, sname));
+      }));
+      preview.textContent = seq.length ? seq.join(' → ') : t('seqNone');
+      startBtn.disabled = busy || !seq.length;
+    };
+    draw();
+    const clearBtn = h('button', { class: 'ghost seqclear', type: 'button', onclick: () => { dirty(); seq = []; draw(); } }, t('seqClear'));
+    const orderForm = h('details', { class: 'rdetails', open: !busy }, h('summary', {}, t('startOrder')), daysRow,
+      h('div', { class: 'row' }, h('label', {}, t('seqLabel')), clearBtn), chipWrap, preview, h('div', { class: 'actions' }, startBtn));
+    const simple = (skill, key) => h('button', { class: 'quiet', type: 'button', disabled: busy, onclick: (e) => start(skill, {}, e.target) }, t(key));
+    return [
+      h('h2', {}, t('tonight')),
+      h('div', { class: 'card rsec' },
+        h('div', { class: 'meta' }, pill(st.paused ? t('orderingPaused') : t('orderingActive'), st.paused ? 'warn' : 'ok'),
+          st.freeze === null || st.freeze === undefined ? null : pill(st.freeze ? t('freezeOn') : t('freezeOff'), st.freeze ? 'warn' : 'ok'),
+          d.emergencyStop ? pill(t('emergency') + ' ' + t('on'), 'bad') : null),
+        st.latest ? h('div', { class: 'small muted', dir: 'auto' }, st.latest) : null,
+        st.paused ? h('div', { class: 'small' }, t('pausedNote')) : null,
+        orderForm,
+        h('div', { class: 'actions' }, simple('review', 'review'), simple('clean_notebook', 'cleanNotebook'), simple('close', 'closeDay'), simple('invoices', 'invoicesBtn')),
+        note, h('label', { class: 'check' }, dry, t('dryRun')),
+        h('div', { class: 'small muted' }, t('skillsNote')), arr(cmds).slice(0, 3).map(cmdLine), out),
+      open ? [h('h2', {}, t('runningNow')), runCard(open)] : null,
+      runs.filter((x) => x !== open).length ? h('details', { class: 'card' }, h('summary', {}, t('recentRuns')), runs.filter((x) => x !== open).map(runCard)) : null,
+    ];
+  }
+
   async function orders() {
-    const [d, s] = await Promise.all([viewData('orders'), syncInfo()]); setDot(s);
+    const [d, s, cmds] = await Promise.all([viewData('orders'), syncInfo(), loadCmds()]); setDot(s);
     if (d.error) return [h('h1', {}, t('ordersTitle')), h('div', { class: 'card bad' }, d.error)];
-    const st = d.state || {}, runs = arr(d.runs), log = d.log || {}, rq = d.requests || {};
-    const stateCard = h('div', { class: 'card rsec' }, h('div', { class: 'row' }, h('strong', {}, t('rOrderingStatus')),
-        st.paused ? pill(t('paused'), 'warn') : st.freeze === true ? pill(t('freezeOn'), 'warn') : st.freeze === false ? pill(t('freezeOff'), 'ok') : null),
-      st.latest ? h('div', { class: 'small', dir: 'auto' }, st.latest) : null);
-    const runEl = (x) => h('div', { class: 'card rsec' }, h('div', { class: 'row' }, h('strong', {}, t(SKILL_LABEL[x.skill] || x.skill || '') + ' · ' + x.task), statePill(x.state)),
-      h('div', { class: 'small muted' }, fmtTime(x.updatedAt || x.createdAt)),
-      x.summary ? h('div', { class: 'small', dir: 'auto' }, x.summary) : null, x.error ? h('div', { class: 'small bad', dir: 'auto' }, x.error) : null,
-      !FINAL.includes(x.state) ? arr(x.events).filter((e) => e.text).map((e) => h('div', { class: 'small muted', dir: 'auto' }, fmtTime(e.at) + ' · ' + e.text)) : null);
-    const open = runs.filter((x) => !FINAL.includes(x.state)), done = runs.filter((x) => FINAL.includes(x.state)).slice(0, 4);
+    const log = d.log || {}, rq = d.requests || {};
     const tonight = arr(rq.tonight);
     const reqCard = h('div', { class: 'card rsec' }, h('div', { class: 'row' }, h('strong', {}, t('tonightRequests')), pill(String(tonight.length), 'info')),
       tonight.length ? h('ul', { class: 'items' }, tonight.map((x) => h('li', { dir: 'auto' }, (x.name || x.code) + (x.qty ? ' ×' + x.qty : '') + (x.requestedBy ? ' · ' + x.requestedBy : '')))) : null);
     const byVendor = {}; for (const x of arr(log.rows)) (byVendor[x.vendor] = byVendor[x.vendor] || []).push(x);
     const blocks = Object.keys(byVendor).sort().map((v) => h('div', { class: 'card' }, h('div', { class: 'row' }, h('strong', {}, v), pill(byVendor[v].length + ' ' + t('items'), 'info')),
       h('table', {}, h('tbody', {}, ...byVendor[v].map((x) => h('tr', {}, h('td', { class: 'small muted' }, x.code), h('td', { dir: 'auto' }, x.name), h('td', { class: 'num' }, x.required)))))));
-    return [h('h1', {}, t('ordersTitle')), stateCard, open.map(runEl), reqCard,
-      h('h2', {}, t('ordersLog') + (log.date ? ' · ' + log.date : '')), blocks.length ? blocks : h('div', { class: 'card muted' }, t('noOrders')),
-      done.length ? [h('h2', {}, t('tasks')), done.map(runEl)] : null, testNote()];
+    return [h('h1', {}, t('ordersTitle')), laptopLine(s), tonightSection(d, cmds), reqCard,
+      h('h2', {}, t('ordersLog') + (log.date ? ' · ' + log.date : '')), blocks.length ? blocks : h('div', { class: 'card muted' }, t('noOrders')), testNote()];
   }
   async function inbox() {
     const [d, s] = await Promise.all([viewData('inbox'), syncInfo()]); setDot(s);
@@ -336,7 +418,8 @@
   let busy = false, again = false;
   async function route(soft) {
     if (busy) { again = true; return; }
-    if (soft && view.contains(document.activeElement) && document.activeElement.matches('input, textarea')) { setTimeout(() => route(true), 4000); return; }
+    if (soft && ((view.contains(document.activeElement) && document.activeElement.matches('input, textarea')) || view.dataset.dirty)) { setTimeout(() => route(true), 4000); return; }
+    if (!soft) delete view.dataset.dirty;
     busy = true;
     const name = (location.hash || '#today').slice(1);
     const fn = routes[name] || today;
@@ -356,6 +439,7 @@
     chan = sb.channel('live')
       .on('postgres_changes', { event: '*', schema: 'public', table: 'card' }, () => route(true))
       .on('postgres_changes', { event: '*', schema: 'public', table: 'view_snapshot' }, () => { const n = (location.hash || '#today').slice(1); if (n === 'orders' || n === 'inbox') route(true); })
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'owner_command' }, () => { const n = (location.hash || '#today').slice(1); if (n === 'orders') route(true); })
       .on('postgres_changes', { event: '*', schema: 'public', table: 'card_action' }, () => { const n = (location.hash || '#today').slice(1); if (n === 'decide') route(true); })
       .on('postgres_changes', { event: '*', schema: 'public', table: 'task' }, () => { const n = (location.hash || '#today').slice(1); if (n === 'today' || n === 'tasks') route(true); })
       .on('postgres_changes', { event: '*', schema: 'public', table: 'bridge_status' }, (p) => { setDot(p.new); const n = (location.hash || '#today').slice(1); if (n === 'today' || n === 'more') route(true); })
