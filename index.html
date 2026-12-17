@@ -1,50 +1,34 @@
-<!DOCTYPE html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pharmacy Manager TEST</title>
-<style>
- body{font-family:-apple-system,system-ui,sans-serif;margin:0;padding:16px;background:#f6f6f4;color:#222}
- h1{font-size:18px;margin:0 0 4px} .tag{background:#c0392b;color:#fff;font-size:11px;padding:2px 6px;border-radius:4px}
- form,.card{background:#fff;border-radius:10px;padding:12px;margin:10px 0;box-shadow:0 1px 2px #0001}
- input,button{font-size:16px;padding:8px;margin:4px 0;width:100%;box-sizing:border-box}
- .meta{color:#777;font-size:12px} .money{border-left:4px solid #c0392b} #status{color:#777;font-size:12px}
-</style></head><body>
-<h1>Pharmacy Manager <span class="tag">TEST</span></h1>
-<div id="status">Not signed in</div>
-<form id="login"><input id="email" type="email" placeholder="Email" autocomplete="username" required>
-<input id="pw" type="password" placeholder="Password" autocomplete="current-password" required><button>Sign in</button></form>
-<div id="app" hidden><button id="out">Sign out</button><div id="sync" class="meta"></div><h2 style="font-size:16px">Decide</h2><div id="cards"></div><h2 style="font-size:16px">Tasks (latest 30)</h2><div id="tasks"></div></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js"></script>
-<script>
-const sb = supabase.createClient(PM_TEST.url, PM_TEST.anonKey);
-const $ = id => document.getElementById(id);
-const cairo = t => new Date(t).toLocaleString('en-GB',{timeZone:'Africa/Cairo',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-async function load(){
-  const {data, error} = await sb.from('card').select('*').eq('state','open').order('updated_at',{ascending:false});
-  if (error) { $('cards').textContent = 'Error: ' + error.message; return; }
-  $('cards').innerHTML = data.length ? data.map(c => `<div class="card ${c.is_money?'money':''}">
-    <b>${esc(c.title)}</b><div>${esc(c.body)}</div>
-    <div class="meta">${esc(c.section)} · ${esc(c.kind)} · ${cairo(c.updated_at)}${c.repeats>1?' · asked '+c.repeats+'x':''}${c.is_money?' · money: display only':''}</div></div>`).join('')
-    : '<div class="meta">Nothing to decide.</div>';
-  const t = await sb.from('task').select('id,title,state,session,updated_at').order('updated_at',{ascending:false}).limit(30);
-  $('tasks').innerHTML = (t.data||[]).map(x => `<div class="card"><b>${esc(x.title)}</b><div class="meta">${esc(x.state)} · ${esc(x.session)} · ${cairo(x.updated_at)}</div></div>`).join('');
-  const b = await sb.from('bridge_status').select('at').maybeSingle();
-  $('sync').textContent = b.data ? 'Laptop sync: ' + cairo(b.data.at) : 'Laptop sync: not yet';
-  $('status').textContent = 'Loaded ' + cairo(new Date());
-}
-let chan;
-async function show(session){
-  $('login').hidden = !!session; $('app').hidden = !session;
-  if (!session) { $('status').textContent = 'Not signed in'; if (chan) sb.removeChannel(chan); return; }
-  await load();
-  if (chan) sb.removeChannel(chan);
-  chan = sb.channel('live').on('postgres_changes',{event:'*',schema:'public',table:'card'}, load).on('postgres_changes',{event:'*',schema:'public',table:'bridge_status'}, load).subscribe();
-}
-$('login').onsubmit = async e => { e.preventDefault();
-  const {error} = await sb.auth.signInWithPassword({email:$('email').value, password:$('pw').value});
-  if (error) $('status').textContent = error.message; };
-$('out').onclick = () => sb.auth.signOut();
-sb.auth.onAuthStateChange((_e, s) => show(s));
-</script></body></html>
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f2f4f3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a0e0d" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Manager TEST">
+  <meta name="robots" content="noindex">
+  <title>Manager TEST</title>
+  <link rel="stylesheet" href="app.css">
+  <style>.testtag{background:var(--warn);color:#fff;font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;margin-inline-start:6px}</style>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="dot" id="dot"></span><span data-t="appName">Manager</span><span class="testtag">TEST</span></div>
+  </header>
+  <div id="offline" class="banner hidden"></div>
+  <main id="view" aria-live="polite"></main>
+  <nav class="tabs hidden" id="tabs">
+    <a href="#today" data-tab="today"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></span><span data-t="tToday">Today</span></a>
+    <a href="#decide" data-tab="decide"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></span><span data-t="tDecide">Decide</span><b class="badge hidden" id="apprBadge"></b></a>
+    <a href="#orders" data-tab="orders"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg></span><span data-t="tOrders">Orders</span></a>
+    <a href="#inbox" data-tab="inbox"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/></svg></span><span data-t="tInbox">WhatsApp</span></a>
+    <a href="#ai" data-tab="ai"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span><span data-t="tAi">AI Manager</span></a>
+    <a href="#more" data-tab="more"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></span><span data-t="tMore">More</span></a>
+  </nav>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="labels.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
