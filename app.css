@@ -294,3 +294,5 @@ button.swipedel { position: absolute; top: 0; bottom: 0; right: 0; width: 96px; 
 /* owner 06/12: Decide tabs, Items / Accounts / Other */
 .decidetabs { margin: 4px 0 12px; }
 .decidetabs button { flex: 1 1 30%; min-height: 40px; padding: 0 8px; font-size: 15px; }
+/* v8: the AI | Eplus switch stays under the sticky header while the chat scrolls */
+.seg { position: sticky; top: var(--toph, 56px); z-index: 4; box-shadow: 0 2px 8px rgba(0,0,0,.08); }

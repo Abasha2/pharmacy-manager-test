@@ -25,6 +25,7 @@
   const t = (k) => (X[lang] && X[lang][k]) || (L[lang] && L[lang][k]) || X.en[k] || (L.en && L.en[k]) || k;
   const $ = (s) => document.querySelector(s);
   const view = $('#view');
+  const setTopH = () => { const tp = document.querySelector('.top'); if (tp) document.documentElement.style.setProperty('--toph', tp.offsetHeight + 'px'); }; setTopH(); window.addEventListener('resize', setTopH);
   const sb = supabase.createClient(PM_TEST.url, PM_TEST.anonKey);
 
   function h(tag, attrs, ...kids) {
@@ -201,7 +202,7 @@
         b(t('checkEplusShort'), 'primary', (el) => act(c, 'check', {}, el, out))), out];
     }
     if (k === 'check') {
-      const ck = x.check || {}, res = arr(ck.result), added = arr(ck.added).map(Number), structured = ck.structured !== false, ack = ck.messageId ? ackBox() : null;
+      const ck = x.check || {}, res = arr(ck.result).map((it) => ({ ...it, suggested: it.suggested ?? it.suggestedQty })), added = arr(ck.added).map(Number), structured = ck.structured !== false, ack = ck.messageId ? ackBox() : null;
       const boxes = [];
       const rows = res.map((it, i) => {
         if (added.includes(i)) return null;
