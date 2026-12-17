@@ -12,14 +12,14 @@
       tt_stock_check: 'Stock and rate check', tt_notebook_lookup: 'Shortage notebook', tt_status_read: 'Ordering status', tt_request_check: 'Request check',
       tt_chat_read: 'WhatsApp read in Chrome', tt_question: 'Eplus question', tt_owner_review: 'Review', tt_wa_send: 'WhatsApp message', doneTag: 'done',
       sending: 'Sending to the laptop…', applying: 'The laptop is doing it…', actFailed: 'Not done', laptopOn: 'Laptop connected', laptopOff: 'Laptop not connected: answers wait until it is back',
-      workerOff: 'Laptop connected, answers not linked yet', handoff: 'Assistant: review and do it', moneyNote: 'Money card', confirmSendRun: 'This run sends WhatsApp messages. Start it?', chatEmpty: 'No messages yet. Ask about tasks, orders or suppliers.', aiTaskState: 'Task', eplusEmpty: 'No messages yet. Write to the Eplus session as if you were at the laptop.', itItems: 'Items', itStock: 'Stock', itRate: 'Rate', itInNb: 'in the notebook', itNotInNb: 'not in the notebook', itOrdered: 'Ordered tonight', itAsk: 'Ask the Eplus session', itNever: 'Never order again', itRecheck: 'Check again', itNeverMsg: 'Add {name} to the never-order list. My decision.', teamMsg: 'My message to the team (optional): sent exactly as written', itAskSup: 'Ask a supplier', supPick: 'Supplier', sendQ: 'Send the question', askSupConfirm: 'Send this question to {sup} on WhatsApp (through the Eplus session)?', errNoQty: 'No quantity', execBtn: 'Do it', execConfirm: 'Send these instructions?', off: 'off', estopAskOn: 'Turn emergency stop ON? Nothing new starts on the laptop until you turn it off.', estopAskOff: 'Turn emergency stop off? Work starts again as usual.', errLiveDown: 'the main app on the laptop was not running then. Tap again.', doEplusNote: 'Instructions for Eplus about this item (optional), e.g. do not order the rest', ignoreAsk: 'Ignore this card?', staleBridge: 'No link to the laptop since {t} ({m} min). What you see is old, and taps wait until the laptop is back.', staleLive: 'The main app on the laptop is not answering since {t}. What you see is old, and taps will not run until it starts again.', pcWarnExtra: 'It also stops every Claude session and the bridge that connects this page to the laptop, until someone turns the laptop on again. Until then this page shows old data and its buttons do nothing.', errOrdered: 'Already ordered tonight: {x}' },
+      workerOff: 'Laptop connected, answers not linked yet', handoff: 'Assistant: review and do it', moneyNote: 'Money card', confirmSendRun: 'This run sends WhatsApp messages. Start it?', chatEmpty: 'No messages yet. Ask about tasks, orders or suppliers.', aiTaskState: 'Task', eplusEmpty: 'No messages yet. Write to the Eplus session as if you were at the laptop.', itItems: 'Items', itStock: 'Stock', itRate: 'Rate', itInNb: 'in the notebook', itNotInNb: 'not in the notebook', itOrdered: 'Ordered tonight', itAsk: 'Ask the Eplus session', itNever: 'Never order again', itRecheck: 'Check again', itNeverMsg: 'Add {name} to the never-order list. My decision.', teamMsg: 'My message to the team (optional): sent exactly as written', itAskSup: 'Ask a supplier', supPick: 'Supplier', sendQ: 'Send the question', askSupConfirm: 'Send this question to {sup} on WhatsApp (through the Eplus session)?', errNoQty: 'No quantity', execBtn: 'Do it', execConfirm: 'Send these instructions?', off: 'off', estopAskOn: 'Turn emergency stop ON? Nothing new starts on the laptop until you turn it off.', estopAskOff: 'Turn emergency stop off? Work starts again as usual.', errLiveDown: 'the main app on the laptop was not running then. Tap again.', doEplusNote: 'Instructions for Eplus about this item (optional), e.g. do not order the rest', ignoreAsk: 'Ignore this card?', inboxDecide: 'Instruct Eplus', inboxNote: 'Instructions for Eplus about this message, e.g. check these two items', inboxDone: 'Handled by Eplus', inboxIgnored: 'Ignored', staleBridge: 'No link to the laptop since {t} ({m} min). What you see is old, and taps wait until the laptop is back.', staleLive: 'The main app on the laptop is not answering since {t}. What you see is old, and taps will not run until it starts again.', pcWarnExtra: 'It also stops every Claude session and the bridge that connects this page to the laptop, until someone turns the laptop on again. Until then this page shows old data and its buttons do nothing.', errOrdered: 'Already ordered tonight: {x}' },
     ar: { testNote: 'نسخة تجربة. الردود هنا بتتنفذ على اللابتوب بالتطبيق الحالي.', laptopSync: 'مزامنة اللابتوب', notYetSync: 'لسه', syncOld: 'متأخرة',
       notInTest: 'لسه مش موجودة في نسخة التجربة.', signIn: 'دخول', email: 'الإيميل', password: 'كلمة السر', signOut: 'خروج', latestTasks: 'آخر المهام',
       moneyOnly: 'فلوس: للعرض بس', options: 'الاختيارات', taskOpen: 'مفتوحة', invLines: 'سطر',
       tt_stock_check: 'فحص رصيد ومعدل', tt_notebook_lookup: 'كشكول النواقص', tt_status_read: 'حالة الطلبيات', tt_request_check: 'فحص طلب',
       tt_chat_read: 'قراءة واتساب في كروم', tt_question: 'سؤال من Eplus', tt_owner_review: 'مراجعة', tt_wa_send: 'رسالة واتساب', doneTag: 'خلص',
       sending: 'بيتبعت للابتوب…', applying: 'اللابتوب بينفذ…', actFailed: 'ما اتنفذش', laptopOn: 'اللابتوب متصل', laptopOff: 'اللابتوب مش متصل: الردود هتستنى لحد ما يرجع',
-      workerOff: 'اللابتوب متصل، بس الردود لسه مش مربوطة', handoff: 'المساعد يراجعها وينفذ', moneyNote: 'كارت فلوس', confirmSendRun: 'التشغيل ده بيبعت رسايل واتساب. أبدأ؟', chatEmpty: 'لسه مفيش رسائل. اسأل عن المهام أو الطلبيات أو الموردين.', aiTaskState: 'المهمة', eplusEmpty: 'لسه مفيش رسائل. اكتب لجلسة EPlus كأنك على اللابتوب.', itItems: 'الأصناف', itStock: 'الرصيد', itRate: 'المعدل', itInNb: 'في الكشكول', itNotInNb: 'مش في الكشكول', itOrdered: 'اتطلب الليلة', itAsk: 'اسأل جلسة EPlus', itNever: 'متطلبش تاني', itRecheck: 'افحص تاني', itNeverMsg: 'ضيف {name} لقايمة متطلبش تاني — قراري', teamMsg: 'رسالتي للفريق (اختياري): تتبعت زي ما هي', itAskSup: 'اسأل المورد', supPick: 'المورد', sendQ: 'ابعت السؤال', askSupConfirm: 'تبعت السؤال ده لـ {sup} على واتساب (من خلال جلسة EPlus)؟', errNoQty: 'مفيش كمية', execBtn: 'نفّذ', execConfirm: 'تبعت التعليمات دي؟', off: 'مقفول', estopAskOn: 'تشغّل إيقاف الطوارئ؟ مفيش حاجة جديدة هتبدأ على اللابتوب لحد ما تقفله.', estopAskOff: 'تقفل إيقاف الطوارئ؟ الشغل هيرجع يبدأ عادي.', errLiveDown: 'التطبيق الأساسي على اللابتوب كان واقف ساعتها. اضغط تاني.', doEplusNote: 'تعليمات لـ Eplus على الصنف ده (اختياري)، مثلاً: منطلبش تكملة', ignoreAsk: 'تتجاهل الكارت ده؟', staleBridge: 'مفيش اتصال باللابتوب من {t} ({m} دقيقة). اللي قدامك قديم، وأي أمر هيستنى لحد ما اللابتوب يرجع.', staleLive: 'التطبيق الأساسي على اللابتوب مش بيرد من {t}. اللي قدامك قديم، والأوامر مش هتتنفذ لحد ما يشتغل تاني.', pcWarnExtra: 'وكمان كل جلسات Claude والجسر اللي بيوصل الصفحة دي باللابتوب هيقفوا لحد ما حد يفتح اللابتوب تاني. لحد ساعتها الصفحة دي هتعرض بيانات قديمة وزرايرها مش هتعمل حاجة.', errOrdered: 'اتطلب خلاص الليلة: {x}' },
+      workerOff: 'اللابتوب متصل، بس الردود لسه مش مربوطة', handoff: 'المساعد يراجعها وينفذ', moneyNote: 'كارت فلوس', confirmSendRun: 'التشغيل ده بيبعت رسايل واتساب. أبدأ؟', chatEmpty: 'لسه مفيش رسائل. اسأل عن المهام أو الطلبيات أو الموردين.', aiTaskState: 'المهمة', eplusEmpty: 'لسه مفيش رسائل. اكتب لجلسة EPlus كأنك على اللابتوب.', itItems: 'الأصناف', itStock: 'الرصيد', itRate: 'المعدل', itInNb: 'في الكشكول', itNotInNb: 'مش في الكشكول', itOrdered: 'اتطلب الليلة', itAsk: 'اسأل جلسة EPlus', itNever: 'متطلبش تاني', itRecheck: 'افحص تاني', itNeverMsg: 'ضيف {name} لقايمة متطلبش تاني — قراري', teamMsg: 'رسالتي للفريق (اختياري): تتبعت زي ما هي', itAskSup: 'اسأل المورد', supPick: 'المورد', sendQ: 'ابعت السؤال', askSupConfirm: 'تبعت السؤال ده لـ {sup} على واتساب (من خلال جلسة EPlus)؟', errNoQty: 'مفيش كمية', execBtn: 'نفّذ', execConfirm: 'تبعت التعليمات دي؟', off: 'مقفول', estopAskOn: 'تشغّل إيقاف الطوارئ؟ مفيش حاجة جديدة هتبدأ على اللابتوب لحد ما تقفله.', estopAskOff: 'تقفل إيقاف الطوارئ؟ الشغل هيرجع يبدأ عادي.', errLiveDown: 'التطبيق الأساسي على اللابتوب كان واقف ساعتها. اضغط تاني.', doEplusNote: 'تعليمات لـ Eplus على الصنف ده (اختياري)، مثلاً: منطلبش تكملة', ignoreAsk: 'تتجاهل الكارت ده؟', inboxDecide: 'تعليمات لـ Eplus', inboxNote: 'تعليماتك لـ Eplus على الرسالة دي، مثلاً: شوف الصنفين دول', inboxDone: 'اتعمل عن طريق Eplus', inboxIgnored: 'اتجاهل', staleBridge: 'مفيش اتصال باللابتوب من {t} ({m} دقيقة). اللي قدامك قديم، وأي أمر هيستنى لحد ما اللابتوب يرجع.', staleLive: 'التطبيق الأساسي على اللابتوب مش بيرد من {t}. اللي قدامك قديم، والأوامر مش هتتنفذ لحد ما يشتغل تاني.', pcWarnExtra: 'وكمان كل جلسات Claude والجسر اللي بيوصل الصفحة دي باللابتوب هيقفوا لحد ما حد يفتح اللابتوب تاني. لحد ساعتها الصفحة دي هتعرض بيانات قديمة وزرايرها مش هتعمل حاجة.', errOrdered: 'اتطلب خلاص الليلة: {x}' },
   };
   let lang = localStorage.getItem('lang') || 'ar';
   const t = (k) => (X[lang] && X[lang][k]) || (L[lang] && L[lang][k]) || X.en[k] || (L.en && L.en[k]) || k;
@@ -583,17 +583,65 @@
     return [h('h1', {}, t('ordersTitle')), laptopLine(s), tonightSection(d, cmds), reqCard,
       h('h2', {}, t('ordersLog') + (log.date ? ' · ' + log.date : '')), blocks.length ? blocks : h('div', { class: 'card muted' }, t('noOrders')), testNote()];
   }
+  // v21 (owner 17/12): a message marked "needs your decision" gets a box + نفّذ (an instruction to the Eplus chat with the chat,
+  // time, summary and original text) and an ignore link. Both mark it handled in inbox_handled (Supabase only), so it drops the tag.
+  const inboxOpen = new Set(), inboxBusy = {};
+  async function inboxSend(m, text, rerender) {
+    inboxBusy[m.id] = { cls: 'small muted', msg: t('sending') }; rerender();
+    try {
+      const row = await q(sb.rpc('submit_command', { p_verb: 'eplus_send', p_payload: { text } }));
+      const id = (Array.isArray(row) ? row[0] : row || {}).id; inboxBusy[m.id] = { cls: 'small muted', msg: t('applying') }; rerender();
+      let cmd = null;
+      for (let i = 0; i < 60 && id; i++) {
+        await new Promise((r) => setTimeout(r, 3000));
+        cmd = (await q(sb.from('owner_command').select('state,error,result').eq('id', id)))[0];
+        if (cmd && (cmd.state === 'done' || cmd.state === 'failed')) break;
+      }
+      if (!cmd || cmd.state !== 'done') throw new Error(cmd && cmd.state === 'failed' ? errText(cmd.error) : t('errLiveDown'));
+      await q(sb.from('inbox_handled').insert({ message_id: m.id, via: 'eplus', task: (cmd.result || {}).task || null, cmd_id: id }));
+      delete inboxBusy[m.id]; inboxOpen.delete(m.id);
+    } catch (e) { inboxBusy[m.id] = { cls: 'small bad', msg: t('actFailed') + ': ' + (e.message || e), failed: true }; }
+    rerender();
+  }
+  function inboxActions(m, done) {
+    const rerender = () => { if ((location.hash || '').slice(1) === 'inbox') route(true); };
+    if (done) return h('div', { class: 'meta' }, pill(done.via === 'eplus' ? t('inboxDone') + (done.task ? ' · ' + done.task : '') : t('inboxIgnored'), 'ok'));
+    const busy = inboxBusy[m.id];
+    if (busy && !busy.failed) return h('div', { class: busy.cls }, busy.msg);
+    const ignore = h('button', { class: 'linkbtn small', type: 'button', onclick: async (e) => {
+      if (!confirm(t('ignoreAsk'))) return; e.target.disabled = true;
+      try { await q(sb.from('inbox_handled').insert({ message_id: m.id, via: 'ignore' })); inboxOpen.delete(m.id); delete inboxBusy[m.id]; }
+      catch (er) { inboxBusy[m.id] = { cls: 'small bad', msg: t('actFailed') + ': ' + er.message, failed: true }; }
+      rerender(); } }, t('neglect'));
+    const err = busy ? h('div', { class: busy.cls }, busy.msg) : null;
+    if (!inboxOpen.has(m.id)) {
+      return [h('div', { class: 'actions' }, h('button', { class: 'quiet', type: 'button', onclick: () => { inboxOpen.add(m.id); rerender(); } }, t('inboxDecide')), ignore), err];
+    }
+    const box = h('textarea', { rows: '3', class: 'rnote teammsg', dir: 'auto', maxlength: '1000', placeholder: t('inboxNote'), 'aria-label': t('inboxNote') });
+    box.addEventListener('input', () => { view.dataset.dirty = '1'; });
+    const go = h('button', { class: 'quiet', type: 'button', onclick: () => {
+      const v = box.value.trim(); if (!v) { box.focus(); return; }
+      if (!confirm(t('execConfirm'))) return;
+      const sum = String(m.summary || '').slice(0, 600), orig = String(m.preview || '').slice(0, 600);
+      const text = 'تعليماتي على رسالة ' + (m.conversation || '') + ' (' + fmtTime(m.message_time || m.processed_at) + ')' + (sum ? ' — الملخص: ' + sum : '') +
+        (orig ? ' — نص الرسالة: "' + orig + '"' : '') + ': ' + v + ' — نفّذ ورجّعلي النتيجة';
+      delete view.dataset.dirty; inboxSend(m, text, rerender);
+    } }, t('execBtn'));
+    return [box, h('div', { class: 'actions' }, go, ignore), err];
+  }
   async function inbox() {
-    const [d, s] = await Promise.all([viewData('inbox'), syncInfo()]); setDot(s);
+    const [d, s, hd] = await Promise.all([viewData('inbox'), syncInfo(), q(sb.from('inbox_handled').select('message_id,via,task').gte('at', new Date(Date.now() - 4 * 86400000).toISOString())).catch(() => [])]); setDot(s);
     if (d.error) return [h('h1', {}, t('inboxTitle')), h('div', { class: 'card bad' }, d.error)];
+    const handled = {}; arr(hd).forEach((r) => { handled[r.message_id] = r; });
     const items = arr(d.messages).map((m) => {
-      const urg = (m.urgency || '').toLowerCase();
+      const urg = (m.urgency || '').toLowerCase(), done = handled[m.id], need = m.needs_approval && !done;
       return h('div', { class: 'card msg' },
         h('div', { class: 'row' }, h('span', { class: 'who', dir: 'auto' }, m.conversation), h('span', { class: 'small muted' }, fmtTime(m.message_time || m.processed_at))),
         m.summary ? h('div', { class: 'sum', dir: 'auto' }, m.summary) : null,
         m.preview_issue ? h('div', { class: 'small muted', dir: 'auto' }, t('previewIssue') + ' ' + m.preview_issue) : null,
         h('div', { class: 'meta' }, m.category ? pill(m.category, 'info') : null, urg ? pill(urg, urg === 'high' ? 'bad' : urg === 'normal' ? 'warn' : '') : null,
-          m.needs_approval ? pill(t('needApproval'), 'warn') : null, m.kind === 'group' ? pill(t('group')) : null));
+          need ? pill(t('needApproval'), 'warn') : null, m.kind === 'group' ? pill(t('group')) : null),
+        m.needs_approval ? inboxActions(m, done) : null);
     });
     return [h('h1', {}, t('inboxTitle')), h('div', { class: 'small muted' }, t('hours72')), items.length ? items : h('div', { class: 'card muted' }, t('noMessages')), testNote()];
   }
