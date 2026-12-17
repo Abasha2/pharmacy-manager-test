@@ -12,14 +12,14 @@
       tt_stock_check: 'Stock and rate check', tt_notebook_lookup: 'Shortage notebook', tt_status_read: 'Ordering status', tt_request_check: 'Request check',
       tt_chat_read: 'WhatsApp read in Chrome', tt_question: 'Eplus question', tt_owner_review: 'Review', tt_wa_send: 'WhatsApp message', doneTag: 'done',
       sending: 'Sending to the laptop…', applying: 'The laptop is doing it…', actFailed: 'Not done', laptopOn: 'Laptop connected', laptopOff: 'Laptop not connected: answers wait until it is back',
-      workerOff: 'Laptop connected, answers not linked yet', handoff: 'Assistant: review and do it', moneyNote: 'Money card', confirmSendRun: 'This run sends WhatsApp messages. Start it?', chatEmpty: 'No messages yet. Ask about tasks, orders or suppliers.', aiTaskState: 'Task', eplusEmpty: 'No messages yet. Write to the Eplus session as if you were at the laptop.', itItems: 'Items', itStock: 'Stock', itRate: 'Rate', itInNb: 'in the notebook', itNotInNb: 'not in the notebook', itOrdered: 'Ordered tonight', itAsk: 'Ask the Eplus session', itNever: 'Never order again', itRecheck: 'Check again', itNeverMsg: 'Add {name} to the never-order list. My decision.', teamMsg: 'My message to the team (optional): sent exactly as written', itAskSup: 'Ask a supplier', supPick: 'Supplier', sendQ: 'Send the question', askSupConfirm: 'Send this question to {sup} on WhatsApp (through the Eplus session)?', errNoQty: 'No quantity', execBtn: 'Do it', execConfirm: 'Send these instructions?', errOrdered: 'Already ordered tonight: {x}' },
+      workerOff: 'Laptop connected, answers not linked yet', handoff: 'Assistant: review and do it', moneyNote: 'Money card', confirmSendRun: 'This run sends WhatsApp messages. Start it?', chatEmpty: 'No messages yet. Ask about tasks, orders or suppliers.', aiTaskState: 'Task', eplusEmpty: 'No messages yet. Write to the Eplus session as if you were at the laptop.', itItems: 'Items', itStock: 'Stock', itRate: 'Rate', itInNb: 'in the notebook', itNotInNb: 'not in the notebook', itOrdered: 'Ordered tonight', itAsk: 'Ask the Eplus session', itNever: 'Never order again', itRecheck: 'Check again', itNeverMsg: 'Add {name} to the never-order list. My decision.', teamMsg: 'My message to the team (optional): sent exactly as written', itAskSup: 'Ask a supplier', supPick: 'Supplier', sendQ: 'Send the question', askSupConfirm: 'Send this question to {sup} on WhatsApp (through the Eplus session)?', errNoQty: 'No quantity', execBtn: 'Do it', execConfirm: 'Send these instructions?', pcWarnExtra: 'It also stops every Claude session and the bridge that connects this page to the laptop, until someone turns the laptop on again. Until then this page shows old data and its buttons do nothing.', errOrdered: 'Already ordered tonight: {x}' },
     ar: { testNote: 'نسخة تجربة. الردود هنا بتتنفذ على اللابتوب بالتطبيق الحالي.', laptopSync: 'مزامنة اللابتوب', notYetSync: 'لسه', syncOld: 'متأخرة',
       notInTest: 'لسه مش موجودة في نسخة التجربة.', signIn: 'دخول', email: 'الإيميل', password: 'كلمة السر', signOut: 'خروج', latestTasks: 'آخر المهام',
       moneyOnly: 'فلوس: للعرض بس', options: 'الاختيارات', taskOpen: 'مفتوحة', invLines: 'سطر',
       tt_stock_check: 'فحص رصيد ومعدل', tt_notebook_lookup: 'كشكول النواقص', tt_status_read: 'حالة الطلبيات', tt_request_check: 'فحص طلب',
       tt_chat_read: 'قراءة واتساب في كروم', tt_question: 'سؤال من Eplus', tt_owner_review: 'مراجعة', tt_wa_send: 'رسالة واتساب', doneTag: 'خلص',
       sending: 'بيتبعت للابتوب…', applying: 'اللابتوب بينفذ…', actFailed: 'ما اتنفذش', laptopOn: 'اللابتوب متصل', laptopOff: 'اللابتوب مش متصل: الردود هتستنى لحد ما يرجع',
-      workerOff: 'اللابتوب متصل، بس الردود لسه مش مربوطة', handoff: 'المساعد يراجعها وينفذ', moneyNote: 'كارت فلوس', confirmSendRun: 'التشغيل ده بيبعت رسايل واتساب. أبدأ؟', chatEmpty: 'لسه مفيش رسائل. اسأل عن المهام أو الطلبيات أو الموردين.', aiTaskState: 'المهمة', eplusEmpty: 'لسه مفيش رسائل. اكتب لجلسة EPlus كأنك على اللابتوب.', itItems: 'الأصناف', itStock: 'الرصيد', itRate: 'المعدل', itInNb: 'في الكشكول', itNotInNb: 'مش في الكشكول', itOrdered: 'اتطلب الليلة', itAsk: 'اسأل جلسة EPlus', itNever: 'متطلبش تاني', itRecheck: 'افحص تاني', itNeverMsg: 'ضيف {name} لقايمة متطلبش تاني — قراري', teamMsg: 'رسالتي للفريق (اختياري): تتبعت زي ما هي', itAskSup: 'اسأل المورد', supPick: 'المورد', sendQ: 'ابعت السؤال', askSupConfirm: 'تبعت السؤال ده لـ {sup} على واتساب (من خلال جلسة EPlus)؟', errNoQty: 'مفيش كمية', execBtn: 'نفّذ', execConfirm: 'تبعت التعليمات دي؟', errOrdered: 'اتطلب خلاص الليلة: {x}' },
+      workerOff: 'اللابتوب متصل، بس الردود لسه مش مربوطة', handoff: 'المساعد يراجعها وينفذ', moneyNote: 'كارت فلوس', confirmSendRun: 'التشغيل ده بيبعت رسايل واتساب. أبدأ؟', chatEmpty: 'لسه مفيش رسائل. اسأل عن المهام أو الطلبيات أو الموردين.', aiTaskState: 'المهمة', eplusEmpty: 'لسه مفيش رسائل. اكتب لجلسة EPlus كأنك على اللابتوب.', itItems: 'الأصناف', itStock: 'الرصيد', itRate: 'المعدل', itInNb: 'في الكشكول', itNotInNb: 'مش في الكشكول', itOrdered: 'اتطلب الليلة', itAsk: 'اسأل جلسة EPlus', itNever: 'متطلبش تاني', itRecheck: 'افحص تاني', itNeverMsg: 'ضيف {name} لقايمة متطلبش تاني — قراري', teamMsg: 'رسالتي للفريق (اختياري): تتبعت زي ما هي', itAskSup: 'اسأل المورد', supPick: 'المورد', sendQ: 'ابعت السؤال', askSupConfirm: 'تبعت السؤال ده لـ {sup} على واتساب (من خلال جلسة EPlus)؟', errNoQty: 'مفيش كمية', execBtn: 'نفّذ', execConfirm: 'تبعت التعليمات دي؟', pcWarnExtra: 'وكمان كل جلسات Claude والجسر اللي بيوصل الصفحة دي باللابتوب هيقفوا لحد ما حد يفتح اللابتوب تاني. لحد ساعتها الصفحة دي هتعرض بيانات قديمة وزرايرها مش هتعمل حاجة.', errOrdered: 'اتطلب خلاص الليلة: {x}' },
   };
   let lang = localStorage.getItem('lang') || 'ar';
   const t = (k) => (X[lang] && X[lang][k]) || (L[lang] && L[lang][k]) || X.en[k] || (L.en && L.en[k]) || k;
@@ -74,28 +74,127 @@
 
   // ---------------- views ----------------
   const testNote = () => h('p', { class: 'muted small center' }, t('testNote'));
+  // v14 (owner 17/12): the same home as the live app (GET /api/today, synced by the laptop as view 'today'), in the same
+  // order: running now, system status, needs you, review, order, close, report, notifications, then the laptop card.
   async function today() {
-    const [all, s, tasks, cmds] = await Promise.all([openCards(), syncInfo(), latestTasks(5), loadCmds()]); const cards = all.filter((c) => c.state === 'open');
+    const [all, s, tasks, cmds, r] = await Promise.all([openCards(), syncInfo(), latestTasks(5), loadCmds(), viewData('today')]); const cards = all.filter((c) => c.state === 'open');
     setDot(s); setBadge(cards.length);
-    const go = (hash) => () => { location.hash = hash; };
-    const widget = (cls, hash, title, status, body) => h('div', { class: 'card widget ' + (cls || ''), role: 'link', tabindex: '0', onclick: go(hash) },
-      h('div', { class: 'whead' }, h('span', { class: 'wtitle' }, title), status || null), body);
+    const go = (hash) => (e) => { if (e.target.closest('button')) return; location.hash = hash; };
+    const widget = (cls, hash, title, status, body, btn) => h('div', { class: 'card widget ' + (cls || ''), role: 'link', tabindex: '0', onclick: go(hash) },
+      h('div', { class: 'whead' }, h('span', { class: 'wtitle' }, title), status || null), body, btn ? h('div', { class: 'wact' }, btn) : null);
     const sum = (txt) => (txt ? h('div', { class: 'wsum', dir: 'auto' }, txt) : null);
+    const btn = (label, cls, hash) => h('button', { class: cls, type: 'button', onclick: (e) => { e.stopPropagation(); location.hash = hash; } }, label);
+    const runStatus = (x) => (!x ? pill(t('notYet'), '') : x.state === 'completed' ? pill(t('doneTag'), 'ok') : statePill(x.state));
     const n = (k) => cards.filter((c) => c.kind === k).length;
-    const parts = [[n('request') + n('check'), 'dReq'], [n('question'), 'dQ'], [n('approval'), 'dAppr'], [n('urgent') + n('missed') + n('dontorder'), 'dMsg'], [n('run'), 'dRun']]
+    const parts = [[n('request') + n('check') + n('dontorder'), 'dReq'], [n('question'), 'dQ'], [n('approval'), 'dAppr'], [n('urgent') + n('missed') + n('held'), 'dMsg'], [n('run') + n('invoices'), 'dRun']]
       .filter(([c]) => c > 0).map(([c, k]) => c + ' ' + t(k)).join(' · ');
+    const H = r.health || { ok: true, problems: [] }, P = arr(H.problems), ord = r.order, rep = r.report, push = r.push || {};
+    const orderStatus = ord ? runStatus(ord) : (r.ordering && r.ordering.paused ? pill(t('orderingPaused'), 'warn') : pill(t('notYet'), ''));
+    const has = r && r.at;
     return [
       h('div', { class: 'row' }, h('h1', {}, t('tToday')), h('span', { class: 'small muted' }, new Date().toLocaleDateString(lang === 'ar' ? 'ar-EG' : 'en-GB', tz({ weekday: 'long', day: '2-digit', month: '2-digit' })))),
+      r.open ? h('div', { class: 'card widget wide running i-activity', role: 'link', onclick: go('#orders') },
+        h('div', { class: 'whead' }, h('span', { class: 'wtitle' }, t('runningNow') + ': ' + t(SKILL_LABEL[r.open.skill] || r.open.skill)), statePill(r.open.state)),
+        sum(r.open.summary || t('waitingEplus'))) : null,
       h('div', { class: 'widgets' },
+        has ? widget((H.ok ? 'good' : 'alert') + ' i-monitor', '#more', t('systemStatus'), h('span', { class: 'dot ' + (H.ok ? 'ok' : 'bad') }),
+          h('div', {}, h('div', { class: 'big' }, H.ok ? t('okShort') : P.length), sum(H.ok ? t('allOk') : P.map((k) => t('h' + k)).join(' · ')))) : null,
         widget((cards.length ? 'warn' : 'good') + ' i-bell', '#decide', t('needsYou'), null,
-          h('div', {}, h('div', { class: 'big' }, cards.length), sum(cards.length ? (parts || t('decisions')) : t('nothingNeeds')))),
+          h('div', {}, h('div', { class: 'big' }, cards.length), sum(cards.length ? (parts || t('decisions')) : t('nothingNeeds'))),
+          cards.length ? btn(t('open'), 'primary', '#decide') : null),
+        has ? widget((r.review && r.review.state === 'completed' ? 'done' : '') + ' i-clip', '#orders', t('wReview'), runStatus(r.review),
+          sum(r.review ? r.review.summary : t('whenAfternoon')), btn(t('review'), r.review && r.review.state === 'completed' ? 'quiet' : 'primary', '#orders')) : null,
+        has ? widget((ord && ord.state === 'completed' ? 'done' : '') + ' i-cart', '#orders', t('stepOrder'), orderStatus,
+          [sum(ord ? ord.summary : t('whenEvening')), r.requests && Number(r.requests.tonight) > 0 ? h('div', { class: 'wsum' }, r.requests.tonight + ' ' + t('reqTonight')) : null],
+          btn(t('startOrder'), ord ? 'quiet' : 'primary', '#orders')) : null,
+        has ? widget((r.close && r.close.state === 'completed' ? 'done' : '') + ' i-check', '#orders', t('wClose'), runStatus(r.close),
+          sum(r.close ? r.close.summary : t('whenNight')), btn(t('closeDay'), 'quiet', '#orders')) : null,
+        has ? widget(' i-chart', '#report', t('stepReport'), null,
+          rep ? h('div', { class: 'minis' },
+            h('div', {}, h('b', {}, rep.shortages), h('span', {}, t('sShortages'))),
+            h('div', {}, h('b', {}, rep.confirmed), h('span', {}, t('sConfirmed'))),
+            h('div', {}, h('b', {}, rep.pendingDeliveries), h('span', {}, t('sPending')))) : null,
+          btn(t('open'), 'quiet', '#report')) : null,
+        has ? widget((push.live ? 'good' : 'warn') + ' i-bell', '#today', t('notifications'), pill(push.live ? t('on') : t('off'), push.live ? 'ok' : 'warn'),
+          sum(push.live ? (push.devices + ' ' + t('devicesWord')) : t('notifSetup'))) : null,
         widget((s && (Date.now() - new Date(s.at).getTime()) < 90000 ? 'good' : 'alert') + ' i-monitor', '#more', t('laptopSync'), syncPill(s),
           sum(s && s.info ? (s.info.tasks + ' ' + t('tasks')) : null))),
+      has ? pcCard(r.shutdownAt, r.laptop || {}, cmds) : null,
       h('h2', {}, t('latestTasks')), taskList(tasks, cmds),
+      has ? h('p', { class: 'muted small center' }, t('generated') + ' ' + fmtTime(r.at)) : null,
       testNote(),
     ];
   }
-
+  // v14: Lock and Shut down, as the live card: lock = one tap; shut down = the card's own "are you sure" (pcWarn) and,
+  // when work is running, a second confirm listing it (live answers 409 busy). Cancel stays during the minute.
+  // Through owner_command (pc_lock, pc_shutdown, pc_shutdown_cancel) -> the live /api/system/* endpoints.
+  function pcCard(scheduledAt, laptop, cmds) {
+    const box = h('div', { class: 'card widget wide pc i-laptop' }), out = h('div', { class: 'small' });
+    const clock = (iso) => new Date(iso).toLocaleTimeString(lang === 'ar' ? 'ar-EG' : 'en-GB', tz({ hour: '2-digit', minute: '2-digit', second: '2-digit' }));
+    const b = (label, cls, fn) => h('button', { class: cls, type: 'button', onclick: (e) => { e.stopPropagation(); fn(e.target); } }, label);
+    const head = (status) => h('div', { class: 'whead' }, h('span', { class: 'wtitle' }, t('pcTitle')), status || null);
+    const last = (v) => arr(cmds).find((c) => c.verb === v);
+    const sd = last('pc_shutdown'), cn = last('pc_shutdown_cancel'), lk = last('pc_lock');
+    // the newest command decides what the card shows until the laptop's next snapshot
+    let at = scheduledAt && new Date(scheduledAt) > new Date() ? scheduledAt : null;
+    if (!at && sd && sd.state === 'done' && sd.result && sd.result.at && new Date(sd.result.at) > new Date() && !(cn && cn.id > sd.id)) at = sd.result.at;
+    if (at && cn && sd && cn.id > sd.id && cn.state === 'done') at = null;
+    const locked = laptop.locked || (lk && lk.state === 'done' && Date.now() - new Date(lk.created_at).getTime() < 120000);
+    const draw = () => {
+      box.classList.toggle('alert', !!at);
+      box.replaceChildren(head(at ? pill(t('pcAt') + ' ' + clock(at), 'bad') : (locked ? pill(t('lkLocked'), 'warn') : null)),
+        h('div', { class: 'wsum', dir: 'auto' }, at ? t('pcScheduled') + ' ' + clock(at) + '.' : (locked ? t('lkLockedNote') : t('pcNote'))),
+        h('div', { class: 'wact' }, at ? b(t('pcCancel'), 'primary', (el) => sendCmd('pc_shutdown_cancel', {}, out, el))
+          : h('div', { class: 'actions' }, locked ? null : b(t('lkBtn'), 'quiet', (el) => sendCmd('pc_lock', {}, out, el)), b(t('pcBtn'), 'danger', arm))), out);
+    };
+    const arm = () => {     // confirmation 1: the card itself (as live)
+      box.classList.add('alert');
+      box.replaceChildren(head(null), h('p', { class: 'small', dir: 'auto' }, t('pcWarn')), h('p', { class: 'small bad', dir: 'auto' }, t('pcWarnExtra')),
+        h('div', { class: 'actions' }, b(t('pcKeep'), 'quiet', draw), b(t('pcYes'), 'danger', (el) => sendCmd('pc_shutdown', { force: false }, out, el))), out);
+    };
+    draw();
+    // live said busy: list what runs and ask once more (as live); yes -> force
+    if (sd && sd.state === 'failed' && sd.error === 'busy' && !sd.payload.force && Date.now() - new Date(sd.created_at).getTime() < 120000 && !box.dataset.asked) {
+      const d = sd.result || {};
+      const lines = arr(d.running).map((q) => '- ' + t(SKILL_LABEL[q.skill] || q.skill) + ' (' + q.task + ')');
+      if (d.watches) lines.push('- ' + d.watches + ' ' + t('pcWatches'));
+      const key = 'pcAsked' + sd.id;
+      if (!sessionStorage.getItem(key)) { sessionStorage.setItem(key, '1');
+        setTimeout(() => { if (confirm(t('pcBusy') + '\n' + lines.join('\n') + '\n\n' + t('pcAnyway'))) sendCmd('pc_shutdown', { force: true }, out, null); }, 50); }
+    }
+    return box;
+  }
+  // v14: the live daily report's order part (GET /api/report, view 'report'): orders per vendor with confirmed counts and
+  // rounds, what stayed missing, deliveries. Before tonight's order it shows last night's.
+  async function report() {
+    const r = await viewData('report');
+    const sec = (title, n, cls, ...body) => h('div', { class: 'card rsec' }, h('div', { class: 'row' }, h('strong', {}, title), n === null || n === undefined ? null : pill(n, cls)), ...body);
+    const note = (k) => h('div', { class: 'small muted' }, t(k));
+    const ordTable = (o) => arr(o && o.vendors).length ? h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, t('rVendor')), h('th', { class: 'num' }, t('rAsked')), h('th', { class: 'num' }, t('rConfirmed')), h('th', {}, t('rRound')))),
+      h('tbody', {}, ...arr(o.vendors).map((v) => h('tr', {}, h('td', { dir: 'auto' }, v.vendor), h('td', { class: 'num' }, v.asked), h('td', { class: 'num' }, v.confirmed), h('td', { class: 'small', dir: 'auto' }, arr(v.rounds).join(' · ')))))) : note('none');
+    const missList = (list, total) => total ? h('details', { class: 'rdetails' }, h('summary', {}, t('rStillMissing') + ' (' + total + ')'),
+      h('ul', { class: 'items' }, arr(list).map((x) => h('li', { dir: 'auto' }, (x.name || x.code) + (x.name && x.code ? ' · ' + x.code : '') + (arr(x.vendors).length ? ' — ' + t('rTried') + ': ' + arr(x.vendors).join(', ') : ''))))) : null;
+    const o = r.orders || {}, L = r.last, sh = r.shortages || {}, d = r.deliveries;
+    const out = [h('a', { href: '#today', class: 'muted' }, t('back')), h('h1', {}, t('report') + (r.date ? ' · ' + r.date : ''))];
+    if (!arr(o.vendors).length && L) {
+      out.push(sec(t('rOrders') + ' · ' + L.date, L.orders && L.orders.askedTotal ? L.orders.confirmedTotal + ' / ' + L.orders.askedTotal : null, 'info',
+        L.orders && L.orders.ordering ? h('div', { class: 'small', dir: 'auto' }, h('span', { class: 'muted' }, t('rOrderingStatus') + ': '), L.orders.ordering) : null,
+        ordTable(L.orders), missList(L.stillMissing, L.stillMissingTotal)));
+    }
+    out.push(sec(t('rOrders') + (r.date ? ' · ' + r.date : ''), o.askedTotal ? o.confirmedTotal + ' / ' + o.askedTotal : null, 'info',
+      o.ordering ? h('div', { class: 'small', dir: 'auto' }, h('span', { class: 'muted' }, t('rOrderingStatus') + ': '), o.ordering) : null,
+      ordTable(o), missList(sh.stillMissing, sh.stillMissingTotal)));
+    const pend = d ? arr(d.pending) : [], unch = d ? arr(d.unchecked) : [];
+    out.push(sec(t('rDeliveries'), !d ? null : pend.length, pend.length ? 'bad' : unch.length ? 'warn' : 'ok',
+      !d ? note('rNoDeliveries') : [
+        h('div', { class: 'small muted' }, t('rForOrders') + ' ' + d.orderDate + ' · ' + d.orderedItems),
+        ...pend.map((x) => h('div', { class: 'rline row small' }, h('span', { dir: 'auto' }, x.vendor + ' · ' + (x.name || x.code)), pill((x.received || 0) + '/' + x.ordered, 'warn'))),
+        d.receivedNotOrdered ? h('div', { class: 'rline small' }, pill(d.receivedNotOrdered, 'warn'), ' ', t('rNotOrdered')) : null,
+        unch.length ? h('div', { class: 'rline small' }, h('span', { class: 'muted' }, t('rNotChecked') + ': '), unch.map((u) => u.vendor + ' (' + u.items + ')').join(', ')) : null,
+        d.checkedVendors && !pend.length ? note('rAllArrived') : null]));
+    out.push(testNote());
+    return out;
+  }
   // v8: a task with items (stock / request checks, manual orders: STRUCTURED data from the task itself) opens an item view
   const openTasks = new Set();
   const itemLabel = (it) => (it.name || it.asked || '') + (it.code ? ' (' + it.code + ')' : '');
@@ -630,7 +729,7 @@
       h('div', { class: 'actions' }, h('button', { class: 'primary', type: 'button', onclick: go }, t('signIn')))), testNote());
   }
 
-  const routes = { today, decide, orders, inbox, ai, eplus: eplusView, more, tasks };
+  const routes = { today, decide, orders, inbox, ai, eplus: eplusView, more, tasks, report };
   let busy = false, again = false;
   async function route(soft) {
     if (busy) { again = true; return; }
@@ -654,7 +753,7 @@
     if (chan) sb.removeChannel(chan);
     chan = sb.channel('live')
       .on('postgres_changes', { event: '*', schema: 'public', table: 'card' }, () => route(true))
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'view_snapshot' }, () => { const n = (location.hash || '#today').slice(1); if (n === 'orders' || n === 'inbox' || n === 'ai' || n === 'eplus') route(true); })
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'view_snapshot' }, () => { const n = (location.hash || '#today').slice(1); if (n === 'orders' || n === 'inbox' || n === 'ai' || n === 'eplus' || n === 'today' || n === 'report') route(true); })
       .on('postgres_changes', { event: '*', schema: 'public', table: 'owner_command' }, () => { const n = (location.hash || '#today').slice(1); if (n === 'orders' || n === 'ai' || n === 'eplus' || n === 'today' || n === 'tasks') route(true); })
       .on('postgres_changes', { event: '*', schema: 'public', table: 'card_action' }, () => { const n = (location.hash || '#today').slice(1); if (n === 'decide') route(true); })
       .on('postgres_changes', { event: '*', schema: 'public', table: 'task' }, () => { const n = (location.hash || '#today').slice(1); if (n === 'today' || n === 'tasks') route(true); })
