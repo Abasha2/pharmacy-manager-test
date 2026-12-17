@@ -12,14 +12,14 @@
       tt_stock_check: 'Stock and rate check', tt_notebook_lookup: 'Shortage notebook', tt_status_read: 'Ordering status', tt_request_check: 'Request check',
       tt_chat_read: 'WhatsApp read in Chrome', tt_question: 'Eplus question', tt_owner_review: 'Review', tt_wa_send: 'WhatsApp message', doneTag: 'done',
       sending: 'Sending to the laptop…', applying: 'The laptop is doing it…', actFailed: 'Not done', laptopOn: 'Laptop connected', laptopOff: 'Laptop not connected: answers wait until it is back',
-      workerOff: 'Laptop connected, answers not linked yet', handoff: 'Assistant: review and do it', moneyNote: 'Money card', confirmSendRun: 'This run sends WhatsApp messages. Start it?' },
+      workerOff: 'Laptop connected, answers not linked yet', handoff: 'Assistant: review and do it', moneyNote: 'Money card', confirmSendRun: 'This run sends WhatsApp messages. Start it?', chatEmpty: 'No messages yet. Ask about tasks, orders or suppliers.', aiTaskState: 'Task' },
     ar: { testNote: 'نسخة تجربة. الردود هنا بتتنفذ على اللابتوب بالتطبيق الحالي.', laptopSync: 'مزامنة اللابتوب', notYetSync: 'لسه', syncOld: 'متأخرة',
       notInTest: 'لسه مش موجودة في نسخة التجربة.', signIn: 'دخول', email: 'الإيميل', password: 'كلمة السر', signOut: 'خروج', latestTasks: 'آخر المهام',
       moneyOnly: 'فلوس: للعرض بس', options: 'الاختيارات', taskOpen: 'مفتوحة', invLines: 'سطر',
       tt_stock_check: 'فحص رصيد ومعدل', tt_notebook_lookup: 'كشكول النواقص', tt_status_read: 'حالة الطلبيات', tt_request_check: 'فحص طلب',
       tt_chat_read: 'قراءة واتساب في كروم', tt_question: 'سؤال من Eplus', tt_owner_review: 'مراجعة', tt_wa_send: 'رسالة واتساب', doneTag: 'خلص',
       sending: 'بيتبعت للابتوب…', applying: 'اللابتوب بينفذ…', actFailed: 'ما اتنفذش', laptopOn: 'اللابتوب متصل', laptopOff: 'اللابتوب مش متصل: الردود هتستنى لحد ما يرجع',
-      workerOff: 'اللابتوب متصل، بس الردود لسه مش مربوطة', handoff: 'المساعد يراجعها وينفذ', moneyNote: 'كارت فلوس', confirmSendRun: 'التشغيل ده بيبعت رسايل واتساب. أبدأ؟' },
+      workerOff: 'اللابتوب متصل، بس الردود لسه مش مربوطة', handoff: 'المساعد يراجعها وينفذ', moneyNote: 'كارت فلوس', confirmSendRun: 'التشغيل ده بيبعت رسايل واتساب. أبدأ؟', chatEmpty: 'لسه مفيش رسائل. اسأل عن المهام أو الطلبيات أو الموردين.', aiTaskState: 'المهمة' },
   };
   let lang = localStorage.getItem('lang') || 'ar';
   const t = (k) => (X[lang] && X[lang][k]) || (L[lang] && L[lang][k]) || X.en[k] || (L.en && L.en[k]) || k;
@@ -357,7 +357,7 @@
         orderForm,
         h('div', { class: 'actions' }, simple('review', 'review'), simple('clean_notebook', 'cleanNotebook'), simple('close', 'closeDay'), simple('invoices', 'invoicesBtn')),
         note, h('label', { class: 'check' }, dry, t('dryRun')),
-        h('div', { class: 'small muted' }, t('skillsNote')), arr(cmds).slice(0, 3).map(cmdLine), out),
+        h('div', { class: 'small muted' }, t('skillsNote')), arr(cmds).filter((c) => c.verb.startsWith('skill_')).slice(0, 3).map(cmdLine), out),
       open ? [h('h2', {}, t('runningNow')), runCard(open)] : null,
       runs.filter((x) => x !== open).length ? h('details', { class: 'card' }, h('summary', {}, t('recentRuns')), runs.filter((x) => x !== open).map(runCard)) : null,
     ];
@@ -391,6 +391,59 @@
     return [h('h1', {}, t('inboxTitle')), h('div', { class: 'small muted' }, t('hours72')), items.length ? items : h('div', { class: 'card muted' }, t('noMessages')), testNote()];
   }
 
+  // ---------------- AI Manager (S3): the live app's AI chat. The question goes through the worker to the live /api/chat,
+  // which runs its own locked-down Claude (no tools) on the laptop with its own limits; history is the live app's own,
+  // copied here by the worker. A proposal runs only on his tap, through the live /api/chat/act, as in the live app.
+  const PROP_LABEL = { 'eplus.stock_check': 'propStock', 'eplus.notebook_lookup': 'propNotebook', 'eplus.status_read': 'propStatus', 'wa.send': 'propSend', 'eplus.message': 'propEplusMsg' };
+  function proposalEl(turn, p, i) {
+    const body = [], isMsg = p.type === 'eplus.message';
+    if (p.type === 'wa.send') {
+      body.push(h('div', { class: 'small muted' }, t('to') + ': ', h('strong', { dir: 'auto' }, p.to)));
+      body.push(h('div', { class: 'quote', dir: 'auto' }, p.text));
+      body.push(h('div', { class: 'small muted' }, t('needsApprovalNote')));
+    } else if (isMsg) {
+      body.push(h('div', { class: 'quote', dir: 'auto' }, p.text));
+      body.push(h('div', { class: 'small muted' }, t('eplusMsgNote')));
+    } else {
+      if (arr(p.items).length) body.push(h('ul', { class: 'items' }, arr(p.items).map((x) => h('li', { dir: 'auto' }, x.name + (x.code ? ' (' + x.code + ')' : '')))));
+      if (p.note) body.push(h('div', { class: 'small muted', dir: 'auto' }, p.note));
+    }
+    const out = h('div', { class: 'small' });
+    const action = p.status === 'used'
+      ? h('span', { class: 'pill ok' }, (isMsg ? t('sentToEplus') : t('createdAs')) + ' ' + (p.task || '') + (p.taskState ? ' · ' + p.taskState : ''))
+      : h('button', { class: 'primary', type: 'button', onclick: (e) => sendCmd('chat_act', { turn: turn.id, index: i }, out, e.target) },
+          p.type === 'wa.send' ? t('prepareApproval') : isMsg ? t('sendToEplusBtn') : t('createTask'));
+    return h('div', { class: 'proposal' }, h('strong', {}, t(PROP_LABEL[p.type] || p.type)), body, h('div', { class: 'actions' }, action), out);
+  }
+  function turnEl(x) {
+    if (x.role === 'owner') return h('div', { class: 'bubble me', dir: 'auto' }, x.text);
+    if (x.state === 'pending') return h('div', { class: 'bubble ai muted' }, t('thinking') + ' ' + Math.max(0, Math.round((Date.now() - new Date(x.at).getTime()) / 1000)) + ' s');
+    if (x.state === 'failed') return h('div', { class: 'bubble ai fail' }, t('chatFailed') + (x.error ? ': ' + x.error : ''));
+    return h('div', { class: 'bubble ai' }, x.text ? h('div', { class: 'txt', dir: 'auto' }, x.text) : null, arr(x.proposals).map((p, i) => proposalEl(x, p, i)));
+  }
+  async function ai() {
+    const [d, s, cmds] = await Promise.all([viewData('ai'), syncInfo(), loadCmds()]); setDot(s);
+    const turns = arr(d.turns);
+    const chatCmds = arr(cmds).filter((c) => c.verb.startsWith('chat_'));
+    const waiting = chatCmds.some((c) => c.state === 'queued' || c.state === 'taken');
+    const busy = d.pending || waiting;
+    const out = h('div', { class: 'small' });
+    const box = h('textarea', { dir: 'auto', rows: '3', maxlength: '2000', placeholder: t('chatPlaceholder'), 'aria-label': t('chatPlaceholder') });
+    box.addEventListener('input', () => { view.dataset.dirty = box.value ? '1' : ''; if (!box.value) delete view.dataset.dirty; });
+    const askBtn = h('button', { class: 'primary', type: 'button', disabled: busy }, t('ask'));
+    const ask = () => { const text = box.value.trim(); if (!text || busy) return; delete view.dataset.dirty; sendCmd('chat_send', { text }, out, askBtn); };
+    askBtn.addEventListener('click', ask);
+    box.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); ask(); } });
+    const newBtn = h('button', { class: 'quiet', type: 'button', disabled: busy, onclick: (e) => sendCmd('chat_new', {}, out, e.target) }, t('newChat'));
+    const failed = chatCmds.find((c) => c.state === 'failed');
+    const thread = h('div', { class: 'chat', 'aria-live': 'polite' }, turns.length ? turns.map(turnEl) : h('div', { class: 'card muted small' }, t('chatEmpty')));
+    if (busy && location.hash === '#ai') setTimeout(() => { if (location.hash === '#ai') route(true); }, 3000);
+    setTimeout(() => { if (thread.lastElementChild && turns.length) thread.lastElementChild.scrollIntoView({ block: 'nearest' }); }, 0);
+    return [h('h1', {}, t('aiTitle')), laptopLine(s), thread,
+      h('div', { class: 'card' }, box, h('div', { class: 'actions' }, newBtn, askBtn), waiting ? h('div', { class: 'small muted' }, t('applying')) : null,
+        failed && failed === chatCmds[0] ? h('div', { class: 'small bad', dir: 'auto' }, t('actFailed') + ': ' + (failed.error || '')) : null, out),
+      testNote()];
+  }
   const notYet = (key) => async () => [h('h1', {}, t(key)), h('div', { class: 'card muted' }, t('notInTest'))];
   async function tasks() { return [h('a', { href: '#more', class: 'muted' }, t('back')), h('h1', {}, t('tasks')), taskList(await latestTasks(60))]; }
   async function more() {
@@ -414,7 +467,7 @@
       h('div', { class: 'actions' }, h('button', { class: 'primary', type: 'button', onclick: go }, t('signIn')))), testNote());
   }
 
-  const routes = { today, decide, orders, inbox, ai: notYet('tAi'), more, tasks };
+  const routes = { today, decide, orders, inbox, ai, more, tasks };
   let busy = false, again = false;
   async function route(soft) {
     if (busy) { again = true; return; }
@@ -438,8 +491,8 @@
     if (chan) sb.removeChannel(chan);
     chan = sb.channel('live')
       .on('postgres_changes', { event: '*', schema: 'public', table: 'card' }, () => route(true))
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'view_snapshot' }, () => { const n = (location.hash || '#today').slice(1); if (n === 'orders' || n === 'inbox') route(true); })
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'owner_command' }, () => { const n = (location.hash || '#today').slice(1); if (n === 'orders') route(true); })
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'view_snapshot' }, () => { const n = (location.hash || '#today').slice(1); if (n === 'orders' || n === 'inbox' || n === 'ai') route(true); })
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'owner_command' }, () => { const n = (location.hash || '#today').slice(1); if (n === 'orders' || n === 'ai') route(true); })
       .on('postgres_changes', { event: '*', schema: 'public', table: 'card_action' }, () => { const n = (location.hash || '#today').slice(1); if (n === 'decide') route(true); })
       .on('postgres_changes', { event: '*', schema: 'public', table: 'task' }, () => { const n = (location.hash || '#today').slice(1); if (n === 'today' || n === 'tasks') route(true); })
       .on('postgres_changes', { event: '*', schema: 'public', table: 'bridge_status' }, (p) => { setDot(p.new); const n = (location.hash || '#today').slice(1); if (n === 'today' || n === 'more') route(true); })
