@@ -9,12 +9,12 @@
       notInTest: 'Not in the TEST copy yet.', signIn: 'Sign in', email: 'Email', password: 'Password', signOut: 'Sign out', latestTasks: 'Latest tasks',
       moneyOnly: 'Money: display only', options: 'Choices', taskOpen: 'open', invLines: 'lines',
       tt_stock_check: 'Stock and rate check', tt_notebook_lookup: 'Shortage notebook', tt_status_read: 'Ordering status', tt_request_check: 'Request check',
-      tt_chat_read: 'WhatsApp read in Chrome', tt_question: 'Eplus question', tt_owner_review: 'Review', tt_wa_send: 'WhatsApp message' },
+      tt_chat_read: 'WhatsApp read in Chrome', tt_question: 'Eplus question', tt_owner_review: 'Review', tt_wa_send: 'WhatsApp message', doneTag: 'done' },
     ar: { testNote: 'نسخة تجربة: للعرض بس. القرارات في التطبيق الحالي.', laptopSync: 'مزامنة اللابتوب', notYetSync: 'لسه', syncOld: 'متأخرة',
       notInTest: 'لسه مش موجودة في نسخة التجربة.', signIn: 'دخول', email: 'الإيميل', password: 'كلمة السر', signOut: 'خروج', latestTasks: 'آخر المهام',
       moneyOnly: 'فلوس: للعرض بس', options: 'الاختيارات', taskOpen: 'مفتوحة', invLines: 'سطر',
       tt_stock_check: 'فحص رصيد ومعدل', tt_notebook_lookup: 'كشكول النواقص', tt_status_read: 'حالة الطلبيات', tt_request_check: 'فحص طلب',
-      tt_chat_read: 'قراءة واتساب في كروم', tt_question: 'سؤال من Eplus', tt_owner_review: 'مراجعة', tt_wa_send: 'رسالة واتساب' },
+      tt_chat_read: 'قراءة واتساب في كروم', tt_question: 'سؤال من Eplus', tt_owner_review: 'مراجعة', tt_wa_send: 'رسالة واتساب', doneTag: 'خلص' },
   };
   let lang = localStorage.getItem('lang') || 'ar';
   const t = (k) => (X[lang] && X[lang][k]) || (L[lang] && L[lang][k]) || X.en[k] || (L.en && L.en[k]) || k;
@@ -33,7 +33,7 @@
   }
   const pill = (txt, cls) => h('span', { class: 'pill ' + (cls || '') }, txt);
   const arr = (v) => (Array.isArray(v) ? v : (v === null || v === undefined ? [] : [v]));
-  const statePill = (s) => pill(s, s === 'completed' ? 'ok' : s === 'failed' || s === 'requires_manual_review' ? 'bad' : s === 'canceled' ? '' : 'warn');
+  const statePill = (s) => pill(s === 'completed' ? t('doneTag') : s, s === 'completed' ? 'ok' : s === 'failed' || s === 'requires_manual_review' ? 'bad' : s === 'canceled' ? '' : 'warn');
   const LOCAL_TZ = 'Africa/Cairo';
   const TZ_OK = (() => { try { new Intl.DateTimeFormat('en-GB', { timeZone: LOCAL_TZ }); return true; } catch (e) { return false; } })();
   const tz = (o) => (TZ_OK ? Object.assign({ timeZone: LOCAL_TZ }, o) : o);
