@@ -2,6 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://qoaehsurpilbzimuzxux.supabase.co wss://qoaehsurpilbzimuzxux.supabase.co; manifest-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f2f4f3" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0a0e0d" media="(prefers-color-scheme: dark)">
@@ -30,29 +31,7 @@
     <a href="#ai" data-tab="ai"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span><span data-t="tAi">AI Manager</span></a>
     <a href="#more" data-tab="more"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></span><span data-t="tMore">More</span></a>
   </nav>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script>
-  // One stable address: the newest version number comes from version.json (never cached), so no ?v= is ever needed in the link.
-  // An open page checks again every 5 minutes and when it comes back to the front, and reloads itself when a new version is out.
-  (function () {
-    var loaded = null;
-    function ver() { return fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) { return String(j.v); }); }
-    function load(v) {
-      loaded = v;
-      var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'app.css?v=' + v; document.head.appendChild(css);
-      var files = ['config.js', 'labels.js', 'app.js'], i = 0;
-      (function next() { if (i >= files.length) return; var s = document.createElement('script'); s.src = files[i++] + '?v=' + v; s.onload = next; document.body.appendChild(s); })();
-    }
-    ver().then(load, function () { load('15'); });
-    function check() {
-      if (!loaded || document.hidden) return;
-      ver().then(function (v) {
-        var a = document.activeElement, typing = a && (a.tagName === 'TEXTAREA' || a.tagName === 'INPUT') && a.value;
-        if (v !== loaded && !typing) location.reload();
-      }, function () {});
-    }
-    setInterval(check, 300000); document.addEventListener('visibilitychange', check);
-  })();
-  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
+  <script src="boot.js"></script>
 </body>
 </html>

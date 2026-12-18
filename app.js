@@ -12,14 +12,26 @@
       tt_stock_check: 'Stock and rate check', tt_notebook_lookup: 'Shortage notebook', tt_status_read: 'Ordering status', tt_request_check: 'Request check',
       tt_chat_read: 'WhatsApp read in Chrome', tt_question: 'Eplus question', tt_owner_review: 'Review', tt_wa_send: 'WhatsApp message', doneTag: 'done',
       sending: 'Sending to the laptop…', applying: 'The laptop is doing it…', actFailed: 'Not done', laptopOn: 'Laptop connected', laptopOff: 'Laptop not connected: answers wait until it is back',
-      workerOff: 'Laptop connected, answers not linked yet', handoff: 'Assistant: review and do it', moneyNote: 'Money card', confirmSendRun: 'This run sends WhatsApp messages. Start it?', chatEmpty: 'No messages yet. Ask about tasks, orders or suppliers.', aiTaskState: 'Task', eplusEmpty: 'No messages yet. Write to the Eplus session as if you were at the laptop.', itItems: 'Items', itStock: 'Stock', itRate: 'Rate', itInNb: 'in the notebook', itNotInNb: 'not in the notebook', itOrdered: 'Ordered tonight', itAsk: 'Ask the Eplus session', itNever: 'Never order again', itRecheck: 'Check again', itNeverMsg: 'Add {name} to the never-order list. My decision.', teamMsg: 'My message to the team (optional): sent exactly as written', itAskSup: 'Ask a supplier', supPick: 'Supplier', sendQ: 'Send the question', askSupConfirm: 'Send this question to {sup} on WhatsApp (through the Eplus session)?', errNoQty: 'No quantity', execBtn: 'Do it', execConfirm: 'Send these instructions?', off: 'off', estopAskOn: 'Turn emergency stop ON? Nothing new starts on the laptop until you turn it off.', estopAskOff: 'Turn emergency stop off? Work starts again as usual.', errLiveDown: 'the main app on the laptop was not running then. Tap again.', doEplusNote: 'Instructions for Eplus about this item (optional), e.g. do not order the rest', ignoreAsk: 'Ignore this card?', inboxDecide: 'Instruct Eplus', inboxNote: 'Instructions for Eplus about this message, e.g. check these two items', inboxDone: 'Handled by Eplus', inboxIgnored: 'Ignored', ovTitle: 'Office invoices', ovShow: 'Show', ovRefresh: 'Refresh', ovCash: 'Cash due', ovBank: 'Bank transfer due', ovWaiting: 'Transferred, waiting to be confirmed', ovUnder: 'Under sale', ovByOffice: 'Under sale by office', ovOldest: 'Oldest due lines', ovMissing: 'Missing codes', ovNoPhoto: 'Invoices without photos', ovAt: 'Read at', ovRO: 'Display only, nothing is changed from here', ovErr: 'Could not read the invoices', ovNone: 'None', ovTransferred: 'transferred', ovPayOpen: 'Pay', ovPayClose: 'Close payment', ovPayTitle: 'Due lines', ovPortal: 'Open the invoices portal', ovClear: 'Clear', ovDrawer: 'Drawer', ovRef: 'Transfer number', ovPayBtn: 'Pay', ovNeedDrawer: 'Choose the drawer first', ovNeedRef: 'Type the transfer number first', ovPayAsk: 'Pay {n} lines, total {x}', ovTrBtn: 'Transferred', ovTrAsk: 'Mark as transferred: {x}?', ovPayDone: 'Done', staleBridge: 'No link to the laptop since {t} ({m} min). What you see is old, and taps wait until the laptop is back.', staleLive: 'The main app on the laptop is not answering since {t}. What you see is old, and taps will not run until it starts again.', pcWarnExtra: 'It also stops every Claude session and the bridge that connects this page to the laptop, until someone turns the laptop on again. Until then this page shows old data and its buttons do nothing.', errOrdered: 'Already ordered tonight: {x}', ovBal: 'Match balances', ovBalAsk: 'Read the Eplus balances of the open items now? (read-only, takes a while)', ovBalWaiting: 'Waiting for Eplus', ovBalRunning: 'Eplus is reading', ovBalDone: 'Done', ovBalClosed: 'Eplus closed', ovBalFailed: 'Failed' },
+      workerOff: 'Laptop connected, answers not linked yet', handoff: 'Assistant: review and do it', moneyNote: 'Money card', confirmSendRun: 'This run sends WhatsApp messages. Start it?', chatEmpty: 'No messages yet. Ask about tasks, orders or suppliers.', aiTaskState: 'Task', eplusEmpty: 'No messages yet. Write to the Eplus session as if you were at the laptop.', itItems: 'Items', itStock: 'Stock', itRate: 'Rate', itInNb: 'in the notebook', itNotInNb: 'not in the notebook', itOrdered: 'Ordered tonight', itAsk: 'Ask the Eplus session', itNever: 'Never order again', itRecheck: 'Check again', itNeverMsg: 'Add {name} to the never-order list. My decision.', teamMsg: 'My message to the team (optional): sent exactly as written', itAskSup: 'Ask a supplier', supPick: 'Supplier', sendQ: 'Send the question', askSupConfirm: 'Send this question to {sup} on WhatsApp (through the Eplus session)?', errNoQty: 'No quantity', execBtn: 'Do it', execConfirm: 'Send these instructions?', off: 'off', estopAskOn: 'Turn emergency stop ON? Nothing new starts on the laptop until you turn it off.', estopAskOff: 'Turn emergency stop off? Work starts again as usual.', errLiveDown: 'the main app on the laptop was not running then. Tap again.', doEplusNote: 'Instructions for Eplus about this item (optional), e.g. do not order the rest', ignoreAsk: 'Ignore this card?', inboxDecide: 'Instruct Eplus', inboxNote: 'Instructions for Eplus about this message, e.g. check these two items', inboxDone: 'Handled by Eplus', inboxIgnored: 'Ignored', ovTitle: 'Office invoices', ovShow: 'Show', ovRefresh: 'Refresh', ovCash: 'Cash due', ovBank: 'Bank transfer due', ovWaiting: 'Transferred, waiting to be confirmed', ovUnder: 'Under sale', ovByOffice: 'Under sale by office', ovOldest: 'Oldest due lines', ovMissing: 'Missing codes', ovNoPhoto: 'Invoices without photos', ovAt: 'Read at', ovRO: 'Display only, nothing is changed from here', ovErr: 'Could not read the invoices', ovNone: 'None', ovTransferred: 'transferred', ovPayOpen: 'Pay', ovPayClose: 'Close payment', ovPayTitle: 'Due lines', ovPortal: 'Open the invoices portal', ovClear: 'Clear', ovDrawer: 'Drawer', ovRef: 'Transfer number', ovPayBtn: 'Pay', ovNeedDrawer: 'Choose the drawer first', ovNeedRef: 'Type the transfer number first', ovPayAsk: 'Pay {n} lines, total {x}', ovTrBtn: 'Transferred', ovTrAsk: 'Mark as transferred: {x}?', ovPayDone: 'Done', staleBridge: 'No link to the laptop since {t} ({m} min). What you see is old, and taps wait until the laptop is back.', staleLive: 'The main app on the laptop is not answering since {t}. What you see is old, and taps will not run until it starts again.', pcWarnExtra: 'It also stops every Claude session and the bridge that connects this page to the laptop, until someone turns the laptop on again. Until then this page shows old data and its buttons do nothing.', errOrdered: 'Already ordered tonight: {x}', ovBal: 'Match balances', ovBalAsk: 'Read the Eplus balances of the open items now? (read-only, takes a while)', ovBalWaiting: 'Waiting for Eplus', ovBalRunning: 'Eplus is reading', ovBalDone: 'Done', ovBalClosed: 'Eplus closed', ovBalFailed: 'Failed',
+      lkAsk: 'Lock the laptop now?', staleNoSend: 'No link to the laptop right now: this would only run when it is back. Try again when the banner is gone.',
+      netUnknown: 'No answer from the server: it may or may not have arrived. Check before trying again.',
+      sentUnknown: 'Sent, result unknown: check the Eplus chat before sending it again.', sentNotMarked: 'Sent to Eplus, but it could not be marked here. Do not send it again.',
+      tooOld: 'It waited too long for the laptop and was not run: tap again.', pageOld: 'This page is out of date: reload it, check the message, then approve again.',
+      apprChanged: 'The message changed after you saw it: check it again, then approve.', ovStale: 'The list was old and has been refreshed: check it, then tap again.',
+      ovUnknown: 'Outcome unknown (no answer). The list has been refreshed: check it before trying again.', phoneOff: 'No connection from this phone: what you see may be old.' },
     ar: { testNote: 'نسخة تجربة. الردود هنا بتتنفذ على اللابتوب بالتطبيق الحالي.', laptopSync: 'مزامنة اللابتوب', notYetSync: 'لسه', syncOld: 'متأخرة',
       notInTest: 'لسه مش موجودة في نسخة التجربة.', signIn: 'دخول', email: 'الإيميل', password: 'كلمة السر', signOut: 'خروج', latestTasks: 'آخر المهام',
       moneyOnly: 'فلوس: للعرض بس', options: 'الاختيارات', taskOpen: 'مفتوحة', invLines: 'سطر',
       tt_stock_check: 'فحص رصيد ومعدل', tt_notebook_lookup: 'كشكول النواقص', tt_status_read: 'حالة الطلبيات', tt_request_check: 'فحص طلب',
       tt_chat_read: 'قراءة واتساب في كروم', tt_question: 'سؤال من Eplus', tt_owner_review: 'مراجعة', tt_wa_send: 'رسالة واتساب', doneTag: 'خلص',
       sending: 'بيتبعت للابتوب…', applying: 'اللابتوب بينفذ…', actFailed: 'ما اتنفذش', laptopOn: 'اللابتوب متصل', laptopOff: 'اللابتوب مش متصل: الردود هتستنى لحد ما يرجع',
-      workerOff: 'اللابتوب متصل، بس الردود لسه مش مربوطة', handoff: 'المساعد يراجعها وينفذ', moneyNote: 'كارت فلوس', confirmSendRun: 'التشغيل ده بيبعت رسايل واتساب. أبدأ؟', chatEmpty: 'لسه مفيش رسائل. اسأل عن المهام أو الطلبيات أو الموردين.', aiTaskState: 'المهمة', eplusEmpty: 'لسه مفيش رسائل. اكتب لجلسة EPlus كأنك على اللابتوب.', itItems: 'الأصناف', itStock: 'الرصيد', itRate: 'المعدل', itInNb: 'في الكشكول', itNotInNb: 'مش في الكشكول', itOrdered: 'اتطلب الليلة', itAsk: 'اسأل جلسة EPlus', itNever: 'متطلبش تاني', itRecheck: 'افحص تاني', itNeverMsg: 'ضيف {name} لقايمة متطلبش تاني — قراري', teamMsg: 'رسالتي للفريق (اختياري): تتبعت زي ما هي', itAskSup: 'اسأل المورد', supPick: 'المورد', sendQ: 'ابعت السؤال', askSupConfirm: 'تبعت السؤال ده لـ {sup} على واتساب (من خلال جلسة EPlus)؟', errNoQty: 'مفيش كمية', execBtn: 'نفّذ', execConfirm: 'تبعت التعليمات دي؟', off: 'مقفول', estopAskOn: 'تشغّل إيقاف الطوارئ؟ مفيش حاجة جديدة هتبدأ على اللابتوب لحد ما تقفله.', estopAskOff: 'تقفل إيقاف الطوارئ؟ الشغل هيرجع يبدأ عادي.', errLiveDown: 'التطبيق الأساسي على اللابتوب كان واقف ساعتها. اضغط تاني.', doEplusNote: 'تعليمات لـ Eplus على الصنف ده (اختياري)، مثلاً: منطلبش تكملة', ignoreAsk: 'تتجاهل الكارت ده؟', inboxDecide: 'تعليمات لـ Eplus', inboxNote: 'تعليماتك لـ Eplus على الرسالة دي، مثلاً: شوف الصنفين دول', inboxDone: 'اتعمل عن طريق Eplus', inboxIgnored: 'اتجاهل', ovTitle: 'فواتير المكاتب', ovShow: 'اعرض', ovRefresh: 'تحديث', ovCash: 'مستحق كاش', ovBank: 'مستحق تحويل', ovWaiting: 'اتحولت ومستنية تأكيد السداد', ovUnder: 'تحت البيع', ovByOffice: 'تحت البيع حسب المكتب', ovOldest: 'أقدم سطور مستحقة', ovMissing: 'أكواد ناقصة', ovNoPhoto: 'فواتير من غير صور', ovAt: 'اتقرت', ovRO: 'للعرض بس، مفيش أي تعديل من هنا', ovErr: 'ماقدرتش أقرا الفواتير', ovNone: 'مفيش', ovTransferred: 'اتحولت', ovPayOpen: 'سداد', ovPayClose: 'اقفل السداد', ovPayTitle: 'السطور المستحقة', ovPortal: 'افتح بوابة الفواتير', ovClear: 'شيل الاختيار', ovDrawer: 'الدرج', ovRef: 'رقم التحويل', ovPayBtn: 'سدّد', ovNeedDrawer: 'اختار الدرج الأول', ovNeedRef: 'اكتب رقم التحويل الأول', ovPayAsk: 'سداد {n} فواتير بإجمالي {x}', ovTrBtn: 'تم التحويل', ovTrAsk: 'تسجل تم التحويل: {x}؟', ovPayDone: 'اتسجل', staleBridge: 'مفيش اتصال باللابتوب من {t} ({m} دقيقة). اللي قدامك قديم، وأي أمر هيستنى لحد ما اللابتوب يرجع.', staleLive: 'التطبيق الأساسي على اللابتوب مش بيرد من {t}. اللي قدامك قديم، والأوامر مش هتتنفذ لحد ما يشتغل تاني.', pcWarnExtra: 'وكمان كل جلسات Claude والجسر اللي بيوصل الصفحة دي باللابتوب هيقفوا لحد ما حد يفتح اللابتوب تاني. لحد ساعتها الصفحة دي هتعرض بيانات قديمة وزرايرها مش هتعمل حاجة.', errOrdered: 'اتطلب خلاص الليلة: {x}', ovBal: 'مطابقة الأرصدة', ovBalAsk: 'أقرا أرصدة Eplus للأصناف المفتوحة دلوقتي؟ (قراءة بس، وهتاخد شوية)', ovBalWaiting: 'مستني Eplus', ovBalRunning: 'Eplus بيقرا', ovBalDone: 'خلصت', ovBalClosed: 'Eplus مقفول', ovBalFailed: 'حصل خطأ' },
+      workerOff: 'اللابتوب متصل، بس الردود لسه مش مربوطة', handoff: 'المساعد يراجعها وينفذ', moneyNote: 'كارت فلوس', confirmSendRun: 'التشغيل ده بيبعت رسايل واتساب. أبدأ؟', chatEmpty: 'لسه مفيش رسائل. اسأل عن المهام أو الطلبيات أو الموردين.', aiTaskState: 'المهمة', eplusEmpty: 'لسه مفيش رسائل. اكتب لجلسة EPlus كأنك على اللابتوب.', itItems: 'الأصناف', itStock: 'الرصيد', itRate: 'المعدل', itInNb: 'في الكشكول', itNotInNb: 'مش في الكشكول', itOrdered: 'اتطلب الليلة', itAsk: 'اسأل جلسة EPlus', itNever: 'متطلبش تاني', itRecheck: 'افحص تاني', itNeverMsg: 'ضيف {name} لقايمة متطلبش تاني — قراري', teamMsg: 'رسالتي للفريق (اختياري): تتبعت زي ما هي', itAskSup: 'اسأل المورد', supPick: 'المورد', sendQ: 'ابعت السؤال', askSupConfirm: 'تبعت السؤال ده لـ {sup} على واتساب (من خلال جلسة EPlus)؟', errNoQty: 'مفيش كمية', execBtn: 'نفّذ', execConfirm: 'تبعت التعليمات دي؟', off: 'مقفول', estopAskOn: 'تشغّل إيقاف الطوارئ؟ مفيش حاجة جديدة هتبدأ على اللابتوب لحد ما تقفله.', estopAskOff: 'تقفل إيقاف الطوارئ؟ الشغل هيرجع يبدأ عادي.', errLiveDown: 'التطبيق الأساسي على اللابتوب كان واقف ساعتها. اضغط تاني.', doEplusNote: 'تعليمات لـ Eplus على الصنف ده (اختياري)، مثلاً: منطلبش تكملة', ignoreAsk: 'تتجاهل الكارت ده؟', inboxDecide: 'تعليمات لـ Eplus', inboxNote: 'تعليماتك لـ Eplus على الرسالة دي، مثلاً: شوف الصنفين دول', inboxDone: 'اتعمل عن طريق Eplus', inboxIgnored: 'اتجاهل', ovTitle: 'فواتير المكاتب', ovShow: 'اعرض', ovRefresh: 'تحديث', ovCash: 'مستحق كاش', ovBank: 'مستحق تحويل', ovWaiting: 'اتحولت ومستنية تأكيد السداد', ovUnder: 'تحت البيع', ovByOffice: 'تحت البيع حسب المكتب', ovOldest: 'أقدم سطور مستحقة', ovMissing: 'أكواد ناقصة', ovNoPhoto: 'فواتير من غير صور', ovAt: 'اتقرت', ovRO: 'للعرض بس، مفيش أي تعديل من هنا', ovErr: 'ماقدرتش أقرا الفواتير', ovNone: 'مفيش', ovTransferred: 'اتحولت', ovPayOpen: 'سداد', ovPayClose: 'اقفل السداد', ovPayTitle: 'السطور المستحقة', ovPortal: 'افتح بوابة الفواتير', ovClear: 'شيل الاختيار', ovDrawer: 'الدرج', ovRef: 'رقم التحويل', ovPayBtn: 'سدّد', ovNeedDrawer: 'اختار الدرج الأول', ovNeedRef: 'اكتب رقم التحويل الأول', ovPayAsk: 'سداد {n} فواتير بإجمالي {x}', ovTrBtn: 'تم التحويل', ovTrAsk: 'تسجل تم التحويل: {x}؟', ovPayDone: 'اتسجل', staleBridge: 'مفيش اتصال باللابتوب من {t} ({m} دقيقة). اللي قدامك قديم، وأي أمر هيستنى لحد ما اللابتوب يرجع.', staleLive: 'التطبيق الأساسي على اللابتوب مش بيرد من {t}. اللي قدامك قديم، والأوامر مش هتتنفذ لحد ما يشتغل تاني.', pcWarnExtra: 'وكمان كل جلسات Claude والجسر اللي بيوصل الصفحة دي باللابتوب هيقفوا لحد ما حد يفتح اللابتوب تاني. لحد ساعتها الصفحة دي هتعرض بيانات قديمة وزرايرها مش هتعمل حاجة.', errOrdered: 'اتطلب خلاص الليلة: {x}', ovBal: 'مطابقة الأرصدة', ovBalAsk: 'أقرا أرصدة Eplus للأصناف المفتوحة دلوقتي؟ (قراءة بس، وهتاخد شوية)', ovBalWaiting: 'مستني Eplus', ovBalRunning: 'Eplus بيقرا', ovBalDone: 'خلصت', ovBalClosed: 'Eplus مقفول', ovBalFailed: 'حصل خطأ',
+      lkAsk: 'تقفل اللابتوب دلوقتي؟', staleNoSend: 'مفيش اتصال باللابتوب دلوقتي: الأمر ده هيتنفذ بس لما يرجع. جرّب تاني لما الشريط يختفي.',
+      netUnknown: 'مفيش رد من السيرفر: ممكن تكون وصلت وممكن لأ. اتأكد قبل ما تجرب تاني.',
+      sentUnknown: 'اتبعتت، والنتيجة مش معروفة: بص على شات Eplus قبل ما تبعتها تاني.', sentNotMarked: 'اتبعتت لـ Eplus، بس ما اتعلّمتش هنا. ما تبعتهاش تاني.',
+      tooOld: 'استنت كتير على اللابتوب وما اتنفذتش: اضغط تاني.', pageOld: 'الصفحة قديمة: حدّثها وراجع الرسالة ووافق تاني.',
+      apprChanged: 'الرسالة اتغيرت بعد ما شفتها: راجعها ووافق تاني.', ovStale: 'القايمة كانت قديمة واتحدّثت: راجعها واضغط تاني.',
+      ovUnknown: 'النتيجة مش معروفة (مفيش رد). القايمة اتحدّثت: راجعها قبل ما تجرب تاني.', phoneOff: 'مفيش اتصال من الموبايل ده: اللي قدامك ممكن يكون قديم.' },
   };
   let lang = localStorage.getItem('lang') || 'ar';
   const t = (k) => (X[lang] && X[lang][k]) || (L[lang] && L[lang][k]) || X.en[k] || (L.en && L.en[k]) || k;
@@ -39,6 +51,24 @@
   }
   const pill = (txt, cls) => h('span', { class: 'pill ' + (cls || '') }, txt);
   const arr = (v) => (Array.isArray(v) ? v : (v === null || v === undefined ? [] : [v]));
+  // v25: his ticks, quantities and notes on a Decide card are kept here by card id, so a live redraw puts them back
+  // instead of the defaults (on a phone a tapped checkbox keeps no focus, so the redraw cannot simply wait for it).
+  // They stay until the card itself is gone, so a failed action reopens the card with his choices, not the defaults.
+  const cardEdits = {}; let lastEditAt = 0;
+  function bindEdit(cid, key, el) {
+    const st = cardEdits[cid] || (cardEdits[cid] = {}), isCb = el.type === 'checkbox';
+    if (key in st) { if (isCb) el.checked = !!st[key]; else el.value = st[key]; }
+    const save = () => { st[key] = isCb ? el.checked : el.value; lastEditAt = Date.now(); };
+    el.addEventListener('input', save); el.addEventListener('change', save);
+    return el;
+  }
+  // v25: the banner at the top is showing (no link to the laptop, or this phone is offline): taps that send WhatsApp
+  // messages are held back, because a queued tap would run whenever the laptop returns
+  let linkDown = false;
+  const blocked = (out) => { if (!linkDown) return false; if (out) { out.className = 'small bad'; out.textContent = t('staleNoSend'); } return true; };
+  // v25: a request that died on the way (no network) may or may not have arrived: say so instead of "not done"
+  const isNetErr = (e) => /failed to fetch|networkerror|load failed|network request failed|fetch failed|the internet connection|timed? ?out/i.test(String((e && e.message) || e || ''));
+  let writes = 0;     // his requests in flight (the page does not reload itself for an update while one is running)
   const statePill = (s) => pill(s === 'completed' ? t('doneTag') : s === 'running' ? t('running') : s, s === 'completed' ? 'ok' : s === 'failed' || s === 'requires_manual_review' ? 'bad' : s === 'canceled' ? '' : 'warn');
   const LOCAL_TZ = 'Africa/Cairo';
   const TZ_OK = (() => { try { new Intl.DateTimeFormat('en-GB', { timeZone: LOCAL_TZ }); return true; } catch (e) { return false; } })();
@@ -145,12 +175,17 @@
       box.replaceChildren(head(at ? pill(t('pcAt') + ' ' + clock(at), 'bad') : (locked ? pill(t('lkLocked'), 'warn') : null)),
         h('div', { class: 'wsum', dir: 'auto' }, at ? t('pcScheduled') + ' ' + clock(at) + '.' : (locked ? t('lkLockedNote') : t('pcNote'))),
         h('div', { class: 'wact' }, at ? b(t('pcCancel'), 'primary', (el) => sendCmd('pc_shutdown_cancel', {}, out, el))
-          : h('div', { class: 'actions' }, locked ? null : b(t('lkBtn'), 'quiet', (el) => sendCmd('pc_lock', {}, out, el)), b(t('pcBtn'), 'danger', arm))), out);
+          : h('div', { class: 'actions' }, locked ? null : b(t('lkBtn'), 'quiet', (el) => { if (confirm(t('lkAsk'))) sendCmd('pc_lock', {}, out, el); }), b(t('pcBtn'), 'danger', arm))), out);
     };
+    // v25: while the "are you sure" is showing, the page does not redraw (a redraw would put Lock / Shut down back under
+    // his thumb where Keep / Yes were); it goes back by itself after a minute
+    let armT = null;
+    const disarm = () => { clearTimeout(armT); armT = null; delete view.dataset.dirty; };
     const arm = () => {     // confirmation 1: the card itself (as live)
-      box.classList.add('alert');
+      box.classList.add('alert'); view.dataset.dirty = '1';
+      clearTimeout(armT); armT = setTimeout(() => { if (box.isConnected) { disarm(); draw(); } }, 60000);
       box.replaceChildren(head(null), h('p', { class: 'small', dir: 'auto' }, t('pcWarn')), h('p', { class: 'small bad', dir: 'auto' }, t('pcWarnExtra')),
-        h('div', { class: 'actions' }, b(t('pcKeep'), 'quiet', draw), b(t('pcYes'), 'danger', (el) => sendCmd('pc_shutdown', { force: false }, out, el))), out);
+        h('div', { class: 'actions' }, b(t('pcKeep'), 'quiet', () => { disarm(); draw(); }), b(t('pcYes'), 'danger', (el) => { disarm(); sendCmd('pc_shutdown', { force: false }, out, el); })), out);
     };
     draw();
     // live said busy: list what runs and ask once more (as live); yes -> force
@@ -234,6 +269,9 @@
   const isDownErr = (e) => /null-valued|unable to connect|actively refused|No connection could be made|timed out|liveDown|Unable to read data/i.test(String(e || ''));
   function errText(err, items) {
     if (err === 'orderDone') return nl(t('orderDoneQ')).split('\n')[0];
+    if (/^too old/i.test(String(err || ''))) return t('tooOld');     // v25: the laptop does not run a tap that waited too long
+    if (/^page out of date/i.test(String(err || ''))) return t('pageOld');
+    if (/changed since you saw it/i.test(String(err || ''))) return t('apprChanged');
     if (isDownErr(err)) return t('errLiveDown');
     if (!/^nothing to add/i.test(String(err || ''))) return err || '';
     const ord = arr(items).map((it) => it && it.orderedTonight).filter((o) => o && o !== true && typeof o === 'string');
@@ -244,18 +282,32 @@
   // a supplier question, an order, something for the team. The same box is still the Eplus note for "add to tonight".
   // v18: where = the reference for a card with no T-n (a "don't order again" card: its chat and message id); Eplus then looks up code, stock and rate itself
   // v19: after(text, btn), when given, sends the text itself (a "don't order again" card sends and then closes the card)
-  function execBtn(box, it, taskRef, out, where, after) {
+  // v25 (review 18/12, A3): his note is the only instruction. What it is about (the task, the message id, the item's
+  // facts) goes apart in "about", which the laptop side shows to Eplus as data, never as his words: a team or supplier
+  // message can no longer ride inside his instruction. The laptop reads the message itself by its id.
+  function aboutOf(kind, taskRef, msgId, it) {
+    const a = { kind };
+    if (/^T-\d{1,9}$/.test(String(taskRef || ''))) a.task = String(taskRef);
+    if (msgId !== null && msgId !== undefined && String(msgId)) a.messageId = String(msgId).slice(0, 200);
+    if (it) {
+      const item = {}, num = (n) => (n === null || n === undefined || n === '' || !isFinite(Number(n)) ? null : Number(n));
+      const nm = String(it.name || it.asked || '').trim().slice(0, 120); if (nm) item.name = nm;
+      if (it.code) item.code = String(it.code).slice(0, 20);
+      if (num(it.stock) !== null) item.stock = num(it.stock);
+      if (num(it.rate) !== null) item.rate = num(it.rate);
+      if (typeof it.orderedTonight === 'string' && it.orderedTonight) item.orderedTonight = it.orderedTonight.slice(0, 200);
+      if (Object.keys(item).length) a.item = item;
+    }
+    return a;
+  }
+  function execBtn(box, it, taskRef, out, msgId, after) {
     return h('button', { class: 'quiet', type: 'button', onclick: (e) => {
       const v = box.value.trim(); if (!v) { box.focus(); return; }
       if (!confirm(t('execConfirm'))) return;
-      const facts = [((it.name || it.asked || '') + (it.code ? ' ' + it.code : '')).trim(),
-        it.stock !== null && it.stock !== undefined ? 'الرصيد ' + it.stock : null, it.rate !== null && it.rate !== undefined ? 'المعدل ' + it.rate : null,
-        typeof it.orderedTonight === 'string' && it.orderedTonight ? it.orderedTonight : null].filter(Boolean).join('، ');
-      const ref = taskRef || where || '';
-      const look = where && !(it.code && it.stock !== null && it.stock !== undefined && it.rate !== null && it.rate !== undefined) ? ' — هات الكود والرصيد والمعدل من Eplus الأول' : '';
-      const text = 'تعليماتي على ' + ref + ' (' + facts + ')' + look + ': ' + v + ' — نفّذ ورجّعلي النتيجة على ' + ref;
+      const about = aboutOf(after ? 'dontorder' : 'task', taskRef, msgId, it);
       delete view.dataset.dirty;
-      if (after) after(text, e.target); else sendCmd('eplus_send', { text }, out, e.target);
+      // once it is on its way the box is emptied (a note kept across redraws would look unsent); a failed send keeps his words
+      if (after) after(v, about, e.target); else sendCmd('eplus_send', { text: v, about }, out, e.target).then((ok) => { if (ok) { box.value = ''; box.dispatchEvent(new Event('input')); delete view.dataset.dirty; } });
     } }, t('execBtn'));
   }
   function taskList(rows, cmds) {
@@ -298,11 +350,13 @@
     recentActs = {}; rows.forEach((a) => { recentActs[a.card_id] = a; });
   };
   // v10: an optional box for his own words; with text, the team gets exactly that (through the Eplus chat) instead of the standard reply
-  const ackBox = (withText = true) => {
+  const ackBox = (withText = true, bind) => {
     const cb = h('input', { type: 'checkbox', checked: true });
     const tx = h('textarea', { class: 'teammsg' + (withText ? '' : ' hidden'), dir: 'auto', rows: '2', maxlength: '500', placeholder: t('teamMsg'), 'aria-label': t('teamMsg') });
-    tx.addEventListener('input', () => { view.dataset.dirty = '1'; });
-    cb.addEventListener('change', () => tx.classList.toggle('hidden', !withText || !cb.checked));
+    // v25: on a Decide card (bind given) the tick and the text are kept across redraws; elsewhere typing holds the redraw as before
+    if (bind) { bind('ack', cb); bind('ackText', tx); } else tx.addEventListener('input', () => { view.dataset.dirty = '1'; });
+    const showTx = () => tx.classList.toggle('hidden', !withText || !cb.checked);
+    cb.addEventListener('change', showTx); showTx();
     return { el: h('div', { class: 'ackwrap' }, h('label', { class: 'check small ack' }, cb, t('ackTeam')), tx), on: () => cb.checked,
       pl: () => { const o = { ack: cb.checked }; const v = tx.value.trim(); if (withText && cb.checked && v) o.teamText = v; return o; } };
   };
@@ -310,42 +364,46 @@
   const nl = (s) => String(s || '').replace(/\\n/g, '\n');
   async function act(c, verb, payload, btn, out) {
     const box = btn && btn.closest('.card'); if (box) box.querySelectorAll('button, input').forEach((e) => { e.disabled = true; });
-    out.className = 'small muted'; out.textContent = t('sending');
+    out.className = 'small muted'; out.textContent = t('sending'); writes++;
     try { await q(sb.rpc('submit_card_action', { p_card: c.id, p_verb: verb, p_payload: payload || {} })); out.textContent = t('applying'); }
-    catch (e) { out.className = 'small bad'; out.textContent = t('actFailed') + ': ' + e.message; if (box) box.querySelectorAll('button, input').forEach((x) => { x.disabled = false; }); }
+    catch (e) { out.className = 'small bad'; out.textContent = isNetErr(e) ? t('netUnknown') : t('actFailed') + ': ' + e.message; if (box) box.querySelectorAll('button, input').forEach((x) => { x.disabled = false; }); }
+    finally { writes--; }
   }
   function controls(c) {
     const x = c.context || {}, k = c.kind, out = h('div', { class: 'small' });
-    const last = recentActs[c.id];
+    const last = recentActs[c.id], bind = (key, el) => bindEdit(c.id, key, el);
     if (c.state === 'answered') return h('div', { class: 'small muted' }, t('applying'));
     if (last && last.state === 'failed') { const cres = arr((x.check || {}).result), pk = arr(last.payload && last.payload.picks).map((p) => cres[Number(p.i)]).filter(Boolean); out.className = 'small bad'; out.textContent = t('actFailed') + ': ' + errText(last.error, pk.length ? pk : cres); }
     const b = (label, cls, fn) => h('button', { class: cls, type: 'button', onclick: (e) => fn(e.target) }, label);
     const dismissBtn = (label, ack) => b(t(label), 'quiet', (el) => act(c, 'dismiss', ack ? ack.pl() : { ack: false }, el, out));
     if (k === 'question') {
-      const tb = h('input', { dir: 'auto', maxlength: '300', placeholder: t('yourAnswer'), 'aria-label': t('yourAnswer') });
+      const tb = bind('ans', h('input', { dir: 'auto', maxlength: '300', placeholder: t('yourAnswer'), 'aria-label': t('yourAnswer') }));
       const send = (ans, el) => { if (ans) act(c, 'answer', { answer: ans }, el, out); };
       return [arr(x.options).length ? h('div', { class: 'actions' }, arr(x.options).map((o) => b(o, 'primary', (el) => send(o, el)))) : null,
         h('div', { class: 'row' }, tb, b(t('sendAnswer'), 'quiet', (el) => send(tb.value.trim(), el))), out];
     }
     if (k === 'approval') {
       const a = x.approval || {};
-      return [h('div', { class: 'actions' }, b(t('reject'), 'quiet', (el) => act(c, 'reject', {}, el, out)),
-        b(t('approve'), 'primary', (el) => { if (confirm(t('confirmApprove') + ' ' + (a.to || '') + '?\n\n' + (a.text || '') + '\n\n' + t('code') + ' ' + (a.code || ''))) act(c, 'approve', {}, el, out); })), out];
+      // v25: the approval goes with the hash of the text he is looking at; the laptop refuses if the request changed since.
+      // Held back while the laptop link is down (it sends a WhatsApp message whenever it runs).
+      const ap = b(t('approve'), 'primary', (el) => { if (blocked(out)) return; if (confirm(t('confirmApprove') + ' ' + (a.to || '') + '?\n\n' + (a.text || '') + '\n\n' + t('code') + ' ' + (a.code || ''))) act(c, 'approve', { actionHash: String(a.actionHash || '') }, el, out); });
+      if (linkDown) ap.disabled = true;
+      return [h('div', { class: 'actions' }, b(t('reject'), 'quiet', (el) => act(c, 'reject', {}, el, out)), ap), out];
     }
     if (k === 'request') {
-      const m = x.request || {}, ack = ackBox();
+      const m = x.request || {}, ack = ackBox(true, bind);
       return [ack.el, h('div', { class: 'actions' }, dismissBtn(allListed(arr(m.items).map((it) => it.name), x.onList) ? 'alreadyListed' : 'neglect', ack),
         b(t('checkEplusShort'), 'primary', (el) => act(c, 'check', {}, el, out))), out];
     }
     if (k === 'check') {
-      const ck = x.check || {}, res = arr(ck.result).map((it) => ({ ...it, suggested: it.suggested ?? it.suggestedQty })), added = arr(ck.added).map(Number), structured = ck.structured !== false, ack = ck.messageId ? ackBox(false) : null;
+      const ck = x.check || {}, res = arr(ck.result).map((it) => ({ ...it, suggested: it.suggested ?? it.suggestedQty })), added = arr(ck.added).map(Number), structured = ck.structured !== false, ack = ck.messageId ? ackBox(false, bind) : null;
       const boxes = [];
       const rows = res.map((it, i) => {
         if (added.includes(i)) return null;
-        const qv = h('input', { class: 'qty', inputmode: 'numeric', value: it.suggested === null || it.suggested === undefined ? '' : String(it.suggested), 'aria-label': t('qty') });
-        const cb = h('input', { type: 'checkbox', checked: Number(it.suggested) > 0 });
-        const nt = h('textarea', { rows: '3', class: 'rnote teammsg', dir: 'auto', maxlength: '1000', placeholder: t('noteForEplus'), 'aria-label': t('noteForEplus') });
-        if (!structured) qv.addEventListener('input', () => { cb.checked = !!qv.value.trim(); });
+        const qv = bind('q' + i, h('input', { class: 'qty', inputmode: 'numeric', value: it.suggested === null || it.suggested === undefined ? '' : String(it.suggested), 'aria-label': t('qty') }));
+        const cb = bind('c' + i, h('input', { type: 'checkbox', checked: Number(it.suggested) > 0 }));
+        const nt = bind('n' + i, h('textarea', { rows: '3', class: 'rnote teammsg', dir: 'auto', maxlength: '1000', placeholder: t('noteForEplus'), 'aria-label': t('noteForEplus') }));
+        if (!structured) qv.addEventListener('input', () => { cb.checked = !!qv.value.trim(); cb.dispatchEvent(new Event('change')); });
         boxes.push({ i, cb, qv, nt });
         return h('div', { class: 'rline' }, h('div', { class: 'row small' }, h('label', { class: 'check', dir: 'auto' }, cb, (it.name || '?') + (it.code ? ' · ' + it.code : '')), qv),
           structured ? h('div', { class: 'small muted' }, t('stock') + ' ' + (it.stock ?? '?') + ' · ' + t('rate') + ' ' + (it.rate ?? '?') + ' · ' + t('suggested') + ' ' + (it.suggested === 0 ? t('notNeeded') : (it.suggested ?? '?'))) : null,
@@ -367,31 +425,22 @@
     if (k === 'dontorder') {
       // v18 (owner 17/12): the box is an instruction to Eplus (e.g. "don't order the rest"), sent with its own button;
       // it never presses keep/never and never adds the item to never-order. The team-reply checkbox stays as it was.
-      const ack = ackBox(false), tn = x.task || '', its = arr(x.items);
-      const where = 'كارت متطلبهوش تاني' + (x.conversation ? ' من ' + x.conversation : '') + (x.messageId ? '، رسالة ' + x.messageId : '');
-      const eb = its.map((it) => {
-        const nt = h('textarea', { rows: '3', class: 'rnote teammsg', dir: 'auto', maxlength: '1000', placeholder: t('doEplusNote'), 'aria-label': t('doEplusNote') });
-        nt.addEventListener('input', () => { view.dataset.dirty = '1'; });
-        return h('div', { class: 'rline' }, its.length > 1 ? h('div', { class: 'small', dir: 'auto' }, it.name || '') : null, nt, h('div', { class: 'actions' }, execBtn(nt, it, tn, out, where, sendThenClose)));
+      const ack = ackBox(false, bind), tn = x.task || '', its = arr(x.items);
+      const eb = its.map((it, i) => {
+        const nt = bind('n' + i, h('textarea', { rows: '3', class: 'rnote teammsg', dir: 'auto', maxlength: '1000', placeholder: t('doEplusNote'), 'aria-label': t('doEplusNote') }));
+        return h('div', { class: 'rline' }, its.length > 1 ? h('div', { class: 'small', dir: 'auto' }, it.name || '') : null, nt, h('div', { class: 'actions' }, execBtn(nt, it, tn, out, x.messageId, sendThenClose)));
       });
       // v19 (owner 17/12): a successful نفّذ also closes the card: send to Eplus, wait for the laptop to take it, then dismiss
       // (no never-order, no keep). The team gets the usual reply only if the box is ticked, and Eplus sends it, since the main app's dismiss never replies on these cards.
-      async function sendThenClose(text, btn) {
-        const full = text + ' — ' + (ack.on() ? 'وبعدها ابعت للفريق الرد المعتاد على رسالتهم' : 'ومن غير أي رد على الفريق');
+      async function sendThenClose(text, about, btn) {
+        about.teamReply = !!ack.on();     // v25: his tick travels as a field, not as a sentence added to his note
         const box = btn.closest('.card'), lock = (on) => box && box.querySelectorAll('button, input, textarea').forEach((x) => { x.disabled = on; });
-        lock(true); out.className = 'small muted'; out.textContent = t('sending');
+        lock(true); out.className = 'small muted'; out.textContent = t('sending'); writes++;
         try {
-          const row = await q(sb.rpc('submit_command', { p_verb: 'eplus_send', p_payload: { text: full } }));
-          const id = (Array.isArray(row) ? row[0] : row || {}).id; out.textContent = t('applying');
-          let cmd = null;
-          for (let i = 0; i < 60 && id; i++) {
-            await new Promise((r) => setTimeout(r, 3000));
-            cmd = (await q(sb.from('owner_command').select('state,error,result').eq('id', id)))[0];
-            if (cmd && (cmd.state === 'done' || cmd.state === 'failed')) break;
-          }
-          if (!cmd || cmd.state !== 'done') throw new Error(cmd && cmd.state === 'failed' ? errText(cmd.error) : t('errLiveDown'));
+          const cmd = await sendAndWait(text, about, () => { out.textContent = t('applying'); });
           lock(false); await act(c, 'dismiss', { ack: false, via: 'eplus_instruction', task: (cmd.result || {}).task || null, teamReply: ack.on() }, btn, out);
-        } catch (e) { lock(false); out.className = 'small bad'; out.textContent = t('actFailed') + ': ' + (e.message || e); }
+        } catch (e) { lock(false); out.className = 'small bad'; out.textContent = e.unknown ? t('sentUnknown') : t('actFailed') + ': ' + (e.message || e); }
+        finally { writes--; }
       }
       // v19 (owner 17/12): a misread card can be closed outright: dismiss with ack false (whatever the checkbox says),
       // so no never-order entry, no keep, no team reply and nothing to Eplus; the main app marks it seen so it does not come back
@@ -400,8 +449,8 @@
         b(t('neverOrder'), 'primary', (el) => act(c, 'never', ack.pl(), el, out))), ignore, out];
     }
     if (k === 'invoices') {
-      const rows = arr(x.finished).map((it) => {
-        const cb = h('input', { type: 'checkbox', checked: true });
+      const rows = arr(x.finished).map((it, i) => {
+        const cb = bind('r' + (it.row === null || it.row === undefined ? 'i' + i : it.row), h('input', { type: 'checkbox', checked: true }));
         return { it, cb, el: h('div', { class: 'rline' }, h('label', { class: 'check', dir: 'auto' }, cb, [it.company, it.serial, it.date].filter(Boolean).join(' · ')),
           h('div', { class: 'small', dir: 'auto' }, (it.item || '') + ' ×' + (it.qty ?? '') + (it.net ? ' · ' + it.net : ''))) };
       });
@@ -460,6 +509,7 @@
 
   async function decide() {
     const [cs, s] = await Promise.all([openCards(), syncInfo(), loadActs()]); const cards = sortCards(cs); setBadge(cards.filter((c) => c.state === 'open').length); setDot(s);
+    { const ids = new Set(cards.map((c) => String(c.id))); Object.keys(cardEdits).forEach((id) => { if (!ids.has(id)) delete cardEdits[id]; }); }     // v25: edits of cards that are gone
     const shown = cards.map((c) => ({ el: cardEl(c), sec: SECS.includes(c.section) ? c.section : 'other' }));
     const counts = {}; SECS.forEach((s) => { counts[s] = shown.filter((x) => x.sec === s).length; });
     let tab = sessionStorage.getItem('decideTab') || 'items';
@@ -484,9 +534,28 @@
   // none to start a run (owner 01/12, fewer popups), one before "stop and unsend".
   const loadCmds = async () => q(sb.from('owner_command').select('id,verb,payload,state,error,result,created_at').gte('created_at', new Date(Date.now() - 15 * 60000).toISOString()).order('id', { ascending: false }).limit(20));
   async function sendCmd(verb, payload, out, btn) {
-    if (btn) btn.disabled = true; out.className = 'small muted'; out.textContent = t('sending');
-    try { await q(sb.rpc('submit_command', { p_verb: verb, p_payload: payload })); out.textContent = t('applying'); }
-    catch (e) { out.className = 'small bad'; out.textContent = t('actFailed') + ': ' + e.message; if (btn) btn.disabled = false; }
+    if (btn) btn.disabled = true; out.className = 'small muted'; out.textContent = t('sending'); writes++;
+    try { await q(sb.rpc('submit_command', { p_verb: verb, p_payload: payload })); out.textContent = t('applying'); return true; }
+    catch (e) { out.className = 'small bad'; out.textContent = isNetErr(e) ? t('netUnknown') : t('actFailed') + ': ' + e.message; if (btn) btn.disabled = false; return false; }
+    finally { writes--; }
+  }
+  // v25: send one instruction to the Eplus chat and wait for the laptop's answer (up to 3 minutes). A network blip while
+  // waiting is not a failure: the look is simply repeated. If no answer came in time, or the send itself died on the way,
+  // the error carries unknown = true ("sent, result unknown") so he checks the Eplus chat instead of sending it twice.
+  async function sendAndWait(text, about, onSent) {
+    let id = null;
+    try { const row = await q(sb.rpc('submit_command', { p_verb: 'eplus_send', p_payload: about ? { text, about } : { text } })); id = (Array.isArray(row) ? row[0] : row || {}).id; }
+    catch (e) { if (isNetErr(e)) { const x = new Error(t('netUnknown')); x.unknown = true; throw x; } throw e; }
+    if (onSent) onSent();
+    let cmd = null;
+    for (let i = 0; i < 60 && id; i++) {
+      await new Promise((r) => setTimeout(r, 3000));
+      try { cmd = (await q(sb.from('owner_command').select('state,error,result').eq('id', id)))[0]; } catch (e) { continue; }
+      if (cmd && (cmd.state === 'done' || cmd.state === 'failed')) break;
+    }
+    if (cmd && cmd.state === 'done') { cmd.id = id; return cmd; }
+    if (cmd && cmd.state === 'failed') throw new Error(errText(cmd.error));
+    const x = new Error(t('sentUnknown')); x.unknown = true; throw x;
   }
   function cmdLine(c) {
     if (!c) return null;
@@ -497,7 +566,7 @@
   function stopBtn(x, out) {
     if (x.state === 'queued') return h('button', { class: 'quiet', type: 'button', onclick: (e) => sendCmd('skill_cancel', { task: x.task, unsend: false }, out, e.target) }, t('cancelRun'));
     const panel = h('div', { class: 'stopchoice hidden' }, h('div', { class: 'small' }, t('stopAsk')),
-      h('button', { class: 'danger', type: 'button', onclick: (e) => { if (confirm(t('stopUnsend') + ' — ' + x.task + '?')) sendCmd('skill_cancel', { task: x.task, unsend: true }, out, e.target); } }, t('stopUnsend')),
+      h('button', { class: 'danger', type: 'button', disabled: linkDown ? '' : null, onclick: (e) => { if (blocked(out)) return; if (confirm(t('stopUnsend') + ' — ' + x.task + '?')) sendCmd('skill_cancel', { task: x.task, unsend: true }, out, e.target); } }, t('stopUnsend')),
       h('button', { class: 'quiet', type: 'button', onclick: (e) => sendCmd('skill_cancel', { task: x.task, unsend: false }, out, e.target) }, t('stopKeep')),
       h('div', { class: 'small muted' }, t('stopConfirm')));
     return h('div', { class: 'stopwrap' }, h('button', { class: 'danger', type: 'button', onclick: () => panel.classList.toggle('hidden') }, t('stopRun')), panel);
@@ -526,7 +595,7 @@
     const dirty = () => { view.dataset.dirty = '1'; };     // his choices on the form: a timed refresh waits (as the live app)
     note.addEventListener('input', dirty); dry.addEventListener('change', dirty);
     const SENDS = ['order', 'close'];
-    const start = (skill, params, btn) => { if (SENDS.includes(skill) && !dry.checked && !confirm(t(skill === 'order' ? 'startOrder' : 'closeDay') + ': ' + t('confirmSendRun'))) return; delete view.dataset.dirty; params.note = note.value.trim(); params.dryRun = dry.checked; sendCmd('skill_start', { skill, params }, out, btn); };
+    const start = (skill, params, btn) => { if (SENDS.includes(skill) && blocked(out)) return; if (SENDS.includes(skill) && !dry.checked && !confirm(t(skill === 'order' ? 'startOrder' : 'closeDay') + ': ' + t('confirmSendRun'))) return; delete view.dataset.dirty; params.note = note.value.trim(); params.dryRun = dry.checked; sendCmd('skill_start', { skill, params }, out, btn); };
     let days = 8;
     const DAYS = [3, 5, 8, 10];
     const dayBtns = DAYS.map((dd) => h('button', { type: 'button', class: dd === days ? 'primary' : 'quiet', 'aria-pressed': dd === days ? 'true' : 'false', onclick: () => { dirty(); days = dd; dayBtns.forEach((b, i) => { const on = DAYS[i] === dd; b.className = on ? 'primary' : 'quiet'; b.setAttribute('aria-pressed', on ? 'true' : 'false'); }); } }, String(dd)));
@@ -536,7 +605,7 @@
     let seq = arr(d.defaultSeq).filter((x) => !(sunday && x === d.sundaySkip));
     const preview = h('div', { class: 'small', dir: 'ltr' });
     const chipWrap = h('div', { class: 'seqchips', role: 'group', 'aria-label': t('seqLabel') });
-    const startBtn = h('button', { class: 'primary', type: 'button', disabled: busy, onclick: (e) => {
+    const startBtn = h('button', { class: 'primary', type: 'button', disabled: busy || linkDown, onclick: (e) => {
       if (!seq.length) return; const sq = seq.slice();
       start('order', { firstSupplier: sq[0], sequence: sq, skip: MAIN.filter((x) => !sq.includes(x)), supplyDays: days }, e.target); } }, t('startOrder'));
     const draw = () => {
@@ -546,13 +615,13 @@
           h('span', { class: 'seqnum', 'aria-hidden': 'true' }, n ? String(n) : ''), h('span', {}, sname));
       }));
       preview.textContent = seq.length ? seq.join(' → ') : t('seqNone');
-      startBtn.disabled = busy || !seq.length;
+      startBtn.disabled = busy || linkDown || !seq.length;
     };
     draw();
     const clearBtn = h('button', { class: 'ghost seqclear', type: 'button', onclick: () => { dirty(); seq = []; draw(); } }, t('seqClear'));
     const orderForm = h('details', { class: 'rdetails', open: !busy }, h('summary', {}, t('startOrder')), daysRow,
       h('div', { class: 'row' }, h('label', {}, t('seqLabel')), clearBtn), chipWrap, preview, h('div', { class: 'actions' }, startBtn));
-    const simple = (skill, key) => h('button', { class: 'quiet', type: 'button', disabled: busy, onclick: (e) => start(skill, {}, e.target) }, t(key));
+    const simple = (skill, key) => h('button', { class: 'quiet', type: 'button', disabled: busy || (linkDown && SENDS.includes(skill)), onclick: (e) => start(skill, {}, e.target) }, t(key));
     return [
       h('h2', {}, t('tonight')),
       h('div', { class: 'card rsec' },
@@ -586,17 +655,28 @@
   // v22 (owner 18/12): office invoices, loaded only on tap, after login, from the Edge Function owner-invoices
   // (it checks this login is the owner). v23 (owner 18/12): payments. Every write = his own tap + exactly one confirm;
   // nothing runs by itself. Drawer names and the portal link come from Supabase at runtime (view_snapshot 'config').
-  const ov = { open: false, loading: false, data: null, err: '', pay: false, payLoading: false, due: null, payErr: '', sel: new Set(), drawer: '', ref: '', busy: false, msg: null, cfg: null, bal: null, balBusy: false, balErr: '', balTimer: null };
+  const ov = { open: false, loading: false, data: null, err: '', pay: false, payLoading: false, due: null, payErr: '', sel: new Set(), drawer: '', ref: '', busy: false, msg: null, cfg: null, bal: null, balBusy: false, balErr: '', balTimer: null, dueAt: 0, redraw: null };
+  // v25: a call that gets no answer in 30 s is given up (the phone slept mid-call and the card stayed "busy"). An error
+  // carries known = true only when the function itself answered with its own refusal; anything else (no network, timeout,
+  // a server fault) means the outcome is unknown: a payment may or may not have been recorded.
   async function ovCall(body) {
-    const { data, error } = await sb.functions.invoke('owner-invoices', { method: 'POST', body });
-    if (error) {
-      let m = '';
-      try { const j = error.context && typeof error.context.json === 'function' ? await error.context.json() : null; m = j && j.error ? String(j.error) : ''; } catch (e) { /* not JSON */ }
-      throw new Error(m || t('ovErr'));
-    }
-    if (!data) throw new Error(t('ovErr'));
-    if (!Array.isArray(data) && data.error) throw new Error(String(data.error));
-    return data;
+    const ctl = typeof AbortController === 'function' ? new AbortController() : null;
+    let timer = null;
+    const gaveUp = new Promise((_, rej) => { timer = setTimeout(() => { if (ctl) ctl.abort(); rej(new Error(t('ovErr'))); }, 30000); });
+    const call = (async () => {
+      const opts = { method: 'POST', body }; if (ctl) opts.signal = ctl.signal;
+      const { data, error } = await sb.functions.invoke('owner-invoices', opts);
+      if (error) {
+        let m = '';
+        try { const j = error.context && typeof error.context.json === 'function' ? await error.context.json() : null; m = j && j.error ? String(j.error) : ''; } catch (e) { /* not JSON */ }
+        const x = new Error(m || t('ovErr')); x.known = !!m; throw x;
+      }
+      if (!data) throw new Error(t('ovErr'));
+      if (!Array.isArray(data) && data.error) { const x = new Error(String(data.error)); x.known = true; throw x; }
+      return data;
+    })();
+    call.catch(() => {});     // if the 30 s limit wins, the late failure of the call itself is not left unhandled
+    try { return await Promise.race([call, gaveUp]); } finally { clearTimeout(timer); }
   }
   function officeInvoicesCard() {
     const box = h('div', { class: 'card' });
@@ -613,29 +693,51 @@
     const loadCfg = async () => { if (!ov.cfg) { try { ov.cfg = await viewData('config'); } catch (e) { ov.cfg = {}; } } };
     const loadDue = async () => {
       ov.payLoading = true; ov.payErr = ''; draw();
-      try { await loadCfg(); const d = await ovCall({ action: 'due' }); ov.due = arr(d); const ids = new Set(ov.due.map((x) => x.id)); for (const id of [...ov.sel]) if (!ids.has(id)) ov.sel.delete(id); }
-      catch (e) { ov.payErr = e.message || t('ovErr'); ov.due = null; }
+      try { await loadCfg(); const d = await ovCall({ action: 'due' }); ov.due = arr(d); ov.dueAt = Date.now(); const ids = new Set(ov.due.map((x) => x.id)); for (const id of [...ov.sel]) if (!ids.has(id)) ov.sel.delete(id); }
+      catch (e) { ov.payErr = e.message || t('ovErr'); ov.due = null; ov.dueAt = 0; ov.sel.clear(); }     // v25: no list on screen = nothing selected
       ov.payLoading = false; dirty(); draw();
     };
-    const togglePay = async () => { ov.pay = !ov.pay; ov.msg = null; if (ov.pay) { await loadCfg(); draw(); loadDue(); } else { ov.sel.clear(); ov.ref = ''; dirty(); draw(); } };
-    const after = async (msg) => { ov.msg = msg; ov.sel.clear(); ov.ref = ''; dirty(); await loadDue(); load(); };
-    const write = async (body, ask) => {
-      if (ov.busy || !confirm(ask)) return;
-      ov.busy = true; ov.msg = { cls: 'small muted', text: t('sending') }; draw();
-      try { const r = await ovCall(body); ov.busy = false; await after({ cls: 'small ok', text: t('ovPayDone') + (r && r.n !== undefined ? ' · ' + money(r.n) + (r.total !== undefined ? ' · ' + money(r.total) : '') : '') }); }
-      catch (e) { ov.busy = false; ov.msg = { cls: 'small bad', text: e.message || t('ovErr') }; draw(); }
+    const togglePay = async () => { ov.pay = !ov.pay; ov.msg = null; if (ov.pay) { await loadCfg(); draw(); loadDue(); } else { ov.sel.clear(); ov.ref = ''; ov.drawer = ''; dirty(); draw(); } };
+    // v25: after a payment the drawer is cleared too (it used to stay on the last payment's drawer); after "transferred"
+    // only that line leaves the selection, the lines he ticked for a payment stay ticked
+    const after = async (msg, only) => { ov.msg = msg; if (only) only.forEach((id) => ov.sel.delete(id)); else { ov.sel.clear(); ov.ref = ''; ov.drawer = ''; } dirty(); await loadDue(); load(); };
+    // v25: the list he is looking at must be fresh. Older than 2 minutes (the page was in the background) = it is re-read
+    // first and nothing is written: he looks again and taps again.
+    const DUE_MAX = 120000;
+    const stale = () => !ov.dueAt || Date.now() - ov.dueAt > DUE_MAX;
+    const write = async (body, ask, only) => {
+      if (ov.busy) return;
+      if (stale()) { ov.msg = { cls: 'small warnline', text: t('ovStale') }; await loadDue(); return; }
+      if (!confirm(ask)) return;
+      ov.busy = true; ov.msg = { cls: 'small muted', text: t('sending') }; draw(); writes++;
+      try { const r = await ovCall(body); ov.busy = false; await after({ cls: 'small ok', text: t('ovPayDone') + (r && r.n !== undefined ? ' · ' + money(r.n) + (r.total !== undefined ? ' · ' + money(r.total) : '') : '') }, only); }
+      catch (e) {
+        // v25: on any failure the list is re-read (lines already paid drop out of it and out of the selection). A refusal
+        // from the function shows its own words; anything else says the outcome is unknown, so he checks before tapping again.
+        ov.busy = false; ov.msg = { cls: 'small bad', text: e.known ? (e.message || t('ovErr')) : t('ovUnknown') };
+        await loadDue(); if (ov.open) load();
+      } finally { writes--; }
     };
     // v24 (owner 18/12): "match balances": one tap + one confirm asks the laptop to read the open items' Eplus balances
     // (read-only); the status re-reads every 20 s until it ends, then the summary refreshes. Only his tap writes the request.
     const BAL_OPEN = ['waiting', 'running'];
+    // v25: one timer for the whole page, started once and left running across redraws (each redraw used to restart the
+    // 20 s wait, so during a busy run the status never came). It always works on the card now on screen (ov.redraw);
+    // off the Orders page it stops, and the card starts it again when it is drawn.
     const balPoll = () => {
-      clearInterval(ov.balTimer); ov.balTimer = null;
-      if (!ov.bal || !BAL_OPEN.includes(ov.bal.status)) return;
+      if (!ov.bal || !BAL_OPEN.includes(ov.bal.status)) { clearInterval(ov.balTimer); ov.balTimer = null; return; }
+      if (ov.balTimer) return;
+      let asking = false;
+      const stop = () => { clearInterval(ov.balTimer); ov.balTimer = null; };
       ov.balTimer = setInterval(async () => {
-        if (!box.isConnected) { clearInterval(ov.balTimer); ov.balTimer = null; return; }
+        const cur = ov.redraw;
+        if (!cur || !cur.box.isConnected) { stop(); return; }
+        if (asking) return; asking = true;
         try { const r = await ovCall({ action: 'balance_status' }); ov.bal = r && r.status ? r : ov.bal; ov.balErr = ''; } catch (e) { ov.balErr = e.message || t('ovErr'); }
-        if (!ov.bal || !BAL_OPEN.includes(ov.bal.status)) { clearInterval(ov.balTimer); ov.balTimer = null; draw(); if (ov.bal && ov.bal.status === 'done') { if (ov.open) load(); if (ov.pay) loadDue(); } }
-        else draw();
+        asking = false;
+        const now = ov.redraw && ov.redraw.box.isConnected ? ov.redraw : null;
+        if (!ov.bal || !BAL_OPEN.includes(ov.bal.status)) { stop(); if (now) { now.draw(); if (ov.bal && ov.bal.status === 'done') { if (ov.open) now.load(); if (ov.pay) now.loadDue(); } } }
+        else if (now) now.draw();
       }, 20000);
     };
     const balStatus = async () => { try { const r = await ovCall({ action: 'balance_status' }); ov.bal = r && r.status ? r : null; } catch (e) { /* not available yet */ } balPoll(); };
@@ -666,7 +768,10 @@
       // selection bar: count + total, then cash (drawer) or transfer (number), one confirm
       if (picked.length) {
         const m = first.method;
-        const bar = [h('div', { class: 'row' }, h('strong', {}, money(picked.length) + ' ' + t('invLines') + ' · ' + money(total)), pill(m || '', 'info'),
+        // v25: the bar and the confirm name the office(s) and the number of lines, so a payment cannot go to the wrong one unseen
+        const offs = [...new Set(picked.map((x) => x.office || '').filter(Boolean))].join('، ');
+        const askPay = (how) => (offs ? offs + '\n' : '') + t('ovPayAsk').replace('{n}', money(picked.length)).replace('{x}', money(total)) + ' ' + how + '؟';
+        const bar = [h('div', { class: 'row' }, h('strong', { dir: 'auto' }, (offs ? offs + ' · ' : '') + money(picked.length) + ' ' + t('invLines') + ' · ' + money(total)), pill(m || '', 'info'),
           h('button', { class: 'linkbtn small', type: 'button', onclick: () => { ov.sel.clear(); dirty(); draw(); } }, t('ovClear')))];
         if (m === CASH) {
           const drawers = arr((ov.cfg || {}).payDrawers);
@@ -674,13 +779,13 @@
             ...drawers.map((d) => h('option', { value: d, selected: ov.drawer === d ? '' : null }, d)));
           bar.push(h('div', { class: 'actions' }, selEl, h('button', { class: 'primary', type: 'button', disabled: ov.busy ? '' : null, onclick: () => {
             if (!ov.drawer) { ov.msg = { cls: 'small bad', text: t('ovNeedDrawer') }; draw(); return; }
-            write({ action: 'pay', ids: picked.map((x) => x.id), method: CASH, drawer: ov.drawer }, t('ovPayAsk').replace('{n}', money(picked.length)).replace('{x}', money(total)) + ' ' + CASH + ' (' + ov.drawer + ')؟');
+            write({ action: 'pay', ids: picked.map((x) => x.id), method: CASH, drawer: ov.drawer }, askPay(CASH + ' (' + ov.drawer + ')'));
           } }, t('ovPayBtn'))));
         } else if (m === BANK) {
           const inp = h('input', { type: 'text', inputmode: 'numeric', dir: 'ltr', maxlength: '30', placeholder: t('ovRef'), 'aria-label': t('ovRef'), value: ov.ref, oninput: (e) => { ov.ref = e.target.value.trim(); dirty(); } });
           bar.push(h('div', { class: 'actions' }, inp, h('button', { class: 'primary', type: 'button', disabled: ov.busy ? '' : null, onclick: () => {
             if (!ov.ref) { ov.msg = { cls: 'small bad', text: t('ovNeedRef') }; draw(); return; }
-            write({ action: 'pay', ids: picked.map((x) => x.id), method: BANK, ref: ov.ref }, t('ovPayAsk').replace('{n}', money(picked.length)).replace('{x}', money(total)) + ' ' + BANK + ' (' + ov.ref + ')؟');
+            write({ action: 'pay', ids: picked.map((x) => x.id), method: BANK, ref: ov.ref }, askPay(BANK + ' (' + ov.ref + ')'));
           } }, t('ovPayBtn'))));
         } else bar.push(h('p', { class: 'small bad' }, t('ovErr')));
         kids.push(h('div', { class: 'card rsec' }, ...bar));
@@ -696,7 +801,7 @@
             const cb = h('input', { type: 'checkbox', checked: on ? '' : null, disabled: ok && !ov.busy ? null : '', 'aria-label': (x.inv || '') + ' ' + (x.item || ''),
               onchange: (e) => { if (e.target.checked) ov.sel.add(x.id); else ov.sel.delete(x.id); dirty(); draw(); } });
             const tr = x.method === BANK && !x.transferred ? h('button', { class: 'quiet small', type: 'button', disabled: ov.busy ? '' : null,
-              onclick: () => write({ action: 'transferred', ids: [x.id] }, t('ovTrAsk').replace('{x}', [x.office, x.inv, money(x.net)].filter(Boolean).join(' · '))) }, t('ovTrBtn')) : null;
+              onclick: () => write({ action: 'transferred', ids: [x.id] }, t('ovTrAsk').replace('{x}', [x.office, x.inv, money(x.net)].filter(Boolean).join(' · ')), [x.id]) }, t('ovTrBtn')) : null;
             return h('li', { dir: 'auto', style: ok ? null : 'opacity:.45' }, h('label', {}, cb, ' ' + [x.inv, x.date, x.item].filter(Boolean).join(' · ') + ' · ' + money(x.net) + ' '),
               pill(x.method || '', x.method === CASH ? 'ok' : 'info'), x.transferred ? pill(t('ovTransferred'), 'warn') : null, tr);
           }))));
@@ -732,29 +837,32 @@
       }
       box.replaceChildren(...kids.filter(Boolean));
     }
+    ov.redraw = { box, draw, load, loadDue };     // v25: the card now on screen (the balance timer works on this one)
     if (!ov.cfg) loadCfg().then(draw);
     if (ov.bal && BAL_OPEN.includes(ov.bal.status)) balPoll();
+    // v25: the pay panel is open and its list is older than 2 minutes (back from the background): read it again
+    if (ov.pay && !ov.payLoading && !ov.busy && ov.due && stale()) loadDue();
     draw();
     return box;
   }
   // v21 (owner 17/12): a message marked "needs your decision" gets a box + نفّذ (an instruction to the Eplus chat with the chat,
   // time, summary and original text) and an ignore link. Both mark it handled in inbox_handled (Supabase only), so it drops the tag.
   const inboxOpen = new Set(), inboxBusy = {};
-  async function inboxSend(m, text, rerender) {
-    inboxBusy[m.id] = { cls: 'small muted', msg: t('sending') }; rerender();
+  async function inboxSend(m, text, about, rerender) {
+    inboxBusy[m.id] = { cls: 'small muted', msg: t('sending') }; rerender(); writes++;
     try {
-      const row = await q(sb.rpc('submit_command', { p_verb: 'eplus_send', p_payload: { text } }));
-      const id = (Array.isArray(row) ? row[0] : row || {}).id; inboxBusy[m.id] = { cls: 'small muted', msg: t('applying') }; rerender();
-      let cmd = null;
-      for (let i = 0; i < 60 && id; i++) {
-        await new Promise((r) => setTimeout(r, 3000));
-        cmd = (await q(sb.from('owner_command').select('state,error,result').eq('id', id)))[0];
-        if (cmd && (cmd.state === 'done' || cmd.state === 'failed')) break;
+      // v25: sendAndWait rides out a network blip while waiting; with no answer it says "sent, result unknown" (not "failed")
+      const cmd = await sendAndWait(text, about, () => { inboxBusy[m.id] = { cls: 'small muted', msg: t('applying') }; rerender(); });
+      // the instruction is with Eplus now: marking the message here is tried three times, and a failure says so plainly
+      let marked = false;
+      for (let i = 0; i < 3 && !marked; i++) {
+        try { await q(sb.from('inbox_handled').insert({ message_id: m.id, via: 'eplus', task: (cmd.result || {}).task || null, cmd_id: cmd.id || null })); marked = true; }
+        catch (e) { if (/duplicate key/i.test(String(e.message || ''))) marked = true; else await new Promise((r) => setTimeout(r, 2000)); }
       }
-      if (!cmd || cmd.state !== 'done') throw new Error(cmd && cmd.state === 'failed' ? errText(cmd.error) : t('errLiveDown'));
-      await q(sb.from('inbox_handled').insert({ message_id: m.id, via: 'eplus', task: (cmd.result || {}).task || null, cmd_id: id }));
-      delete inboxBusy[m.id]; inboxOpen.delete(m.id);
-    } catch (e) { inboxBusy[m.id] = { cls: 'small bad', msg: t('actFailed') + ': ' + (e.message || e), failed: true }; }
+      if (marked) { delete inboxBusy[m.id]; inboxOpen.delete(m.id); }
+      else inboxBusy[m.id] = { cls: 'small bad', msg: t('sentNotMarked'), failed: true };
+    } catch (e) { inboxBusy[m.id] = { cls: 'small bad', msg: e.unknown ? t('sentUnknown') : t('actFailed') + ': ' + (e.message || e), failed: true }; }
+    finally { writes--; }
     rerender();
   }
   function inboxActions(m, done) {
@@ -776,10 +884,8 @@
     const go = h('button', { class: 'quiet', type: 'button', onclick: () => {
       const v = box.value.trim(); if (!v) { box.focus(); return; }
       if (!confirm(t('execConfirm'))) return;
-      const sum = String(m.summary || '').slice(0, 600), orig = String(m.preview || '').slice(0, 600);
-      const text = 'تعليماتي على رسالة ' + (m.conversation || '') + ' (' + fmtTime(m.message_time || m.processed_at) + ')' + (sum ? ' — الملخص: ' + sum : '') +
-        (orig ? ' — نص الرسالة: "' + orig + '"' : '') + ': ' + v + ' — نفّذ ورجّعلي النتيجة';
-      delete view.dataset.dirty; inboxSend(m, text, rerender);
+      // v25 (A3): only his note is sent as the instruction; the message goes by its id and the laptop reads it itself
+      delete view.dataset.dirty; inboxSend(m, v, aboutOf('message', null, m.id, null), rerender);
     } }, t('execBtn'));
     return [box, h('div', { class: 'actions' }, go, ignore), err];
   }
@@ -847,7 +953,7 @@
     const newBtn = h('button', { class: 'quiet', type: 'button', disabled: busy, onclick: (e) => sendCmd('chat_new', {}, out, e.target) }, t('newChat'));
     const failed = chatCmds.find((c) => c.state === 'failed');
     const thread = h('div', { class: 'chat', 'aria-live': 'polite' }, turns.length ? turns.map(turnEl) : h('div', { class: 'card muted small' }, t('chatEmpty')));
-    if (busy && location.hash === '#ai') setTimeout(() => { if (location.hash === '#ai') route(true); }, 3000);
+    if (busy) pollSoon('#ai');
     setTimeout(() => { if (thread.lastElementChild && turns.length) thread.lastElementChild.scrollIntoView({ block: 'nearest' }); }, 0);
     // stock and rate check (the live tab's box at the top): one box, digits only = an Eplus code, else a name
     const item = h('input', { dir: 'auto', placeholder: t('skPlaceholder'), 'aria-label': t('skPlaceholder'), maxlength: '120', enterkeyhint: 'search' });
@@ -865,7 +971,7 @@
     return [aiSeg('ai'), h('div', { class: 'card stockq' }, h('div', { class: 'sqhead' }, t('skTitle')), h('div', { class: 'sqrow' }, item, checkBtn), h('div', { class: 'small muted' }, t('skNote')), skLine, skOut, recent),
       h('div', { class: 'row' }, h('h1', {}, t('aiTitle')), newBtn), h('p', { class: 'muted small' }, t('aiIntro')), laptopLine(s), thread,
       h('div', { class: 'card composer' }, box, h('div', { class: 'actions' }, askBtn), waiting ? h('div', { class: 'small muted' }, t('applying')) : null,
-        failed && failed === chatCmds[0] ? h('div', { class: 'small bad', dir: 'auto' }, t('actFailed') + ': ' + (failed.error || '')) : null, out),
+        failed && failed === chatCmds[0] ? h('div', { class: 'small bad', dir: 'auto' }, t('actFailed') + ': ' + errText(failed.error)) : null, out),
       testNote()];
   }
   // AI Manager | Eplus: two chats in the same tab, as in the live app
@@ -940,10 +1046,10 @@
     const clearBtn = h('button', { class: 'quiet', type: 'button', onclick: (e) => sendCmd('eplus_clear', {}, out, e.target) }, t('eClear'));
     const thread = h('div', { class: 'chat', 'aria-live': 'polite' }, msgs.length ? msgs.map(eplusMsgEl).flat() : h('div', { class: 'card muted small' }, t('eplusEmpty')));
     setTimeout(() => { if (thread.lastElementChild && msgs.length) thread.lastElementChild.scrollIntoView({ block: 'nearest' }); }, 0);
-    if ((d.open || waiting) && location.hash === '#eplus') setTimeout(() => { if (location.hash === '#eplus') route(true); }, 3000);
+    if (d.open || waiting) pollSoon('#eplus');
     return [aiSeg('eplus'), h('div', { class: 'row' }, h('h1', {}, t('eplusTitle')), clearBtn), h('p', { class: 'muted small' }, t('eplusIntro')), laptopLine(s),
       thread, h('div', { class: 'card composer' }, box, estop ? h('div', { class: 'small warnline' }, t('eStopped')) : null, h('div', { class: 'actions' }, sendBtn),
-        waiting ? h('div', { class: 'small muted' }, t('applying')) : null, failed ? h('div', { class: 'small bad', dir: 'auto' }, t('actFailed') + ': ' + (failed.error || '')) : null, out),
+        waiting ? h('div', { class: 'small muted' }, t('applying')) : null, failed ? h('div', { class: 'small bad', dir: 'auto' }, t('actFailed') + ': ' + errText(failed.error)) : null, out),
       testNote()];
   }
   const notYet = (key) => async () => [h('h1', {}, t(key)), h('div', { class: 'card muted' }, t('notInTest'))];
@@ -980,14 +1086,16 @@
     const err = h('p', { class: 'muted small' }, msg || '');
     const go = async () => { const { error } = await sb.auth.signInWithPassword({ email: em.value.trim(), password: pw.value }); if (error) err.textContent = error.message; };
     view.replaceChildren(h('div', { class: 'card pair' }, h('h1', {}, t('signIn')), em, pw, err,
-      h('div', { class: 'actions' }, h('button', { class: 'primary', type: 'button', onclick: go }, t('signIn')))), testNote());
+      h('div', { class: 'actions' }, h('button', { class: 'primary', type: 'button', onclick: go }, t('signIn')))), ...[testNote()].filter(Boolean));
   }
 
   const routes = { today, decide, orders, inbox, ai, eplus: eplusView, more, tasks, report };
-  let busy = false, again = false;
+  let busy = false, again = false, retryT = null, pollT = null;
+  // v25: one timer for the "still working" re-read of the AI and Eplus chats (each redraw used to add another)
+  const pollSoon = (hash) => { clearTimeout(pollT); pollT = setTimeout(() => { pollT = null; if (location.hash === hash) route(true); }, 3000); };
   async function route(soft) {
     if (busy) { again = true; return; }
-    if (soft && ((view.contains(document.activeElement) && document.activeElement.matches('input, textarea')) || view.dataset.dirty)) { setTimeout(() => route(true), 4000); return; }
+    if (soft && ((view.contains(document.activeElement) && document.activeElement.matches('input, textarea')) || view.dataset.dirty)) { if (!retryT) retryT = setTimeout(() => { retryT = null; route(true); }, 4000); return; }     // v25: one waiting retry, not one per event
     if (!soft) delete view.dataset.dirty;
     busy = true;
     const name = (location.hash || '#today').slice(1);
@@ -1015,24 +1123,54 @@
       .subscribe();
   }
   applyLang();
+  // v25: only the first session of this page load draws the page from scratch. Later sign-in events (the browser fires one
+  // every time the page comes back to the front, e.g. on return from WhatsApp) refresh softly, so typed text and ticks stay.
+  let authed = false;
   sb.auth.onAuthStateChange((ev, session) => {
-    if (!session) { if (chan) { sb.removeChannel(chan); chan = null; } showLogin(); return; }
+    if (!session) { authed = false; if (chan) { sb.removeChannel(chan); chan = null; } showLogin(); return; }
     if (ev === 'TOKEN_REFRESHED') return;
-    $('#tabs').classList.remove('hidden'); subscribe(); route();
+    if (authed) { if (!chan) subscribe(); route(true); return; }
+    authed = true; $('#tabs').classList.remove('hidden'); subscribe(); route();
   });
   // 17/12: a clear banner when the laptop link is stale (bridge silent > 2 min) or the live app behind it stopped answering
+  // v25: the same check also notices when THIS PHONE cannot reach the server (no network, or the sign-in is no longer
+  // accepted): the dot goes red and the banner says so, instead of a green dot over old data. While any banner shows,
+  // the buttons that send WhatsApp messages are held back (linkDown): a queued tap would run whenever the link returns.
+  let lastOk = 0;
+  function setLink(msg) {
+    const b = $('#offline'), was = linkDown;
+    linkDown = !!msg;
+    b.textContent = msg; b.classList.toggle('hidden', !msg); b.classList.toggle('bad', !!msg);
+    if (was !== linkDown && authed) route(true);     // the held-back buttons follow the banner
+  }
   async function checkStale() {
-    if (!chan) return;
-    const [s, td] = await Promise.all([syncInfo(), q(sb.from('view_snapshot').select('data').eq('name', 'today').maybeSingle()).catch(() => null)]);
+    if (!authed) return;
+    let s = null, td = null;
+    try {
+      if (navigator.onLine === false) throw new Error('offline');
+      s = await syncInfo();
+      td = await q(sb.from('view_snapshot').select('data').eq('name', 'today').maybeSingle()).catch(() => null);
+      lastOk = Date.now();
+    } catch (e) {
+      // one failed read right after a good one is a blip: say nothing yet; the next check (20 s) decides
+      if (navigator.onLine === false || Date.now() - lastOk > 30000) { $('#dot').className = 'dot bad'; setLink(t('phoneOff')); }
+      return;
+    }
     setDot(s);
-    const b = $('#offline'), now = Date.now(), age = (iso) => (iso ? (now - new Date(iso).getTime()) / 1000 : 1e9);
+    const now = Date.now(), age = (iso) => (iso ? (now - new Date(iso).getTime()) / 1000 : 1e9);
     const clock = (iso) => (iso ? fmtTime(iso) : '—');
     let msg = '';
     if (age(s && s.at) > 120) msg = t('staleBridge').replace('{t}', clock(s && s.at)).replace('{m}', s && s.at ? Math.round(age(s.at) / 60) : '?');
     else if (td && td.data && age(td.data.at) > 180) { msg = t('staleLive').replace('{t}', clock(td.data.at)); setDot({ at: td.data.at }); }
-    b.textContent = msg; b.classList.toggle('hidden', !msg); b.classList.toggle('bad', !!msg);
+    setLink(msg);
   }
   setInterval(() => { checkStale().catch(() => {}); }, 20000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) checkStale().catch(() => {}); });
+  window.addEventListener('offline', () => { checkStale().catch(() => {}); });
+  window.addEventListener('online', () => { checkStale().catch(() => {}); });
   setTimeout(() => { checkStale().catch(() => {}); }, 1500);
+  // v25: for the update check in boot.js: true only when nothing of his would be lost by a reload (no typed text or
+  // ticks on screen, no request on its way, no card edited in the last 2 minutes)
+  window.PM_IDLE = () => !view.dataset.dirty && writes === 0 && !busy && Date.now() - lastEditAt > 120000 &&
+    !(document.activeElement && document.activeElement.matches && document.activeElement.matches('input, textarea, select')) && !ov.sel.size && !ov.busy;
 })();
