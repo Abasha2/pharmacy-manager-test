@@ -12,14 +12,14 @@
       tt_stock_check: 'Stock and rate check', tt_notebook_lookup: 'Shortage notebook', tt_status_read: 'Ordering status', tt_request_check: 'Request check',
       tt_chat_read: 'WhatsApp read in Chrome', tt_question: 'Eplus question', tt_owner_review: 'Review', tt_wa_send: 'WhatsApp message', doneTag: 'done',
       sending: 'Sending to the laptop…', applying: 'The laptop is doing it…', actFailed: 'Not done', laptopOn: 'Laptop connected', laptopOff: 'Laptop not connected: answers wait until it is back',
-      workerOff: 'Laptop connected, answers not linked yet', handoff: 'Assistant: review and do it', moneyNote: 'Money card', confirmSendRun: 'This run sends WhatsApp messages. Start it?', chatEmpty: 'No messages yet. Ask about tasks, orders or suppliers.', aiTaskState: 'Task', eplusEmpty: 'No messages yet. Write to the Eplus session as if you were at the laptop.', itItems: 'Items', itStock: 'Stock', itRate: 'Rate', itInNb: 'in the notebook', itNotInNb: 'not in the notebook', itOrdered: 'Ordered tonight', itAsk: 'Ask the Eplus session', itNever: 'Never order again', itRecheck: 'Check again', itNeverMsg: 'Add {name} to the never-order list. My decision.', teamMsg: 'My message to the team (optional): sent exactly as written', itAskSup: 'Ask a supplier', supPick: 'Supplier', sendQ: 'Send the question', askSupConfirm: 'Send this question to {sup} on WhatsApp (through the Eplus session)?', errNoQty: 'No quantity', execBtn: 'Do it', execConfirm: 'Send these instructions?', off: 'off', estopAskOn: 'Turn emergency stop ON? Nothing new starts on the laptop until you turn it off.', estopAskOff: 'Turn emergency stop off? Work starts again as usual.', errLiveDown: 'the main app on the laptop was not running then. Tap again.', doEplusNote: 'Instructions for Eplus about this item (optional), e.g. do not order the rest', ignoreAsk: 'Ignore this card?', inboxDecide: 'Instruct Eplus', inboxNote: 'Instructions for Eplus about this message, e.g. check these two items', inboxDone: 'Handled by Eplus', inboxIgnored: 'Ignored', ovTitle: 'Office invoices', ovShow: 'Show', ovRefresh: 'Refresh', ovCash: 'Cash due', ovBank: 'Bank transfer due', ovWaiting: 'Transferred, waiting to be confirmed', ovUnder: 'Under sale', ovByOffice: 'Under sale by office', ovOldest: 'Oldest due lines', ovMissing: 'Missing codes', ovNoPhoto: 'Invoices without photos', ovAt: 'Read at', ovRO: 'Display only, nothing is changed from here', ovErr: 'Could not read the invoices', ovNone: 'None', ovTransferred: 'transferred', staleBridge: 'No link to the laptop since {t} ({m} min). What you see is old, and taps wait until the laptop is back.', staleLive: 'The main app on the laptop is not answering since {t}. What you see is old, and taps will not run until it starts again.', pcWarnExtra: 'It also stops every Claude session and the bridge that connects this page to the laptop, until someone turns the laptop on again. Until then this page shows old data and its buttons do nothing.', errOrdered: 'Already ordered tonight: {x}' },
+      workerOff: 'Laptop connected, answers not linked yet', handoff: 'Assistant: review and do it', moneyNote: 'Money card', confirmSendRun: 'This run sends WhatsApp messages. Start it?', chatEmpty: 'No messages yet. Ask about tasks, orders or suppliers.', aiTaskState: 'Task', eplusEmpty: 'No messages yet. Write to the Eplus session as if you were at the laptop.', itItems: 'Items', itStock: 'Stock', itRate: 'Rate', itInNb: 'in the notebook', itNotInNb: 'not in the notebook', itOrdered: 'Ordered tonight', itAsk: 'Ask the Eplus session', itNever: 'Never order again', itRecheck: 'Check again', itNeverMsg: 'Add {name} to the never-order list. My decision.', teamMsg: 'My message to the team (optional): sent exactly as written', itAskSup: 'Ask a supplier', supPick: 'Supplier', sendQ: 'Send the question', askSupConfirm: 'Send this question to {sup} on WhatsApp (through the Eplus session)?', errNoQty: 'No quantity', execBtn: 'Do it', execConfirm: 'Send these instructions?', off: 'off', estopAskOn: 'Turn emergency stop ON? Nothing new starts on the laptop until you turn it off.', estopAskOff: 'Turn emergency stop off? Work starts again as usual.', errLiveDown: 'the main app on the laptop was not running then. Tap again.', doEplusNote: 'Instructions for Eplus about this item (optional), e.g. do not order the rest', ignoreAsk: 'Ignore this card?', inboxDecide: 'Instruct Eplus', inboxNote: 'Instructions for Eplus about this message, e.g. check these two items', inboxDone: 'Handled by Eplus', inboxIgnored: 'Ignored', ovTitle: 'Office invoices', ovShow: 'Show', ovRefresh: 'Refresh', ovCash: 'Cash due', ovBank: 'Bank transfer due', ovWaiting: 'Transferred, waiting to be confirmed', ovUnder: 'Under sale', ovByOffice: 'Under sale by office', ovOldest: 'Oldest due lines', ovMissing: 'Missing codes', ovNoPhoto: 'Invoices without photos', ovAt: 'Read at', ovRO: 'Display only, nothing is changed from here', ovErr: 'Could not read the invoices', ovNone: 'None', ovTransferred: 'transferred', ovPayOpen: 'Pay', ovPayClose: 'Close payment', ovPayTitle: 'Due lines', ovPortal: 'Open the invoices portal', ovClear: 'Clear', ovDrawer: 'Drawer', ovRef: 'Transfer number', ovPayBtn: 'Pay', ovNeedDrawer: 'Choose the drawer first', ovNeedRef: 'Type the transfer number first', ovPayAsk: 'Pay {n} lines, total {x}', ovTrBtn: 'Transferred', ovTrAsk: 'Mark as transferred: {x}?', ovPayDone: 'Done', staleBridge: 'No link to the laptop since {t} ({m} min). What you see is old, and taps wait until the laptop is back.', staleLive: 'The main app on the laptop is not answering since {t}. What you see is old, and taps will not run until it starts again.', pcWarnExtra: 'It also stops every Claude session and the bridge that connects this page to the laptop, until someone turns the laptop on again. Until then this page shows old data and its buttons do nothing.', errOrdered: 'Already ordered tonight: {x}' },
     ar: { testNote: 'نسخة تجربة. الردود هنا بتتنفذ على اللابتوب بالتطبيق الحالي.', laptopSync: 'مزامنة اللابتوب', notYetSync: 'لسه', syncOld: 'متأخرة',
       notInTest: 'لسه مش موجودة في نسخة التجربة.', signIn: 'دخول', email: 'الإيميل', password: 'كلمة السر', signOut: 'خروج', latestTasks: 'آخر المهام',
       moneyOnly: 'فلوس: للعرض بس', options: 'الاختيارات', taskOpen: 'مفتوحة', invLines: 'سطر',
       tt_stock_check: 'فحص رصيد ومعدل', tt_notebook_lookup: 'كشكول النواقص', tt_status_read: 'حالة الطلبيات', tt_request_check: 'فحص طلب',
       tt_chat_read: 'قراءة واتساب في كروم', tt_question: 'سؤال من Eplus', tt_owner_review: 'مراجعة', tt_wa_send: 'رسالة واتساب', doneTag: 'خلص',
       sending: 'بيتبعت للابتوب…', applying: 'اللابتوب بينفذ…', actFailed: 'ما اتنفذش', laptopOn: 'اللابتوب متصل', laptopOff: 'اللابتوب مش متصل: الردود هتستنى لحد ما يرجع',
-      workerOff: 'اللابتوب متصل، بس الردود لسه مش مربوطة', handoff: 'المساعد يراجعها وينفذ', moneyNote: 'كارت فلوس', confirmSendRun: 'التشغيل ده بيبعت رسايل واتساب. أبدأ؟', chatEmpty: 'لسه مفيش رسائل. اسأل عن المهام أو الطلبيات أو الموردين.', aiTaskState: 'المهمة', eplusEmpty: 'لسه مفيش رسائل. اكتب لجلسة EPlus كأنك على اللابتوب.', itItems: 'الأصناف', itStock: 'الرصيد', itRate: 'المعدل', itInNb: 'في الكشكول', itNotInNb: 'مش في الكشكول', itOrdered: 'اتطلب الليلة', itAsk: 'اسأل جلسة EPlus', itNever: 'متطلبش تاني', itRecheck: 'افحص تاني', itNeverMsg: 'ضيف {name} لقايمة متطلبش تاني — قراري', teamMsg: 'رسالتي للفريق (اختياري): تتبعت زي ما هي', itAskSup: 'اسأل المورد', supPick: 'المورد', sendQ: 'ابعت السؤال', askSupConfirm: 'تبعت السؤال ده لـ {sup} على واتساب (من خلال جلسة EPlus)؟', errNoQty: 'مفيش كمية', execBtn: 'نفّذ', execConfirm: 'تبعت التعليمات دي؟', off: 'مقفول', estopAskOn: 'تشغّل إيقاف الطوارئ؟ مفيش حاجة جديدة هتبدأ على اللابتوب لحد ما تقفله.', estopAskOff: 'تقفل إيقاف الطوارئ؟ الشغل هيرجع يبدأ عادي.', errLiveDown: 'التطبيق الأساسي على اللابتوب كان واقف ساعتها. اضغط تاني.', doEplusNote: 'تعليمات لـ Eplus على الصنف ده (اختياري)، مثلاً: منطلبش تكملة', ignoreAsk: 'تتجاهل الكارت ده؟', inboxDecide: 'تعليمات لـ Eplus', inboxNote: 'تعليماتك لـ Eplus على الرسالة دي، مثلاً: شوف الصنفين دول', inboxDone: 'اتعمل عن طريق Eplus', inboxIgnored: 'اتجاهل', ovTitle: 'فواتير المكاتب', ovShow: 'اعرض', ovRefresh: 'تحديث', ovCash: 'مستحق كاش', ovBank: 'مستحق تحويل', ovWaiting: 'اتحولت ومستنية تأكيد السداد', ovUnder: 'تحت البيع', ovByOffice: 'تحت البيع حسب المكتب', ovOldest: 'أقدم سطور مستحقة', ovMissing: 'أكواد ناقصة', ovNoPhoto: 'فواتير من غير صور', ovAt: 'اتقرت', ovRO: 'للعرض بس، مفيش أي تعديل من هنا', ovErr: 'ماقدرتش أقرا الفواتير', ovNone: 'مفيش', ovTransferred: 'اتحولت', staleBridge: 'مفيش اتصال باللابتوب من {t} ({m} دقيقة). اللي قدامك قديم، وأي أمر هيستنى لحد ما اللابتوب يرجع.', staleLive: 'التطبيق الأساسي على اللابتوب مش بيرد من {t}. اللي قدامك قديم، والأوامر مش هتتنفذ لحد ما يشتغل تاني.', pcWarnExtra: 'وكمان كل جلسات Claude والجسر اللي بيوصل الصفحة دي باللابتوب هيقفوا لحد ما حد يفتح اللابتوب تاني. لحد ساعتها الصفحة دي هتعرض بيانات قديمة وزرايرها مش هتعمل حاجة.', errOrdered: 'اتطلب خلاص الليلة: {x}' },
+      workerOff: 'اللابتوب متصل، بس الردود لسه مش مربوطة', handoff: 'المساعد يراجعها وينفذ', moneyNote: 'كارت فلوس', confirmSendRun: 'التشغيل ده بيبعت رسايل واتساب. أبدأ؟', chatEmpty: 'لسه مفيش رسائل. اسأل عن المهام أو الطلبيات أو الموردين.', aiTaskState: 'المهمة', eplusEmpty: 'لسه مفيش رسائل. اكتب لجلسة EPlus كأنك على اللابتوب.', itItems: 'الأصناف', itStock: 'الرصيد', itRate: 'المعدل', itInNb: 'في الكشكول', itNotInNb: 'مش في الكشكول', itOrdered: 'اتطلب الليلة', itAsk: 'اسأل جلسة EPlus', itNever: 'متطلبش تاني', itRecheck: 'افحص تاني', itNeverMsg: 'ضيف {name} لقايمة متطلبش تاني — قراري', teamMsg: 'رسالتي للفريق (اختياري): تتبعت زي ما هي', itAskSup: 'اسأل المورد', supPick: 'المورد', sendQ: 'ابعت السؤال', askSupConfirm: 'تبعت السؤال ده لـ {sup} على واتساب (من خلال جلسة EPlus)؟', errNoQty: 'مفيش كمية', execBtn: 'نفّذ', execConfirm: 'تبعت التعليمات دي؟', off: 'مقفول', estopAskOn: 'تشغّل إيقاف الطوارئ؟ مفيش حاجة جديدة هتبدأ على اللابتوب لحد ما تقفله.', estopAskOff: 'تقفل إيقاف الطوارئ؟ الشغل هيرجع يبدأ عادي.', errLiveDown: 'التطبيق الأساسي على اللابتوب كان واقف ساعتها. اضغط تاني.', doEplusNote: 'تعليمات لـ Eplus على الصنف ده (اختياري)، مثلاً: منطلبش تكملة', ignoreAsk: 'تتجاهل الكارت ده؟', inboxDecide: 'تعليمات لـ Eplus', inboxNote: 'تعليماتك لـ Eplus على الرسالة دي، مثلاً: شوف الصنفين دول', inboxDone: 'اتعمل عن طريق Eplus', inboxIgnored: 'اتجاهل', ovTitle: 'فواتير المكاتب', ovShow: 'اعرض', ovRefresh: 'تحديث', ovCash: 'مستحق كاش', ovBank: 'مستحق تحويل', ovWaiting: 'اتحولت ومستنية تأكيد السداد', ovUnder: 'تحت البيع', ovByOffice: 'تحت البيع حسب المكتب', ovOldest: 'أقدم سطور مستحقة', ovMissing: 'أكواد ناقصة', ovNoPhoto: 'فواتير من غير صور', ovAt: 'اتقرت', ovRO: 'للعرض بس، مفيش أي تعديل من هنا', ovErr: 'ماقدرتش أقرا الفواتير', ovNone: 'مفيش', ovTransferred: 'اتحولت', ovPayOpen: 'سداد', ovPayClose: 'اقفل السداد', ovPayTitle: 'السطور المستحقة', ovPortal: 'افتح بوابة الفواتير', ovClear: 'شيل الاختيار', ovDrawer: 'الدرج', ovRef: 'رقم التحويل', ovPayBtn: 'سدّد', ovNeedDrawer: 'اختار الدرج الأول', ovNeedRef: 'اكتب رقم التحويل الأول', ovPayAsk: 'سداد {n} فواتير بإجمالي {x}', ovTrBtn: 'تم التحويل', ovTrAsk: 'تسجل تم التحويل: {x}؟', ovPayDone: 'اتسجل', staleBridge: 'مفيش اتصال باللابتوب من {t} ({m} دقيقة). اللي قدامك قديم، وأي أمر هيستنى لحد ما اللابتوب يرجع.', staleLive: 'التطبيق الأساسي على اللابتوب مش بيرد من {t}. اللي قدامك قديم، والأوامر مش هتتنفذ لحد ما يشتغل تاني.', pcWarnExtra: 'وكمان كل جلسات Claude والجسر اللي بيوصل الصفحة دي باللابتوب هيقفوا لحد ما حد يفتح اللابتوب تاني. لحد ساعتها الصفحة دي هتعرض بيانات قديمة وزرايرها مش هتعمل حاجة.', errOrdered: 'اتطلب خلاص الليلة: {x}' },
   };
   let lang = localStorage.getItem('lang') || 'ar';
   const t = (k) => (X[lang] && X[lang][k]) || (L[lang] && L[lang][k]) || X.en[k] || (L.en && L.en[k]) || k;
@@ -583,31 +583,108 @@
     return [h('h1', {}, t('ordersTitle')), laptopLine(s), tonightSection(d, cmds), reqCard, officeInvoicesCard(),
       h('h2', {}, t('ordersLog') + (log.date ? ' · ' + log.date : '')), blocks.length ? blocks : h('div', { class: 'card muted' }, t('noOrders')), testNote()];
   }
-  // v22 (owner 18/12): office invoices, READ-ONLY. Loaded only on tap, after login, from the Edge Function owner-invoices
-  // (it checks this login is the owner). No buttons here write anything.
-  const ov = { open: false, loading: false, data: null, err: '' };
+  // v22 (owner 18/12): office invoices, loaded only on tap, after login, from the Edge Function owner-invoices
+  // (it checks this login is the owner). v23 (owner 18/12): payments. Every write = his own tap + exactly one confirm;
+  // nothing runs by itself. Drawer names and the portal link come from Supabase at runtime (view_snapshot 'config').
+  const ov = { open: false, loading: false, data: null, err: '', pay: false, payLoading: false, due: null, payErr: '', sel: new Set(), drawer: '', ref: '', busy: false, msg: null, cfg: null };
+  async function ovCall(body) {
+    const { data, error } = await sb.functions.invoke('owner-invoices', { method: 'POST', body });
+    if (error) {
+      let m = '';
+      try { const j = error.context && typeof error.context.json === 'function' ? await error.context.json() : null; m = j && j.error ? String(j.error) : ''; } catch (e) { /* not JSON */ }
+      throw new Error(m || t('ovErr'));
+    }
+    if (!data) throw new Error(t('ovErr'));
+    if (!Array.isArray(data) && data.error) throw new Error(String(data.error));
+    return data;
+  }
   function officeInvoicesCard() {
     const box = h('div', { class: 'card' });
     const money = (v) => (Number(v) || 0).toLocaleString(lang === 'ar' ? 'ar-EG' : 'en-GB', { maximumFractionDigits: 0 });
     const nt = (x) => money(x && x.n) + ' · ' + money(x && x.total);
     const flat = (x) => (x && typeof x === 'object' ? Object.values(x).filter((v) => v !== null && v !== '' && typeof v !== 'object').join(' · ') : String(x));
+    const CASH = 'كاش', BANK = 'تحويل بنكي';
+    const dirty = () => { if (ov.sel.size || ov.ref) view.dataset.dirty = '1'; else delete view.dataset.dirty; };
     const load = async () => {
       ov.open = true; ov.loading = true; ov.err = ''; draw();
-      try {
-        const { data, error } = await sb.functions.invoke('owner-invoices', { method: 'POST', body: {} });
-        if (error) throw error;
-        if (!data || data.error) throw new Error((data && data.error) || 'empty');
-        ov.data = data;
-      } catch (e) { ov.err = t('ovErr'); ov.data = null; }
+      try { ov.data = await ovCall({ action: 'summary' }); } catch (e) { ov.err = e.message || t('ovErr'); ov.data = null; }
       ov.loading = false; draw();
     };
+    const loadCfg = async () => { if (!ov.cfg) { try { ov.cfg = await viewData('config'); } catch (e) { ov.cfg = {}; } } };
+    const loadDue = async () => {
+      ov.payLoading = true; ov.payErr = ''; draw();
+      try { await loadCfg(); const d = await ovCall({ action: 'due' }); ov.due = arr(d); const ids = new Set(ov.due.map((x) => x.id)); for (const id of [...ov.sel]) if (!ids.has(id)) ov.sel.delete(id); }
+      catch (e) { ov.payErr = e.message || t('ovErr'); ov.due = null; }
+      ov.payLoading = false; dirty(); draw();
+    };
+    const togglePay = async () => { ov.pay = !ov.pay; ov.msg = null; if (ov.pay) { await loadCfg(); draw(); loadDue(); } else { ov.sel.clear(); ov.ref = ''; dirty(); draw(); } };
+    const after = async (msg) => { ov.msg = msg; ov.sel.clear(); ov.ref = ''; dirty(); await loadDue(); load(); };
+    const write = async (body, ask) => {
+      if (ov.busy || !confirm(ask)) return;
+      ov.busy = true; ov.msg = { cls: 'small muted', text: t('sending') }; draw();
+      try { const r = await ovCall(body); ov.busy = false; await after({ cls: 'small ok', text: t('ovPayDone') + (r && r.n !== undefined ? ' · ' + money(r.n) + (r.total !== undefined ? ' · ' + money(r.total) : '') : '') }); }
+      catch (e) { ov.busy = false; ov.msg = { cls: 'small bad', text: e.message || t('ovErr') }; draw(); }
+    };
     const sec = (title, kids) => h('details', {}, h('summary', {}, title), ...kids);
+    function payPanel() {
+      const kids = [h('div', { class: 'row' }, h('strong', {}, t('ovPayTitle')), h('button', { class: 'quiet', type: 'button', disabled: ov.payLoading || ov.busy ? '' : null, onclick: loadDue }, t('ovRefresh')))];
+      if (ov.msg) kids.push(h('p', { class: ov.msg.cls, dir: 'auto' }, ov.msg.text));
+      if (ov.payLoading && !ov.due) { kids.push(h('p', { class: 'small muted' }, t('loading'))); return kids; }
+      if (ov.payErr) { kids.push(h('p', { class: 'small bad', dir: 'auto' }, ov.payErr)); return kids; }
+      const due = arr(ov.due);
+      if (!due.length) { kids.push(h('p', { class: 'small muted' }, t('ovNone'))); return kids; }
+      const picked = due.filter((x) => ov.sel.has(x.id)), first = picked[0];
+      const total = picked.reduce((s, x) => s + (Number(x.net) || 0), 0);
+      // selection bar: count + total, then cash (drawer) or transfer (number), one confirm
+      if (picked.length) {
+        const m = first.method;
+        const bar = [h('div', { class: 'row' }, h('strong', {}, money(picked.length) + ' ' + t('invLines') + ' · ' + money(total)), pill(m || '', 'info'),
+          h('button', { class: 'linkbtn small', type: 'button', onclick: () => { ov.sel.clear(); dirty(); draw(); } }, t('ovClear')))];
+        if (m === CASH) {
+          const drawers = arr((ov.cfg || {}).payDrawers);
+          const selEl = h('select', { 'aria-label': t('ovDrawer'), onchange: (e) => { ov.drawer = e.target.value; } }, h('option', { value: '' }, t('ovDrawer')),
+            ...drawers.map((d) => h('option', { value: d, selected: ov.drawer === d ? '' : null }, d)));
+          bar.push(h('div', { class: 'actions' }, selEl, h('button', { class: 'primary', type: 'button', disabled: ov.busy ? '' : null, onclick: () => {
+            if (!ov.drawer) { ov.msg = { cls: 'small bad', text: t('ovNeedDrawer') }; draw(); return; }
+            write({ action: 'pay', ids: picked.map((x) => x.id), method: CASH, drawer: ov.drawer }, t('ovPayAsk').replace('{n}', money(picked.length)).replace('{x}', money(total)) + ' ' + CASH + ' (' + ov.drawer + ')؟');
+          } }, t('ovPayBtn'))));
+        } else if (m === BANK) {
+          const inp = h('input', { type: 'text', inputmode: 'numeric', dir: 'ltr', maxlength: '30', placeholder: t('ovRef'), 'aria-label': t('ovRef'), value: ov.ref, oninput: (e) => { ov.ref = e.target.value.trim(); dirty(); } });
+          bar.push(h('div', { class: 'actions' }, inp, h('button', { class: 'primary', type: 'button', disabled: ov.busy ? '' : null, onclick: () => {
+            if (!ov.ref) { ov.msg = { cls: 'small bad', text: t('ovNeedRef') }; draw(); return; }
+            write({ action: 'pay', ids: picked.map((x) => x.id), method: BANK, ref: ov.ref }, t('ovPayAsk').replace('{n}', money(picked.length)).replace('{x}', money(total)) + ' ' + BANK + ' (' + ov.ref + ')؟');
+          } }, t('ovPayBtn'))));
+        } else bar.push(h('p', { class: 'small bad' }, t('ovErr')));
+        kids.push(h('div', { class: 'card rsec' }, ...bar));
+      }
+      // lines grouped by office; after the first tick only the same payGroup + method can be ticked (server rule too), max 40
+      const groups = {}; for (const x of due) (groups[x.office || ''] = groups[x.office || ''] || []).push(x);
+      for (const office of Object.keys(groups)) {
+        const rows = groups[office];
+        kids.push(h('div', { class: 'rsec' }, h('div', { class: 'row' }, h('strong', { dir: 'auto' }, office), pill(money(rows.length) + ' · ' + money(rows.reduce((s, x) => s + (Number(x.net) || 0), 0)), 'info')),
+          h('ul', { class: 'items', style: 'list-style:none;padding-inline-start:0' }, rows.map((x) => {
+            const on = ov.sel.has(x.id);
+            const ok = on || (!first ? true : (x.payGroup === first.payGroup && x.method === first.method && picked.length < 40));
+            const cb = h('input', { type: 'checkbox', checked: on ? '' : null, disabled: ok && !ov.busy ? null : '', 'aria-label': (x.inv || '') + ' ' + (x.item || ''),
+              onchange: (e) => { if (e.target.checked) ov.sel.add(x.id); else ov.sel.delete(x.id); dirty(); draw(); } });
+            const tr = x.method === BANK && !x.transferred ? h('button', { class: 'quiet small', type: 'button', disabled: ov.busy ? '' : null,
+              onclick: () => write({ action: 'transferred', ids: [x.id] }, t('ovTrAsk').replace('{x}', [x.office, x.inv, money(x.net)].filter(Boolean).join(' · '))) }, t('ovTrBtn')) : null;
+            return h('li', { dir: 'auto', style: ok ? null : 'opacity:.45' }, h('label', {}, cb, ' ' + [x.inv, x.date, x.item].filter(Boolean).join(' · ') + ' · ' + money(x.net) + ' '),
+              pill(x.method || '', x.method === CASH ? 'ok' : 'info'), x.transferred ? pill(t('ovTransferred'), 'warn') : null, tr);
+          }))));
+      }
+      return kids;
+    }
     function draw() {
+      const portal = (ov.cfg || {}).portalUrl;
       const head = h('div', { class: 'row' }, h('strong', {}, t('ovTitle')),
         h('button', { class: 'quiet', type: 'button', disabled: ov.loading ? '' : null, onclick: load }, ov.open ? t('ovRefresh') : t('ovShow')));
-      const kids = [head];
+      const kids = [head, h('div', { class: 'actions' },
+        h('button', { class: ov.pay ? 'quiet' : 'primary', type: 'button', onclick: togglePay }, ov.pay ? t('ovPayClose') : t('ovPayOpen')),
+        portal && /^https:\/\//.test(portal) ? h('a', { class: 'btn quiet', href: portal, target: '_blank', rel: 'noopener noreferrer' }, t('ovPortal')) : null)];
+      if (ov.pay) kids.push(h('div', { class: 'rsecs' }, ...payPanel()));
       if (ov.loading) kids.push(h('p', { class: 'small muted' }, t('loading')));
-      else if (ov.err) kids.push(h('p', { class: 'small bad' }, ov.err));
+      else if (ov.err) kids.push(h('p', { class: 'small bad', dir: 'auto' }, ov.err));
       else if (ov.open && ov.data) {
         const d = ov.data;
         const line = (k, v) => h('tr', {}, h('td', {}, t(k)), h('td', { class: 'num' }, nt(v)));
@@ -622,10 +699,11 @@
         kids.push(sec(t('ovMissing') + ' (' + (Number(mc.n) || 0) + ')', arr(mc.list).length ? [h('ul', { class: 'items' }, arr(mc.list).map((x) => h('li', { dir: 'auto' }, flat(x))))] : [h('p', { class: 'small muted' }, t('ovNone'))]));
         kids.push(sec(t('ovNoPhoto') + ' (' + (Number(np.n) || 0) + ')', arr(np.list).length ? [h('ul', { class: 'items' }, arr(np.list).map((x) => h('li', { dir: 'auto' },
           [x.office, x.invoiceNo, x.date].filter(Boolean).join(' · ') + (x.amount !== undefined ? ' · ' + money(x.amount) : '') + (x.lines !== undefined ? ' · ' + x.lines + ' ' + t('invLines') : ''))))] : [h('p', { class: 'small muted' }, t('ovNone'))]));
-        kids.push(h('p', { class: 'small muted' }, t('ovRO') + (d.generatedAt ? ' · ' + t('ovAt') + ' ' + fmtTime(d.generatedAt) : '')));
+        kids.push(h('p', { class: 'small muted' }, (d.generatedAt ? t('ovAt') + ' ' + fmtTime(d.generatedAt) : '')));
       }
       box.replaceChildren(...kids);
     }
+    if (!ov.cfg) loadCfg().then(draw);
     draw();
     return box;
   }
