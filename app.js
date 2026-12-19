@@ -33,6 +33,25 @@
       apprChanged: 'الرسالة اتغيرت بعد ما شفتها: راجعها ووافق تاني.', ovStale: 'القايمة كانت قديمة واتحدّثت: راجعها واضغط تاني.',
       ovUnknown: 'النتيجة مش معروفة (مفيش رد). القايمة اتحدّثت: راجعها قبل ما تجرب تاني.', phoneOff: 'مفيش اتصال من الموبايل ده: اللي قدامك ممكن يكون قديم.' },
   };
+  // v26 (19/12): the owner's balance screen (#mizan). Names come from the DB at run time, never from this file.
+  Object.assign(X.en, { mzTitle: 'Balance', mzLink: 'Balance', mzUpd: 'Last update', mzSheets: 'Monthly sheets', mzClaims: 'Company claims', mzPurch: 'Eplus purchases',
+    mzOffices: 'Offices', mzNever: 'not yet', mzGeneral: 'Overall', mzYtd: 'Year to date', mzThisMonth: 'This month (still open)', mzSales: 'Sales', mzGross: 'Profit',
+    mzCashDisc: 'Payment discount', mzNet: 'Net', mzFormula: 'Profit = sales × {m}% (Eplus average) + payment discounts from companies (EST) − salaries − pharmacy expenses',
+    mzMonth: 'Month', mzBank: 'Bank at month end', mzTotal: 'Total', mzOpen: 'open', mzSpecific: 'Per supplier', mzLastClaim: 'Last claim', mzClaimVal: 'Amount',
+    mzPaid: 'Paid', mzOpenSince: 'Open since', mzEplusSince: 'Eplus purchases since then', mzInvTo: 'invoices, up to', mzPayable: 'Expected to pay', mzDue: 'Due',
+    mzOffDebt: 'Offices: sold, not paid yet', mzOffCash: 'Cash', mzOffBank: 'Bank transfer', mzOffWait: 'Transferred, waiting', mzLines: 'lines',
+    mzUnder: 'Goods on consignment, not sold yet', mzUnderNote: 'Not a debt: it becomes one when it is sold. Not counted in the debts.',
+    mzCompExp: 'Companies, expected', mzAllDebt: 'All debts', mzNotes: 'Open questions', mzEvery: 'every 15 min', mzOffErr: 'Last office update failed',
+    mzNoOff: 'No office figures yet', mzComp: 'Company account', mzUpdAt: 'Updated' });
+  Object.assign(X.ar, { mzTitle: 'الميزان', mzLink: 'الميزان', mzUpd: 'آخر تحديث', mzSheets: 'الشيتات الشهرية', mzClaims: 'المطالبات', mzPurch: 'مشتريات Eplus',
+    mzOffices: 'المكاتب', mzNever: 'لسه', mzGeneral: 'الميزان العام', mzYtd: 'من أول السنة لحد النهارده', mzThisMonth: 'الشهر ده (لسه مفتوح)', mzSales: 'المبيعات', mzGross: 'الربح',
+    mzCashDisc: 'خصم السداد', mzNet: 'الصافي', mzFormula: 'الربح = المبيعات × {m}% (متوسط Eplus) + خصم السداد من الشركات (EST) − المرتبات − مصاريف الصيدلية',
+    mzMonth: 'الشهر', mzBank: 'البنك آخر الشهر', mzTotal: 'الإجمالي', mzOpen: 'لسه', mzSpecific: 'الميزان المخصص', mzLastClaim: 'آخر مطالبة', mzClaimVal: 'قيمتها',
+    mzPaid: 'اتدفع', mzOpenSince: 'مفتوح من', mzEplusSince: 'مشتريات Eplus من ساعتها', mzInvTo: 'فاتورة، لحد', mzPayable: 'المتوقع دفعه', mzDue: 'ميعاده',
+    mzOffDebt: 'ديون المكاتب (اتباعت ومتدفعتش)', mzOffCash: 'كاش', mzOffBank: 'تحويل بنكي', mzOffWait: 'اتحولت ومستنية', mzLines: 'سطر',
+    mzUnder: 'بضاعة تحت التصريف لسه ما اتباعتش', mzUnderNote: 'مش دين: بتبقى دين لما تتباع. مش محسوبة في الديون.',
+    mzCompExp: 'المتوقع للشركات', mzAllDebt: 'الديون كلها', mzNotes: 'أسئلة مفتوحة', mzEvery: 'كل ربع ساعة', mzOffErr: 'آخر تحديث للمكاتب فشل',
+    mzNoOff: 'لسه مفيش أرقام للمكاتب', mzComp: 'حساب الشركة', mzUpdAt: 'اتحدث' });
   let lang = localStorage.getItem('lang') || 'ar';
   const t = (k) => (X[lang] && X[lang][k]) || (L[lang] && L[lang][k]) || X.en[k] || (L.en && L.en[k]) || k;
   const $ = (s) => document.querySelector(s);
@@ -1055,11 +1074,11 @@
   const notYet = (key) => async () => [h('h1', {}, t(key)), h('div', { class: 'card muted' }, t('notInTest'))];
   async function tasks() { return [h('a', { href: '#more', class: 'muted' }, t('back')), h('h1', {}, t('tasks')), ...(await Promise.all([latestTasks(60), loadCmds()]).then(([r, c]) => [taskList(r, c)]))]; }
   async function more() {
-    const [s, td, cmds] = await Promise.all([syncInfo(), viewData('today'), loadCmds()]); setDot(s);
+    const [s, td, cmds, own] = await Promise.all([syncInfo(), viewData('today'), loadCmds(), isOwner()]); setDot(s);
     const link = (href, label) => h('a', { href }, h('span', {}, label), h('span', { class: 'muted' }, '›'));
     return [h('h1', {}, t('moreTitle')),
       estopCard(td, cmds),
-      h('div', { class: 'card list' }, link('#tasks', t('tasks'))),
+      h('div', { class: 'card list' }, link('#tasks', t('tasks')), own ? link('#mizan', t('mzLink')) : null),
       h('div', { class: 'card' }, h('div', { class: 'row' }, h('span', {}, t('laptopSync')), syncPill(s))),
       h('div', { class: 'card' }, h('div', { class: 'row' }, h('span', {}, t('language')), h('button', { class: 'quiet', type: 'button', onclick: toggleLang }, lang === 'ar' ? 'English' : 'عربي'))),
       h('div', { class: 'card' }, h('div', { class: 'row' }, h('span', {}, t('signOut')), h('button', { class: 'quiet', type: 'button', onclick: () => sb.auth.signOut() }, t('signOut')))),
@@ -1089,7 +1108,74 @@
       h('div', { class: 'actions' }, h('button', { class: 'primary', type: 'button', onclick: go }, t('signIn')))), ...[testNote()].filter(Boolean));
   }
 
-  const routes = { today, decide, orders, inbox, ai, eplus: eplusView, more, tasks, report };
+  // v26: the owner's balance (#mizan). One read, api_mizan(), which the DB refuses to anyone but the owner.
+  // Office debt = sold and unpaid only; goods still on consignment are shown on their own grey line, never in the debts.
+  let isOwnerCache = null;
+  async function isOwner() {
+    if (isOwnerCache !== null) return isOwnerCache;
+    try { const r = await q(sb.from('app_user').select('role').maybeSingle()); isOwnerCache = !!(r && r.role === 'owner'); } catch (e) { return false; }
+    return isOwnerCache;
+  }
+  async function mizan() {
+    const D = (await q(sb.rpc('api_mizan'))) || {};
+    const C = D.config || {}, L2 = C.labels || {}, M = Number((C.margin || {}).value || 0), CD = C.cash_disc || {}, K = C.keys || {};
+    const n0 = (v) => Number(v || 0);
+    const nf = (v) => n0(v).toLocaleString(lang === 'ar' ? 'ar-EG' : 'en-GB', { maximumFractionDigits: 0 });
+    const lb = (k) => (lang === 'ar' && L2[k]) || (k ? String(k).charAt(0).toUpperCase() + String(k).slice(1) : '');
+    const est = () => pill('EST', 'warn');
+    const pct = (a, b) => (b ? Math.round((100 * a) / b) + '%' : '-');
+    const comps = arr(K.comps);
+    const nowM = new Date().toLocaleDateString('en-CA', tz({})).slice(0, 7);
+    const mName = (m) => new Date(m + '-15T12:00:00Z').toLocaleDateString(lang === 'ar' ? 'ar-EG' : 'en-GB', { month: 'long', year: 'numeric' });
+    const rows = arr(D.months).map((m) => {
+      const e = m.exp || {}, i = m.inc || {}, sales = n0(i.Sales) + n0(i.Visa), gross = sales * M;
+      const cash = comps.reduce((s, k) => s + n0(e[k]) * n0(CD[k]), 0), sal = n0(e[K.sal]), ph = n0(e[K.exp]), net = gross + cash - sal - ph, tk = n0(e[K.take]);
+      return { m: m.month, open: m.month === nowM, sales, gross, cash, sal, ph, net, tk, co: net - tk, own: n0(e[K.own]), bank: m.bank, at: m.at };
+    });
+    const tot = (k) => rows.reduce((s, r) => s + r[k], 0);
+    const T = {}; ['sales', 'gross', 'cash', 'sal', 'ph', 'net', 'tk', 'co', 'own'].forEach((k) => { T[k] = tot(k); });
+    const kv = (label, value, sub, cls) => h('div', { class: 'row' }, h('span', {}, label), h('span', { class: cls || null }, h('b', {}, value), sub ? h('span', { class: 'muted small' }, ' · ' + sub) : null));
+    const sumCard = (title, x, note) => h('div', { class: 'card' }, h('h2', {}, title), note ? h('p', { class: 'muted small' }, note) : null,
+      kv(t('mzSales'), nf(x.sales)), kv(t('mzGross') + ' ' + Math.round(100 * M * 100) / 100 + '%', nf(x.gross)),
+      h('div', { class: 'row' }, h('span', {}, t('mzCashDisc'), ' ', est()), h('b', {}, nf(x.cash))),
+      kv(lb(K.sal), nf(x.sal)), kv(lb(K.exp), nf(x.ph)), kv(t('mzNet'), nf(x.net), null, x.net < 0 ? 'bad' : null),
+      kv(lb(K.take), nf(x.tk), pct(x.tk, x.net)), kv(t('mzComp'), nf(x.co), pct(x.co, x.net)), kv(lb(K.own), nf(x.own)),
+      L2.own_note ? h('p', { class: 'muted small' }, lb(K.own) + ': ' + L2.own_note) : null);
+    const syncLine = (src, label) => { const x = arr(D.sync).find((y) => y.source === src); return h('div', { class: 'row' }, h('span', {}, label), h('span', { class: 'muted small' }, x ? x.at + (x.info ? ' · ' + x.info : '') : t('mzNever'))); };
+    const O = D.offices, cl = arr(D.claims);
+    const compExp = cl.reduce((s, c) => s + n0(c.payable_est), 0), offDebt = O ? n0(O.debt) : 0;
+    const cur = rows.find((r) => r.open);
+    const th = (x) => h('th', {}, x), td = (x, b) => h('td', { class: 'num' }, b ? h('b', {}, x) : x);
+    const table = h('div', { style: 'overflow-x:auto' }, h('table', {},
+      h('thead', {}, h('tr', {}, th(t('mzMonth')), th(t('mzSales')), th(t('mzGross')), th(t('mzCashDisc')), th(lb(K.sal)), th(lb(K.exp)), th(t('mzNet')), th(lb(K.take)), th(t('mzComp')), th(lb(K.own)), th(t('mzBank')))),
+      h('tbody', {}, rows.map((r) => h('tr', {}, h('td', {}, mName(r.m), r.open ? h('span', { class: 'muted small' }, ' (' + t('mzOpen') + ')') : null),
+        td(nf(r.sales)), td(nf(r.gross)), td(nf(r.cash)), td(nf(r.sal)), td(nf(r.ph)), td(nf(r.net), true), td(nf(r.tk) + ' · ' + pct(r.tk, r.net)), td(nf(r.co)), td(nf(r.own)), td(r.bank === null || r.bank === undefined ? '-' : nf(r.bank)))),
+        h('tr', {}, h('td', {}, h('b', {}, t('mzTotal'))), td(nf(T.sales), true), td(nf(T.gross), true), td(nf(T.cash), true), td(nf(T.sal), true), td(nf(T.ph), true), td(nf(T.net), true), td(nf(T.tk) + ' · ' + pct(T.tk, T.net), true), td(nf(T.co), true), td(nf(T.own), true), td('')))));
+    const coCard = (c) => h('div', { class: 'card' }, h('h2', {}, lb(c.company)),
+      kv(t('mzLastClaim'), c.period || '-'), kv(t('mzClaimVal'), nf(c.claim)), kv(t('mzPaid'), nf(c.paid), c.paid_on || ''), kv(t('mzOpenSince'), c.open_since || '-'),
+      c.open_eplus !== null && c.open_eplus !== undefined ? kv(t('mzEplusSince'), nf(c.open_eplus), nf(c.open_n) + ' ' + t('mzInvTo') + ' ' + (c.open_to || '')) : null,
+      h('div', { class: 'row' }, h('span', {}, t('mzPayable'), ' ', c.est ? est() : null), h('b', {}, nf(c.payable_est))), kv(t('mzDue'), c.due || '-'),
+      c.basis ? h('p', { class: 'muted small' }, c.basis) : null);
+    const offCard = h('div', { class: 'card' }, h('h2', {}, t('mzOffDebt')),
+      O ? [kv(t('mzOffCash'), nf(O.cash), nf(O.cash_n) + ' ' + t('mzLines')), kv(t('mzOffBank'), nf(O.bank), nf(O.bank_n) + ' ' + t('mzLines')),
+        kv(t('mzOffWait'), nf(O.waiting), nf(O.waiting_n) + ' ' + t('mzLines')), kv(t('mzTotal'), nf(O.debt)),
+        h('div', { class: 'row muted' }, h('span', {}, t('mzUnder')), h('span', {}, nf(O.under_sale), h('span', { class: 'small' }, ' · ' + nf(O.under_sale_n) + ' ' + t('mzLines')))),
+        h('p', { class: 'muted small' }, t('mzUnderNote'))] : h('p', { class: 'muted' }, t('mzNoOff')),
+      D.office_err ? h('p', { class: 'small bad' }, t('mzOffErr') + ': ' + D.office_err.at) : null);
+    return [h('a', { href: '#more', class: 'muted' }, t('back')), h('h1', {}, t('mzTitle')),
+      h('div', { class: 'card' }, h('h2', {}, t('mzUpd')), syncLine('sheets', t('mzSheets')), syncLine('claims', t('mzClaims')), syncLine('purchases', t('mzPurch')),
+        h('div', { class: 'row' }, h('span', {}, t('mzOffices')), h('span', { class: 'muted small' }, O ? O.at + ' · ' + t('mzEvery') : t('mzNever')))),
+      h('h1', {}, t('mzGeneral')),
+      sumCard(t('mzYtd'), T, t('mzFormula').replace('{m}', Math.round(100 * M * 100) / 100)),
+      cur ? sumCard(t('mzThisMonth') + ': ' + mName(cur.m), cur) : null,
+      h('div', { class: 'card' }, table, h('p', { class: 'muted small' }, [(C.margin || {}).basis, CD.basis].filter(Boolean).join(' · '))),
+      h('h1', {}, t('mzSpecific')),
+      h('div', { class: 'card' }, h('div', { class: 'row' }, h('span', {}, t('mzCompExp'), ' ', est()), h('b', {}, nf(compExp))), kv(t('mzOffDebt'), nf(offDebt)), kv(t('mzAllDebt'), nf(compExp + offDebt))),
+      cl.map(coCard), offCard,
+      arr(D.notes).length ? [h('h1', {}, t('mzNotes')), arr(D.notes).map((n) => h('div', { class: 'card' }, h('h2', {}, n.topic), h('p', {}, n.body), h('p', { class: 'muted small' }, n.at)))] : null];
+  }
+
+  const routes = { today, decide, orders, inbox, ai, eplus: eplusView, more, tasks, report, mizan };
   let busy = false, again = false, retryT = null, pollT = null;
   // v25: one timer for the "still working" re-read of the AI and Eplus chats (each redraw used to add another)
   const pollSoon = (hash) => { clearTimeout(pollT); pollT = setTimeout(() => { pollT = null; if (location.hash === hash) route(true); }, 3000); };
@@ -1100,7 +1186,7 @@
     busy = true;
     const name = (location.hash || '#today').slice(1);
     const fn = routes[name] || today;
-    document.querySelectorAll('.tabs a').forEach((a) => a.classList.toggle('on', a.dataset.tab === name || (name === 'tasks' && a.dataset.tab === 'more') || (name === 'eplus' && a.dataset.tab === 'ai')));
+    document.querySelectorAll('.tabs a').forEach((a) => a.classList.toggle('on', a.dataset.tab === name || ((name === 'tasks' || name === 'mizan') && a.dataset.tab === 'more') || (name === 'eplus' && a.dataset.tab === 'ai')));
     const y = window.scrollY;
     if (!soft) view.replaceChildren(h('p', { class: 'muted' }, t('loading')));
     try { const out = await fn(); view.replaceChildren(...[out].flat(Infinity).filter((x) => x !== null && x !== undefined && x !== false)); if (soft) window.scrollTo(0, y); }
