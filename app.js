@@ -59,6 +59,10 @@
   Object.assign(X.ar, { mzNext: 'المطالبة الجاية', mzRun: 'الدورة الحالية', mzWithdrawn: 'المسحوبات (صافي Eplus)', mzInv: 'فاتورة', mzExpected: 'المتوقع سداده',
     mzRealClaim: 'المطالبة الفعلية', mzToPay: 'المطلوب سداده بالمطالبة', mzDiff: 'الفرق عن المتوقع', mzSoFar: 'لحد دلوقتي بعد الخصم', mzProj: 'المتوقع آخر الدورة',
     mzByLast: 'زي الدورة اللي فاتت', mzByPace: 'بمعدل الشراء لحد دلوقتي', mzDay: 'يوم {d} من {n}', mzNoOpen: 'مفيش مطالبة مفتوحة. آخر سداد', mzCoDebt: 'المديونية دلوقتي', mzDiscRule: 'الخصم' });
+  Object.assign(X.en, { mzShift: 'If moved to Ibnsina', mzShiftHow: 'Purchases of the last {d} days, cash discount only (not item prices)', mzShiftGain: 'gain',
+    mzShiftMax: 'Max gain a month', mzShiftHalf: 'If half is moved', mzShiftYear: 'Max a year', mzShiftImp: 'Imported items stay at Pharma: moving them would lose about {n}.' });
+  Object.assign(X.ar, { mzShift: 'لو حوّلت لابن سينا', mzShiftHow: 'على مسحوبات آخر {d} يوم، فرق خصم السداد بس (مش سعر الصنف)', mzShiftGain: 'مكسب',
+    mzShiftMax: 'أقصى مكسب في الشهر', mzShiftHalf: 'لو اتحوّل النص', mzShiftYear: 'أقصى مكسب في السنة', mzShiftImp: 'المستورد يفضل عند فارما: تحويله يخسّر حوالي {n}.' });
   let lang = localStorage.getItem('lang') || 'ar';
   const t = (k) => (X[lang] && X[lang][k]) || (L[lang] && L[lang][k]) || X.en[k] || (L.en && L.en[k]) || k;
   const $ = (s) => document.querySelector(s);
@@ -1195,7 +1199,17 @@
       h('div', { class: 'card' }, table, h('p', { class: 'muted small' }, [(C.margin || {}).basis, CD.basis].filter(Boolean).join(' · '))),
       h('h1', {}, t('mzSpecific')),
       h('div', { class: 'card' }, h('div', { class: 'row' }, h('span', {}, t('mzCompExp'), ' ', est()), h('b', {}, nf(compExp))), kv(t('mzOffDebt'), nf(offDebt)), kv(t('mzAllDebt'), nf(compExp + offDebt))),
-      CY.map(coCard), offCard,
+      CY.map(coCard),
+      // v29 (19/12, owner): EST gain from moving withdrawals to the company with the best cash discount
+      D.shift ? h('div', { class: 'card' }, h('h2', {}, t('mzShift'), ' ', est()),
+        h('p', { class: 'muted small' }, t('mzShiftHow').replace('{d}', D.shift.days)),
+        kv(lb('pharma'), nf(D.shift.pharma), t('mzShiftGain') + ' ' + nf(D.shift.pharma_gain)),
+        kv(lb('ramco'), nf(D.shift.ramco), t('mzShiftGain') + ' ' + nf(D.shift.ramco_gain)),
+        h('div', { class: 'row' }, h('span', {}, h('b', {}, t('mzShiftMax'))), h('b', {}, nf(D.shift.max_month))),
+        kv(t('mzShiftHalf'), nf(D.shift.half_month)), kv(t('mzShiftYear'), nf(D.shift.max_year)),
+        h('p', { class: 'muted small' }, t('mzShiftImp').replace('{n}', nf(Math.abs(D.shift.imported_loss)))),
+        h('p', { class: 'muted small' }, t('mzDiscRule') + ': ' + D.shift.basis)) : null,
+      offCard,
       arr(D.notes).length ? [h('h1', {}, t('mzNotes')), arr(D.notes).map((n) => h('div', { class: 'card' }, h('h2', {}, n.topic), h('p', {}, n.body), h('p', { class: 'muted small' }, n.at)))] : null];
   }
 
