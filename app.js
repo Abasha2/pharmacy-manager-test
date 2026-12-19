@@ -52,6 +52,13 @@
     mzUnder: 'بضاعة تحت التصريف لسه ما اتباعتش', mzUnderNote: 'مش دين: بتبقى دين لما تتباع. مش محسوبة في الديون.',
     mzCompExp: 'المتوقع للشركات', mzAllDebt: 'الديون كلها', mzNotes: 'أسئلة مفتوحة', mzEvery: 'كل ربع ساعة', mzOffErr: 'آخر تحديث للمكاتب فشل',
     mzNoOff: 'لسه مفيش أرقام للمكاتب', mzComp: 'حساب الشركة', mzUpdAt: 'اتحدث' });
+  // v28: credit-cycle labels for the balance screen
+  Object.assign(X.en, { mzNext: 'Next claim', mzRun: 'Current cycle', mzWithdrawn: 'Purchases (Eplus net)', mzInv: 'invoices', mzExpected: 'Expected to pay',
+    mzRealClaim: 'Actual claim', mzToPay: 'To pay per claim', mzDiff: 'vs expected', mzSoFar: 'So far, after discount', mzProj: 'Expected at cycle end',
+    mzByLast: 'like the last cycle', mzByPace: 'at the buying pace so far', mzDay: 'day {d} of {n}', mzNoOpen: 'No open claim. Last payment', mzCoDebt: 'Owed now', mzDiscRule: 'Discount' });
+  Object.assign(X.ar, { mzNext: 'المطالبة الجاية', mzRun: 'الدورة الحالية', mzWithdrawn: 'المسحوبات (صافي Eplus)', mzInv: 'فاتورة', mzExpected: 'المتوقع سداده',
+    mzRealClaim: 'المطالبة الفعلية', mzToPay: 'المطلوب سداده بالمطالبة', mzDiff: 'الفرق عن المتوقع', mzSoFar: 'لحد دلوقتي بعد الخصم', mzProj: 'المتوقع آخر الدورة',
+    mzByLast: 'زي الدورة اللي فاتت', mzByPace: 'بمعدل الشراء لحد دلوقتي', mzDay: 'يوم {d} من {n}', mzNoOpen: 'مفيش مطالبة مفتوحة. آخر سداد', mzCoDebt: 'المديونية دلوقتي', mzDiscRule: 'الخصم' });
   let lang = localStorage.getItem('lang') || 'ar';
   const t = (k) => (X[lang] && X[lang][k]) || (L[lang] && L[lang][k]) || X.en[k] || (L.en && L.en[k]) || k;
   const $ = (s) => document.querySelector(s);
@@ -1143,7 +1150,7 @@
       L2.own_note ? h('p', { class: 'muted small' }, lb(K.own) + ': ' + L2.own_note) : null);
     const syncLine = (src, label) => { const x = arr(D.sync).find((y) => y.source === src); return h('div', { class: 'row' }, h('span', {}, label), h('span', { class: 'muted small' }, x ? x.at + (x.info ? ' · ' + x.info : '') : t('mzNever'))); };
     const O = D.offices, cl = arr(D.claims);
-    const compExp = cl.reduce((s, c) => s + n0(c.payable_est), 0), offDebt = O ? n0(O.debt) : 0;
+    const offDebt = O ? n0(O.debt) : 0;
     const cur = rows.find((r) => r.open);
     const th = (x) => h('th', {}, x), td = (x, b) => h('td', { class: 'num' }, b ? h('b', {}, x) : x);
     const table = h('div', { style: 'overflow-x:auto' }, h('table', {},
@@ -1151,11 +1158,28 @@
       h('tbody', {}, rows.map((r) => h('tr', {}, h('td', {}, mName(r.m), r.open ? h('span', { class: 'muted small' }, ' (' + t('mzOpen') + ')') : null),
         td(nf(r.sales)), td(nf(r.gross)), td(nf(r.cash)), td(nf(r.sal)), td(nf(r.ph)), td(nf(r.net), true), td(nf(r.tk) + ' · ' + pct(r.tk, r.net)), td(nf(r.co)), td(nf(r.own)), td(r.bank === null || r.bank === undefined ? '-' : nf(r.bank)))),
         h('tr', {}, h('td', {}, h('b', {}, t('mzTotal'))), td(nf(T.sales), true), td(nf(T.gross), true), td(nf(T.cash), true), td(nf(T.sal), true), td(nf(T.ph), true), td(nf(T.net), true), td(nf(T.tk) + ' · ' + pct(T.tk, T.net), true), td(nf(T.co), true), td(nf(T.own), true), td('')))));
-    const coCard = (c) => h('div', { class: 'card' }, h('h2', {}, lb(c.company)),
-      kv(t('mzLastClaim'), c.period || '-'), kv(t('mzClaimVal'), nf(c.claim)), kv(t('mzPaid'), nf(c.paid), c.paid_on || ''), kv(t('mzOpenSince'), c.open_since || '-'),
-      c.open_eplus !== null && c.open_eplus !== undefined ? kv(t('mzEplusSince'), nf(c.open_eplus), nf(c.open_n) + ' ' + t('mzInvTo') + ' ' + (c.open_to || '')) : null,
-      h('div', { class: 'row' }, h('span', {}, t('mzPayable'), ' ', c.est ? est() : null), h('b', {}, nf(c.payable_est))), kv(t('mzDue'), c.due || '-'),
-      c.basis ? h('p', { class: 'muted small' }, c.basis) : null);
+    // v28 (19/12, owner): each company split by credit cycle: the next claim to pay (last closed cycle) and the running cycle
+    const CY = arr(D.cycles);
+    const has = (v) => v !== null && v !== undefined;
+    const cyDebt = (y) => (y.last ? n0(has(y.last.claim_pay) ? y.last.claim_pay : y.last.expected) : 0) + n0(y.run && y.run.so_far);
+    const coCard = (y) => {
+      const L = y.last, R = y.run || {}, paid = cl.find((c) => c.company === y.company);
+      const sub = (txt) => h('div', { class: 'sub', style: 'margin-top:10px;font-weight:600' }, txt);
+      const estRow = (label, v, note) => h('div', { class: 'row' }, h('span', {}, label, ' ', est()), h('span', {}, h('b', {}, nf(v)), note ? h('span', { class: 'muted small' }, ' · ' + note) : null));
+      return h('div', { class: 'card' }, h('h2', {}, lb(y.company)),
+        sub(t('mzNext') + (L ? ' (' + L.from + ' ← ' + L.to + ')' : '')),
+        L ? [kv(t('mzWithdrawn'), nf(L.withdrawn), nf(L.n) + ' ' + t('mzInv')), estRow(t('mzExpected'), L.expected),
+          has(L.claim) ? kv(t('mzRealClaim'), nf(L.claim)) : null,
+          has(L.claim_pay) ? kv(t('mzToPay'), nf(L.claim_pay), t('mzDiff') + ' ' + (L.claim_pay - L.expected >= 0 ? '+' : '') + nf(L.claim_pay - L.expected)) : null,
+          kv(t('mzDue'), L.due)]
+          : h('p', { class: 'muted small' }, t('mzNoOpen') + (paid && n0(paid.paid) ? ': ' + nf(paid.paid) + ' · ' + (paid.paid_on || '') : '')),
+        sub(t('mzRun') + ' (' + R.from + ' ← ' + R.to + ' · ' + t('mzDay').replace('{d}', R.days).replace('{n}', R.of) + ')'),
+        kv(t('mzWithdrawn'), nf(R.withdrawn), nf(R.n) + ' ' + t('mzInv')), estRow(t('mzSoFar'), R.so_far),
+        has(R.projected) ? estRow(t('mzProj'), R.projected, R.proj_by === 'pace' ? t('mzByPace') : t('mzByLast')) : null,
+        h('div', { class: 'row', style: 'margin-top:8px' }, h('span', {}, h('b', {}, t('mzCoDebt')), ' ', est()), h('b', {}, nf(cyDebt(y)))),
+        y.basis ? h('p', { class: 'muted small' }, t('mzDiscRule') + ': ' + y.basis) : null);
+    };
+    const compExp = CY.reduce((s, y) => s + cyDebt(y), 0);
     const offCard = h('div', { class: 'card' }, h('h2', {}, t('mzOffDebt')),
       O ? [kv(t('mzOffCash'), nf(O.cash), nf(O.cash_n) + ' ' + t('mzLines')), kv(t('mzOffBank'), nf(O.bank), nf(O.bank_n) + ' ' + t('mzLines')),
         kv(t('mzOffWait'), nf(O.waiting), nf(O.waiting_n) + ' ' + t('mzLines')), kv(t('mzTotal'), nf(O.debt)),
@@ -1171,7 +1195,7 @@
       h('div', { class: 'card' }, table, h('p', { class: 'muted small' }, [(C.margin || {}).basis, CD.basis].filter(Boolean).join(' · '))),
       h('h1', {}, t('mzSpecific')),
       h('div', { class: 'card' }, h('div', { class: 'row' }, h('span', {}, t('mzCompExp'), ' ', est()), h('b', {}, nf(compExp))), kv(t('mzOffDebt'), nf(offDebt)), kv(t('mzAllDebt'), nf(compExp + offDebt))),
-      cl.map(coCard), offCard,
+      CY.map(coCard), offCard,
       arr(D.notes).length ? [h('h1', {}, t('mzNotes')), arr(D.notes).map((n) => h('div', { class: 'card' }, h('h2', {}, n.topic), h('p', {}, n.body), h('p', { class: 'muted small' }, n.at)))] : null];
   }
 
