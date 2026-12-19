@@ -63,6 +63,10 @@
     mzShiftMax: 'Max gain a month', mzShiftHalf: 'If half is moved', mzShiftYear: 'Max a year', mzShiftImp: 'Imported items stay at Pharma: moving them would lose about {n}.' });
   Object.assign(X.ar, { mzShift: 'لو حوّلت لابن سينا', mzShiftHow: 'على مسحوبات آخر {d} يوم، فرق خصم السداد بس (مش سعر الصنف)', mzShiftGain: 'مكسب',
     mzShiftMax: 'أقصى مكسب في الشهر', mzShiftHalf: 'لو اتحوّل النص', mzShiftYear: 'أقصى مكسب في السنة', mzShiftImp: 'المستورد يفضل عند فارما: تحويله يخسّر حوالي {n}.' });
+  Object.assign(X.en, { mzPc: 'Bought dearer than elsewhere', mzPcHow: 'Eplus invoice lines {a} to {b}: {n} items bought from 2+ suppliers', mzPcLoss: 'Lost in the period', mzPcMonth: 'About a month',
+    mzPcTrade: 'Item price only (no cash discount)', mzPcBy: 'Lost by supplier we bought from', mzPcItems: 'items', mzPcTop: 'Biggest items', mzPcUnits: 'units' });
+  Object.assign(X.ar, { mzPc: 'اتشرى أغلى من مكان تاني', mzPcHow: 'سطور فواتير Eplus من {a} لـ {b}: {n} صنف اتشرى من أكتر من مورد', mzPcLoss: 'الضايع في الفترة', mzPcMonth: 'حوالي في الشهر',
+    mzPcTrade: 'على سعر الصنف بس (من غير خصم السداد)', mzPcBy: 'الضايع حسب المورد اللي اشترينا منه', mzPcItems: 'صنف', mzPcTop: 'أكبر الأصناف', mzPcUnits: 'وحدة' });
   let lang = localStorage.getItem('lang') || 'ar';
   const t = (k) => (X[lang] && X[lang][k]) || (L[lang] && L[lang][k]) || X.en[k] || (L.en && L.en[k]) || k;
   const $ = (s) => document.querySelector(s);
@@ -1209,6 +1213,18 @@
         kv(t('mzShiftHalf'), nf(D.shift.half_month)), kv(t('mzShiftYear'), nf(D.shift.max_year)),
         h('p', { class: 'muted small' }, t('mzShiftImp').replace('{n}', nf(Math.abs(D.shift.imported_loss)))),
         h('p', { class: 'muted small' }, t('mzDiscRule') + ': ' + D.shift.basis)) : null,
+      // v30 (19/12, owner): same item bought dearer from one supplier than another (Eplus invoice lines)
+      D.price_cmp ? h('div', { class: 'card' }, h('h2', {}, t('mzPc'), ' ', est()),
+        h('p', { class: 'muted small' }, t('mzPcHow').replace('{a}', D.price_cmp.from).replace('{b}', D.price_cmp.to).replace('{n}', nf(D.price_cmp.items))),
+        h('div', { class: 'row' }, h('span', {}, h('b', {}, t('mzPcLoss'))), h('b', {}, nf(D.price_cmp.loss))),
+        kv(t('mzPcMonth'), nf(D.price_cmp.per_month)), kv(t('mzPcTrade'), nf(D.price_cmp.loss_trade)),
+        h('div', { class: 'sub', style: 'margin-top:10px;font-weight:600' }, t('mzPcBy')),
+        arr(D.price_cmp.by_vendor).map((v) => kv(v.v, nf(v.loss), nf(v.items) + ' ' + t('mzPcItems'))),
+        h('div', { class: 'sub', style: 'margin-top:10px;font-weight:600' }, t('mzPcTop')),
+        arr(D.price_cmp.top).map((x) => h('div', { style: 'margin:6px 0' },
+          h('div', { class: 'row' }, h('span', {}, x.name), h('b', {}, nf(x.loss))),
+          h('div', { class: 'muted small' }, x.from + ' ' + x.disc + '% ← ' + x.best + ' ' + x.best_disc + '% · ' + nf(x.units) + ' ' + t('mzPcUnits')))),
+        h('p', { class: 'muted small' }, D.price_cmp.note)) : null,
       offCard,
       arr(D.notes).length ? [h('h1', {}, t('mzNotes')), arr(D.notes).map((n) => h('div', { class: 'card' }, h('h2', {}, n.topic), h('p', {}, n.body), h('p', { class: 'muted small' }, n.at)))] : null];
   }
