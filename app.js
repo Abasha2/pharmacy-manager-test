@@ -92,7 +92,7 @@
   const LOCAL_TZ = 'Africa/Cairo';
   const TZ_OK = (() => { try { new Intl.DateTimeFormat('en-GB', { timeZone: LOCAL_TZ }); return true; } catch (e) { return false; } })();
   const tz = (o) => (TZ_OK ? Object.assign({ timeZone: LOCAL_TZ }, o) : o);
-  const fmtTime = (iso) => { if (!iso) return ''; const d = new Date(iso); return d.toLocaleString(lang === 'ar' ? 'ar-EG' : 'en-GB', tz({ day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })); };
+  const fmtTime = (iso) => { if (!iso) return ''; const d = new Date(iso); return d.toLocaleString(lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB', tz({ day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })); };
   const SKILL_LABEL = { Order: 'startOrder', Review: 'review', Close: 'closeDay', 'Clean notebook': 'cleanNotebook', 'Manual order': 'manualOrderLabel', Message: 'eplusMsgLabel', Invoices: 'invoicesBtn', 'Queue for payment': 'invTickLabel' };
   const TYPE_SKILL = { 'eplus.skill_order': 'Order', 'eplus.skill_review': 'Review', 'eplus.skill_close': 'Close', 'eplus.skill_manual_order': 'Manual order', 'eplus.skill_clean_notebook': 'Clean notebook',
     'eplus.skill_invoices': 'Invoices', 'eplus.skill_invoice_tick': 'Queue for payment', 'eplus.owner_message': 'Message' };
@@ -141,7 +141,7 @@
     const orderStatus = ord ? runStatus(ord) : (r.ordering && r.ordering.paused ? pill(t('orderingPaused'), 'warn') : pill(t('notYet'), ''));
     const has = r && r.at;
     return [
-      h('div', { class: 'row' }, h('h1', {}, t('tToday')), h('span', { class: 'small muted' }, new Date().toLocaleDateString(lang === 'ar' ? 'ar-EG' : 'en-GB', tz({ weekday: 'long', day: '2-digit', month: '2-digit' })))),
+      h('div', { class: 'row' }, h('h1', {}, t('tToday')), h('span', { class: 'small muted' }, new Date().toLocaleDateString(lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB', tz({ weekday: 'long', day: '2-digit', month: '2-digit' })))),
       r.open ? h('div', { class: 'card widget wide running i-activity', role: 'link', onclick: go('#orders') },
         h('div', { class: 'whead' }, h('span', { class: 'wtitle' }, t('runningNow') + ': ' + t(SKILL_LABEL[r.open.skill] || r.open.skill)), statePill(r.open.state)),
         sum(r.open.summary || t('waitingEplus'))) : null,
@@ -179,7 +179,7 @@
   // Through owner_command (pc_lock, pc_shutdown, pc_shutdown_cancel) -> the live /api/system/* endpoints.
   function pcCard(scheduledAt, laptop, cmds) {
     const box = h('div', { class: 'card widget wide pc i-laptop' }), out = h('div', { class: 'small' });
-    const clock = (iso) => new Date(iso).toLocaleTimeString(lang === 'ar' ? 'ar-EG' : 'en-GB', tz({ hour: '2-digit', minute: '2-digit', second: '2-digit' }));
+    const clock = (iso) => new Date(iso).toLocaleTimeString(lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB', tz({ hour: '2-digit', minute: '2-digit', second: '2-digit' }));
     const b = (label, cls, fn) => h('button', { class: cls, type: 'button', onclick: (e) => { e.stopPropagation(); fn(e.target); } }, label);
     const head = (status) => h('div', { class: 'whead' }, h('span', { class: 'wtitle' }, t('pcTitle')), status || null);
     const last = (v) => arr(cmds).find((c) => c.verb === v);
@@ -699,7 +699,7 @@
   }
   function officeInvoicesCard() {
     const box = h('div', { class: 'card' });
-    const money = (v) => (Number(v) || 0).toLocaleString(lang === 'ar' ? 'ar-EG' : 'en-GB', { maximumFractionDigits: 0 });
+    const money = (v) => (Number(v) || 0).toLocaleString(lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB', { maximumFractionDigits: 0 });
     const nt = (x) => money(x && x.n) + ' · ' + money(x && x.total);
     const flat = (x) => (x && typeof x === 'object' ? Object.values(x).filter((v) => v !== null && v !== '' && typeof v !== 'object').join(' · ') : String(x));
     const CASH = 'كاش', BANK = 'تحويل بنكي';
@@ -998,7 +998,7 @@
     h('a', { href: '#ai', class: on === 'ai' ? 'on' : null, 'aria-current': on === 'ai' ? 'page' : null }, t('aiTitle')),
     h('a', { href: '#eplus', class: on === 'eplus' ? 'on' : null, 'aria-current': on === 'eplus' ? 'page' : null }, t('tEplusChat')));
   // ---------------- Eplus chat: the live app's thread with the Eplus session (its /api/eplus), through the worker ----------------
-  const fmtClock = (iso) => (iso ? new Date(iso).toLocaleTimeString(lang === 'ar' ? 'ar-EG' : 'en-GB', tz({ hour: '2-digit', minute: '2-digit' })) : '');
+  const fmtClock = (iso) => (iso ? new Date(iso).toLocaleTimeString(lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB', tz({ hour: '2-digit', minute: '2-digit' })) : '');
   const tickEl = (state, ringFailed) => {
     const mk = (n, read, key) => h('span', { class: 'ticks' + (read ? ' read' : ''), role: 'img', title: t(key), 'aria-label': t(key) }, n === 2 ? '✓✓' : '✓');
     if (state === 'queued' && !ringFailed) return mk(1, false, 'eSending');
@@ -1120,13 +1120,13 @@
     const D = (await q(sb.rpc('api_mizan'))) || {};
     const C = D.config || {}, L2 = C.labels || {}, M = Number((C.margin || {}).value || 0), CD = C.cash_disc || {}, K = C.keys || {};
     const n0 = (v) => Number(v || 0);
-    const nf = (v) => n0(v).toLocaleString(lang === 'ar' ? 'ar-EG' : 'en-GB', { maximumFractionDigits: 0 });
+    const nf = (v) => n0(v).toLocaleString(lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB', { maximumFractionDigits: 0 });
     const lb = (k) => (lang === 'ar' && L2[k]) || (k ? String(k).charAt(0).toUpperCase() + String(k).slice(1) : '');
     const est = () => pill('EST', 'warn');
     const pct = (a, b) => (b ? Math.round((100 * a) / b) + '%' : '-');
     const comps = arr(K.comps);
     const nowM = new Date().toLocaleDateString('en-CA', tz({})).slice(0, 7);
-    const mName = (m) => new Date(m + '-15T12:00:00Z').toLocaleDateString(lang === 'ar' ? 'ar-EG' : 'en-GB', { month: 'long', year: 'numeric' });
+    const mName = (m) => new Date(m + '-15T12:00:00Z').toLocaleDateString(lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB', { month: 'long', year: 'numeric' });
     const rows = arr(D.months).map((m) => {
       const e = m.exp || {}, i = m.inc || {}, sales = n0(i.Sales) + n0(i.Visa), gross = sales * M;
       const cash = comps.reduce((s, k) => s + n0(e[k]) * n0(CD[k]), 0), sal = n0(e[K.sal]), ph = n0(e[K.exp]), net = gross + cash - sal - ph, tk = n0(e[K.take]);
