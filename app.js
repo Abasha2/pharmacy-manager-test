@@ -12,7 +12,7 @@
       tt_stock_check: 'Stock and rate check', tt_notebook_lookup: 'Shortage notebook', tt_status_read: 'Ordering status', tt_request_check: 'Request check',
       tt_chat_read: 'WhatsApp read in Chrome', tt_question: 'Eplus question', tt_owner_review: 'Review', tt_wa_send: 'WhatsApp message', doneTag: 'done',
       sending: 'Sending to the laptop…', applying: 'The laptop is doing it…', actFailed: 'Not done', laptopOn: 'Laptop connected', laptopOff: 'Laptop not connected: answers wait until it is back',
-      workerOff: 'Laptop connected, answers not linked yet', handoff: 'Assistant: review and do it', moneyNote: 'Money card', confirmSendRun: 'This run sends WhatsApp messages. Start it?', chatEmpty: 'No messages yet. Ask about tasks, orders or suppliers.', aiTaskState: 'Task', eplusEmpty: 'No messages yet. Write to the Eplus session as if you were at the laptop.', itItems: 'Items', itStock: 'Stock', itRate: 'Rate', itInNb: 'in the notebook', itNotInNb: 'not in the notebook', itOrdered: 'Ordered tonight', itAsk: 'Ask the Eplus session', itNever: 'Never order again', itRecheck: 'Check again', itNeverMsg: 'Add {name} to the never-order list. My decision.', teamMsg: 'My message to the team (optional): sent exactly as written', itAskSup: 'Ask a supplier', supPick: 'Supplier', sendQ: 'Send the question', askSupConfirm: 'Send this question to {sup} on WhatsApp (through the Eplus session)?', errNoQty: 'No quantity', execBtn: 'Do it', execConfirm: 'Send these instructions?', off: 'off', estopAskOn: 'Turn emergency stop ON? Nothing new starts on the laptop until you turn it off.', estopAskOff: 'Turn emergency stop off? Work starts again as usual.', errLiveDown: 'the main app on the laptop was not running then. Tap again.', doEplusNote: 'Instructions for Eplus about this item (optional), e.g. do not order the rest', ignoreAsk: 'Ignore this card?', inboxDecide: 'Instruct Eplus', inboxNote: 'Instructions for Eplus about this message, e.g. check these two items', inboxDone: 'Handled by Eplus', inboxIgnored: 'Ignored', ovTitle: 'Office invoices', ovShow: 'Show', ovRefresh: 'Refresh', ovCash: 'Cash due', ovBank: 'Bank transfer due', ovWaiting: 'Transferred, waiting to be confirmed', ovUnder: 'Under sale', ovSuggest: 'of which suggested to pay', ovSuggestList: 'Suggested to pay (sold, Eplus balance)', ovReview: 'For review (held, not counted above)', ovByOffice: 'Under sale by office', ovOldest: 'Oldest due lines', ovMissing: 'Missing codes', ovNoPhoto: 'Invoices without photos', ovAt: 'Read at', ovRO: 'Display only, nothing is changed from here', ovErr: 'Could not read the invoices', ovNone: 'None', ovTransferred: 'transferred', ovPayOpen: 'Pay', ovPayClose: 'Close payment', ovPayTitle: 'Due lines', ovPortal: 'Open the invoices portal', ovClear: 'Clear', ovDrawer: 'Drawer', ovRef: 'Transfer number', ovPayBtn: 'Pay', ovNeedDrawer: 'Choose the drawer first', ovNeedRef: 'Type the transfer number first', ovPayAsk: 'Pay {n} lines, total {x}', ovTrBtn: 'Transferred', ovTrAsk: 'Mark as transferred: {x}?', ovPayDone: 'Done', staleBridge: 'No link to the laptop since {t} ({m} min). What you see is old, and taps wait until the laptop is back.', staleLive: 'The main app on the laptop is not answering since {t}. What you see is old, and taps will not run until it starts again.', pcWarnExtra: 'It also stops every Claude session and the bridge that connects this page to the laptop, until someone turns the laptop on again. Until then this page shows old data and its buttons do nothing.', errOrdered: 'Already ordered tonight: {x}', ovBal: 'Match balances', ovBalAsk: 'Read the Eplus balances of the open items now? (read-only, takes a while)', ovBalWaiting: 'Waiting for Eplus', ovBalRunning: 'Eplus is reading', ovBalDone: 'Done', ovBalClosed: 'Eplus closed', ovBalFailed: 'Failed',
+      workerOff: 'Laptop connected, answers not linked yet', handoff: 'Assistant: review and do it', moneyNote: 'Money card', confirmSendRun: 'This run sends WhatsApp messages. Start it?', chatEmpty: 'No messages yet. Ask about tasks, orders or suppliers.', aiTaskState: 'Task', eplusEmpty: 'No messages yet. Write to the Eplus session as if you were at the laptop.', itItems: 'Items', itStock: 'Stock', itRate: 'Rate', itInNb: 'in the notebook', itNotInNb: 'not in the notebook', itOrdered: 'Ordered tonight', itAsk: 'Ask the Eplus session', itNever: 'Never order again', itRecheck: 'Check again', itNeverMsg: 'Add {name} to the never-order list. My decision.', teamMsg: 'My message to the team (optional): sent exactly as written', itAskSup: 'Ask a supplier', supPick: 'Supplier', sendQ: 'Send the question', askSupConfirm: 'Send this question to {sup} on WhatsApp (through the Eplus session)?', errNoQty: 'Type a quantity above 0, or write a note and tap Do it', noteSent: 'Sent to Eplus', dupSent: 'Already sent: not sent again', execBtn: 'Do it', execConfirm: 'Send these instructions?', off: 'off', estopAskOn: 'Turn emergency stop ON? Nothing new starts on the laptop until you turn it off.', estopAskOff: 'Turn emergency stop off? Work starts again as usual.', errLiveDown: 'the main app on the laptop was not running then. Tap again.', doEplusNote: 'Instructions for Eplus about this item (optional), e.g. do not order the rest', ignoreAsk: 'Ignore this card?', inboxDecide: 'Instruct Eplus', inboxNote: 'Instructions for Eplus about this message, e.g. check these two items', inboxDone: 'Handled by Eplus', inboxIgnored: 'Ignored', ovTitle: 'Office invoices', ovShow: 'Show', ovRefresh: 'Refresh', ovCash: 'Cash due', ovBank: 'Bank transfer due', ovWaiting: 'Transferred, waiting to be confirmed', ovUnder: 'Under sale', ovSuggest: 'of which suggested to pay', ovSuggestList: 'Suggested to pay (sold, Eplus balance)', ovReview: 'For review (held, not counted above)', ovByOffice: 'Under sale by office', ovOldest: 'Oldest due lines', ovMissing: 'Missing codes', ovNoPhoto: 'Invoices without photos', ovAt: 'Read at', ovRO: 'Display only, nothing is changed from here', ovErr: 'Could not read the invoices', ovNone: 'None', ovTransferred: 'transferred', ovPayOpen: 'Pay', ovPayClose: 'Close payment', ovPayTitle: 'Due lines', ovPortal: 'Open the invoices portal', ovClear: 'Clear', ovDrawer: 'Drawer', ovRef: 'Transfer number', ovPayBtn: 'Pay', ovNeedDrawer: 'Choose the drawer first', ovNeedRef: 'Type the transfer number first', ovPayAsk: 'Pay {n} lines, total {x}', ovTrBtn: 'Transferred', ovTrAsk: 'Mark as transferred: {x}?', ovPayDone: 'Done', staleBridge: 'No link to the laptop since {t} ({m} min). What you see is old, and taps wait until the laptop is back.', staleLive: 'The main app on the laptop is not answering since {t}. What you see is old, and taps will not run until it starts again.', pcWarnExtra: 'It also stops every Claude session and the bridge that connects this page to the laptop, until someone turns the laptop on again. Until then this page shows old data and its buttons do nothing.', errOrdered: 'Already ordered tonight: {x}', ovBal: 'Match balances', ovBalAsk: 'Read the Eplus balances of the open items now? (read-only, takes a while)', ovBalWaiting: 'Waiting for Eplus', ovBalRunning: 'Eplus is reading', ovBalDone: 'Done', ovBalClosed: 'Eplus closed', ovBalFailed: 'Failed',
       lkAsk: 'Lock the laptop now?', staleNoSend: 'No link to the laptop right now: this would only run when it is back. Try again when the banner is gone.',
       netUnknown: 'No answer from the server: it may or may not have arrived. Check before trying again.',
       sentUnknown: 'Sent, result unknown: check the Eplus chat before sending it again.', sentNotMarked: 'Sent to Eplus, but it could not be marked here. Do not send it again.',
@@ -25,7 +25,7 @@
       tt_stock_check: 'فحص رصيد ومعدل', tt_notebook_lookup: 'كشكول النواقص', tt_status_read: 'حالة الطلبيات', tt_request_check: 'فحص طلب',
       tt_chat_read: 'قراءة واتساب في كروم', tt_question: 'سؤال من Eplus', tt_owner_review: 'مراجعة', tt_wa_send: 'رسالة واتساب', doneTag: 'خلص',
       sending: 'بيتبعت للابتوب…', applying: 'اللابتوب بينفذ…', actFailed: 'ما اتنفذش', laptopOn: 'اللابتوب متصل', laptopOff: 'اللابتوب مش متصل: الردود هتستنى لحد ما يرجع',
-      workerOff: 'اللابتوب متصل، بس الردود لسه مش مربوطة', handoff: 'المساعد يراجعها وينفذ', moneyNote: 'كارت فلوس', confirmSendRun: 'التشغيل ده بيبعت رسايل واتساب. أبدأ؟', chatEmpty: 'لسه مفيش رسائل. اسأل عن المهام أو الطلبيات أو الموردين.', aiTaskState: 'المهمة', eplusEmpty: 'لسه مفيش رسائل. اكتب لجلسة EPlus كأنك على اللابتوب.', itItems: 'الأصناف', itStock: 'الرصيد', itRate: 'المعدل', itInNb: 'في الكشكول', itNotInNb: 'مش في الكشكول', itOrdered: 'اتطلب الليلة', itAsk: 'اسأل جلسة EPlus', itNever: 'متطلبش تاني', itRecheck: 'افحص تاني', itNeverMsg: 'ضيف {name} لقايمة متطلبش تاني — قراري', teamMsg: 'رسالتي للفريق (اختياري): تتبعت زي ما هي', itAskSup: 'اسأل المورد', supPick: 'المورد', sendQ: 'ابعت السؤال', askSupConfirm: 'تبعت السؤال ده لـ {sup} على واتساب (من خلال جلسة EPlus)؟', errNoQty: 'مفيش كمية', execBtn: 'نفّذ', execConfirm: 'تبعت التعليمات دي؟', off: 'مقفول', estopAskOn: 'تشغّل إيقاف الطوارئ؟ مفيش حاجة جديدة هتبدأ على اللابتوب لحد ما تقفله.', estopAskOff: 'تقفل إيقاف الطوارئ؟ الشغل هيرجع يبدأ عادي.', errLiveDown: 'التطبيق الأساسي على اللابتوب كان واقف ساعتها. اضغط تاني.', doEplusNote: 'تعليمات لـ Eplus على الصنف ده (اختياري)، مثلاً: منطلبش تكملة', ignoreAsk: 'تتجاهل الكارت ده؟', inboxDecide: 'تعليمات لـ Eplus', inboxNote: 'تعليماتك لـ Eplus على الرسالة دي، مثلاً: شوف الصنفين دول', inboxDone: 'اتعمل عن طريق Eplus', inboxIgnored: 'اتجاهل', ovTitle: 'فواتير المكاتب', ovShow: 'اعرض', ovRefresh: 'تحديث', ovCash: 'مستحق كاش', ovBank: 'مستحق تحويل', ovWaiting: 'اتحولت ومستنية تأكيد السداد', ovUnder: 'تحت البيع', ovSuggest: 'منها مقترح للسداد', ovSuggestList: 'مقترح للسداد (اتباع حسب رصيد Eplus)', ovReview: 'للمراجعة (متوقفة، مش محسوبة في المقترح)', ovByOffice: 'تحت البيع حسب المكتب', ovOldest: 'أقدم سطور مستحقة', ovMissing: 'أكواد ناقصة', ovNoPhoto: 'فواتير من غير صور', ovAt: 'اتقرت', ovRO: 'للعرض بس، مفيش أي تعديل من هنا', ovErr: 'ماقدرتش أقرا الفواتير', ovNone: 'مفيش', ovTransferred: 'اتحولت', ovPayOpen: 'سداد', ovPayClose: 'اقفل السداد', ovPayTitle: 'السطور المستحقة', ovPortal: 'افتح بوابة الفواتير', ovClear: 'شيل الاختيار', ovDrawer: 'الدرج', ovRef: 'رقم التحويل', ovPayBtn: 'سدّد', ovNeedDrawer: 'اختار الدرج الأول', ovNeedRef: 'اكتب رقم التحويل الأول', ovPayAsk: 'سداد {n} فواتير بإجمالي {x}', ovTrBtn: 'تم التحويل', ovTrAsk: 'تسجل تم التحويل: {x}؟', ovPayDone: 'اتسجل', staleBridge: 'مفيش اتصال باللابتوب من {t} ({m} دقيقة). اللي قدامك قديم، وأي أمر هيستنى لحد ما اللابتوب يرجع.', staleLive: 'التطبيق الأساسي على اللابتوب مش بيرد من {t}. اللي قدامك قديم، والأوامر مش هتتنفذ لحد ما يشتغل تاني.', pcWarnExtra: 'وكمان كل جلسات Claude والجسر اللي بيوصل الصفحة دي باللابتوب هيقفوا لحد ما حد يفتح اللابتوب تاني. لحد ساعتها الصفحة دي هتعرض بيانات قديمة وزرايرها مش هتعمل حاجة.', errOrdered: 'اتطلب خلاص الليلة: {x}', ovBal: 'مطابقة الأرصدة', ovBalAsk: 'أقرا أرصدة Eplus للأصناف المفتوحة دلوقتي؟ (قراءة بس، وهتاخد شوية)', ovBalWaiting: 'مستني Eplus', ovBalRunning: 'Eplus بيقرا', ovBalDone: 'خلصت', ovBalClosed: 'Eplus مقفول', ovBalFailed: 'حصل خطأ',
+      workerOff: 'اللابتوب متصل، بس الردود لسه مش مربوطة', handoff: 'المساعد يراجعها وينفذ', moneyNote: 'كارت فلوس', confirmSendRun: 'التشغيل ده بيبعت رسايل واتساب. أبدأ؟', chatEmpty: 'لسه مفيش رسائل. اسأل عن المهام أو الطلبيات أو الموردين.', aiTaskState: 'المهمة', eplusEmpty: 'لسه مفيش رسائل. اكتب لجلسة EPlus كأنك على اللابتوب.', itItems: 'الأصناف', itStock: 'الرصيد', itRate: 'المعدل', itInNb: 'في الكشكول', itNotInNb: 'مش في الكشكول', itOrdered: 'اتطلب الليلة', itAsk: 'اسأل جلسة EPlus', itNever: 'متطلبش تاني', itRecheck: 'افحص تاني', itNeverMsg: 'ضيف {name} لقايمة متطلبش تاني — قراري', teamMsg: 'رسالتي للفريق (اختياري): تتبعت زي ما هي', itAskSup: 'اسأل المورد', supPick: 'المورد', sendQ: 'ابعت السؤال', askSupConfirm: 'تبعت السؤال ده لـ {sup} على واتساب (من خلال جلسة EPlus)؟', errNoQty: 'اكتب كمية أكبر من صفر، أو اكتب ملاحظة واضغط نفّذ', noteSent: 'اتبعتت لـ Eplus', dupSent: 'اتبعتت قبل كده: مش هتتبعت تاني', execBtn: 'نفّذ', execConfirm: 'تبعت التعليمات دي؟', off: 'مقفول', estopAskOn: 'تشغّل إيقاف الطوارئ؟ مفيش حاجة جديدة هتبدأ على اللابتوب لحد ما تقفله.', estopAskOff: 'تقفل إيقاف الطوارئ؟ الشغل هيرجع يبدأ عادي.', errLiveDown: 'التطبيق الأساسي على اللابتوب كان واقف ساعتها. اضغط تاني.', doEplusNote: 'تعليمات لـ Eplus على الصنف ده (اختياري)، مثلاً: منطلبش تكملة', ignoreAsk: 'تتجاهل الكارت ده؟', inboxDecide: 'تعليمات لـ Eplus', inboxNote: 'تعليماتك لـ Eplus على الرسالة دي، مثلاً: شوف الصنفين دول', inboxDone: 'اتعمل عن طريق Eplus', inboxIgnored: 'اتجاهل', ovTitle: 'فواتير المكاتب', ovShow: 'اعرض', ovRefresh: 'تحديث', ovCash: 'مستحق كاش', ovBank: 'مستحق تحويل', ovWaiting: 'اتحولت ومستنية تأكيد السداد', ovUnder: 'تحت البيع', ovSuggest: 'منها مقترح للسداد', ovSuggestList: 'مقترح للسداد (اتباع حسب رصيد Eplus)', ovReview: 'للمراجعة (متوقفة، مش محسوبة في المقترح)', ovByOffice: 'تحت البيع حسب المكتب', ovOldest: 'أقدم سطور مستحقة', ovMissing: 'أكواد ناقصة', ovNoPhoto: 'فواتير من غير صور', ovAt: 'اتقرت', ovRO: 'للعرض بس، مفيش أي تعديل من هنا', ovErr: 'ماقدرتش أقرا الفواتير', ovNone: 'مفيش', ovTransferred: 'اتحولت', ovPayOpen: 'سداد', ovPayClose: 'اقفل السداد', ovPayTitle: 'السطور المستحقة', ovPortal: 'افتح بوابة الفواتير', ovClear: 'شيل الاختيار', ovDrawer: 'الدرج', ovRef: 'رقم التحويل', ovPayBtn: 'سدّد', ovNeedDrawer: 'اختار الدرج الأول', ovNeedRef: 'اكتب رقم التحويل الأول', ovPayAsk: 'سداد {n} فواتير بإجمالي {x}', ovTrBtn: 'تم التحويل', ovTrAsk: 'تسجل تم التحويل: {x}؟', ovPayDone: 'اتسجل', staleBridge: 'مفيش اتصال باللابتوب من {t} ({m} دقيقة). اللي قدامك قديم، وأي أمر هيستنى لحد ما اللابتوب يرجع.', staleLive: 'التطبيق الأساسي على اللابتوب مش بيرد من {t}. اللي قدامك قديم، والأوامر مش هتتنفذ لحد ما يشتغل تاني.', pcWarnExtra: 'وكمان كل جلسات Claude والجسر اللي بيوصل الصفحة دي باللابتوب هيقفوا لحد ما حد يفتح اللابتوب تاني. لحد ساعتها الصفحة دي هتعرض بيانات قديمة وزرايرها مش هتعمل حاجة.', errOrdered: 'اتطلب خلاص الليلة: {x}', ovBal: 'مطابقة الأرصدة', ovBalAsk: 'أقرا أرصدة Eplus للأصناف المفتوحة دلوقتي؟ (قراءة بس، وهتاخد شوية)', ovBalWaiting: 'مستني Eplus', ovBalRunning: 'Eplus بيقرا', ovBalDone: 'خلصت', ovBalClosed: 'Eplus مقفول', ovBalFailed: 'حصل خطأ',
       lkAsk: 'تقفل اللابتوب دلوقتي؟', staleNoSend: 'مفيش اتصال باللابتوب دلوقتي: الأمر ده هيتنفذ بس لما يرجع. جرّب تاني لما الشريط يختفي.',
       netUnknown: 'مفيش رد من السيرفر: ممكن تكون وصلت وممكن لأ. اتأكد قبل ما تجرب تاني.',
       sentUnknown: 'اتبعتت، والنتيجة مش معروفة: بص على شات Eplus قبل ما تبعتها تاني.', sentNotMarked: 'اتبعتت لـ Eplus، بس ما اتعلّمتش هنا. ما تبعتهاش تاني.',
@@ -338,7 +338,7 @@
     return h('button', { class: 'quiet', type: 'button', onclick: (e) => {
       const v = box.value.trim(); if (!v) { box.focus(); return; }
       if (!confirm(t('execConfirm'))) return;
-      const about = aboutOf(after ? 'dontorder' : 'task', taskRef, msgId, it);
+      const about = aboutOf(after ? (after.kind || 'dontorder') : 'task', taskRef, msgId, it);
       delete view.dataset.dirty;
       // once it is on its way the box is emptied (a note kept across redraws would look unsent); a failed send keeps his words
       if (after) after(v, about, e.target); else sendCmd('eplus_send', { text: v, about }, out, e.target).then((ok) => { if (ok) { box.value = ''; box.dispatchEvent(new Event('input')); delete view.dataset.dirty; } });
@@ -407,7 +407,7 @@
     const x = c.context || {}, k = c.kind, out = h('div', { class: 'small' });
     const last = recentActs[c.id], bind = (key, el) => bindEdit(c.id, key, el);
     if (c.state === 'answered') return h('div', { class: 'small muted' }, t('applying'));
-    if (last && last.state === 'failed') { const cres = arr((x.check || {}).result), pk = arr(last.payload && last.payload.picks).map((p) => cres[Number(p.i)]).filter(Boolean); out.className = 'small bad'; out.textContent = t('actFailed') + ': ' + errText(last.error, pk.length ? pk : cres); }
+    if (last && last.state === 'failed') { const cres = arr((x.check || {}).result), pk = arr(last.payload && last.payload.picks).map((p) => cres[Number(p.i)]).filter(Boolean), et = errText(last.error, pk.length ? pk : cres), how = et === t('errNoQty'); out.className = 'small ' + (how ? 'muted' : 'bad'); out.textContent = how ? et : t('actFailed') + ': ' + et; }
     const b = (label, cls, fn) => h('button', { class: cls, type: 'button', onclick: (e) => fn(e.target) }, label);
     const dismissBtn = (label, ack) => b(t(label), 'quiet', (el) => act(c, 'dismiss', ack ? ack.pl() : { ack: false }, el, out));
     if (k === 'question') {
@@ -434,6 +434,8 @@
       const boxes = [];
       const rows = res.map((it, i) => {
         if (added.includes(i)) return null;
+        const sent = (cardEdits[c.id] || {})['sent' + i];
+        if (sent) return h('div', { class: 'rline small muted', dir: 'auto' }, (it.name || '?') + ' · ' + t('noteSent') + (sent === true ? '' : ' · ' + sent));
         const qv = bind('q' + i, h('input', { class: 'qty', inputmode: 'numeric', value: it.suggested === null || it.suggested === undefined ? '' : String(it.suggested), 'aria-label': t('qty') }));
         const cb = bind('c' + i, h('input', { type: 'checkbox', checked: Number(it.suggested) > 0 }));
         const nt = bind('n' + i, h('textarea', { rows: '3', class: 'rnote teammsg', dir: 'auto', maxlength: '1000', placeholder: t('noteForEplus'), 'aria-label': t('noteForEplus') }));
@@ -441,13 +443,34 @@
         boxes.push({ i, cb, qv, nt });
         return h('div', { class: 'rline' }, h('div', { class: 'row small' }, h('label', { class: 'check', dir: 'auto' }, cb, (it.name || '?') + (it.code ? ' · ' + it.code : '')), qv),
           structured ? h('div', { class: 'small muted' }, t('stock') + ' ' + (it.stock ?? '?') + ' · ' + t('rate') + ' ' + (it.rate ?? '?') + ' · ' + t('suggested') + ' ' + (it.suggested === 0 ? t('notNeeded') : (it.suggested ?? '?'))) : null,
-          it.note && structured ? h('div', { class: 'small muted', dir: 'auto' }, it.note) : null, nt, h('div', { class: 'actions' }, execBtn(nt, it, ck.task || '', out)));
+          it.note && structured ? h('div', { class: 'small muted', dir: 'auto' }, it.note) : null, nt, h('div', { class: 'actions' }, execBtn(nt, it, ck.task || '', out, null, Object.assign((text, about, btn) => noteThenClose(i, text, about, btn), { kind: 'task' }))));
       });
+      // v34 (manager 20/12, T-453): a note with no quantity is a decision of its own. نفّذ sends it once to Eplus, the item
+      // shows as sent, and when no other item is left undecided the card closes (dismiss with no standard team reply: his
+      // note says what the team is told; the reply tick travels as a field, as on the "don't order again" card).
+      async function noteThenClose(i, text, about, btn) {
+        about.teamReply = !!(ack && ack.on());
+        const box = btn.closest('.card'), lock = (on) => box && box.querySelectorAll('button, input, textarea').forEach((y) => { y.disabled = on; });
+        lock(true); out.className = 'small muted'; out.textContent = t('sending'); writes++;
+        try {
+          const cmd = await sendAndWait(text, about, () => { out.textContent = t('applying'); });
+          const task = (cmd.result || {}).task || null, st = cardEdits[c.id] || (cardEdits[c.id] = {});
+          st['sent' + i] = task || true; st['n' + i] = '';
+          const left = res.some((it2, j) => !added.includes(j) && !st['sent' + j]);
+          lock(false);
+          if (left) { out.className = 'small muted'; out.textContent = t('noteSent') + (task ? ' · ' + task : ''); route(); }
+          else await act(c, 'dismiss', { ack: false, via: 'eplus_instruction', task, teamReply: about.teamReply }, btn, out);
+        } catch (e) { lock(false); out.className = 'small bad'; out.textContent = e.dup ? t('dupSent') : e.unknown ? t('sentUnknown') : t('actFailed') + ': ' + (e.message || e); }
+        finally { writes--; }
+      }
       const leftNames = res.map((it, i) => (added.includes(i) ? null : (it.name || it.code || ''))).filter((n) => n !== null);
       const add = (el, nextNight) => {
         const picks = boxes.filter((y) => y.cb.checked).map((y) => ({ i: y.i, qty: y.qv.value.trim(), note: y.nt.value.trim().slice(0, 200) || undefined }));
         if (!picks.length) return;
         if (picks.some((p) => !p.qty && (res[p.i].suggested === null || res[p.i].suggested === undefined))) { out.textContent = t('qtyNeeded'); return; }
+        // v34 (manager 20/12, T-453): a quantity of 0 (typed, or an empty box on a "not needed" line) is not an order:
+        // say what to do instead of sending a tap that can only fail on the laptop
+        if (picks.some((p) => !(Number(p.qty || res[p.i].suggested) > 0))) { out.className = 'small'; out.textContent = t('errNoQty'); return; }
         const pl = { picks, ...(ack ? ack.pl() : { ack: false }) }; if (nextNight) pl.nextNight = true;
         act(c, 'add_tonight', pl, el, out);
       };
@@ -473,7 +496,7 @@
         try {
           const cmd = await sendAndWait(text, about, () => { out.textContent = t('applying'); });
           lock(false); await act(c, 'dismiss', { ack: false, via: 'eplus_instruction', task: (cmd.result || {}).task || null, teamReply: ack.on() }, btn, out);
-        } catch (e) { lock(false); out.className = 'small bad'; out.textContent = e.unknown ? t('sentUnknown') : t('actFailed') + ': ' + (e.message || e); }
+        } catch (e) { lock(false); out.className = 'small bad'; out.textContent = e.dup ? t('dupSent') : e.unknown ? t('sentUnknown') : t('actFailed') + ': ' + (e.message || e); }
         finally { writes--; }
       }
       // v19 (owner 17/12): a misread card can be closed outright: dismiss with ack false (whatever the checkbox says),
@@ -576,9 +599,29 @@
   // v25: send one instruction to the Eplus chat and wait for the laptop's answer (up to 3 minutes). A network blip while
   // waiting is not a failure: the look is simply repeated. If no answer came in time, or the send itself died on the way,
   // the error carries unknown = true ("sent, result unknown") so he checks the Eplus chat instead of sending it twice.
+  // v34 (manager 20/12, T-459/460/461): the same words about the same card (task, item or message) go to Eplus once.
+  // A second tap, on this phone or another, finds the first send in owner_command (last 12 h) and waits on that one
+  // instead of making a new task; a tap while the first is still on its way is refused here.
+  const sendKey = (text, about) => { const a = about || {}; return JSON.stringify([String(text || '').trim().replace(/\s+/g, ' '), a.kind || '', a.task || '', (a.item || {}).code || (a.item || {}).name || '', a.messageId || '']); };
+  async function sameSend(text, about) {
+    const want = sendKey(text, about);
+    try {
+      const rows = await q(sb.from('owner_command').select('id,state,payload').eq('verb', 'eplus_send').gte('created_at', new Date(Date.now() - 12 * 3600000).toISOString()).order('id', { ascending: false }).limit(200));
+      return rows.find((r) => r.state !== 'failed' && r.state !== 'canceled' && sendKey((r.payload || {}).text, (r.payload || {}).about) === want) || null;
+    } catch (e) { return null; }
+  }
+  const inFlight = new Set();
   async function sendAndWait(text, about, onSent) {
+    const k = sendKey(text, about);
+    if (inFlight.has(k)) { const x = new Error(t('dupSent')); x.dup = true; throw x; }
+    inFlight.add(k);
+    try { return await sendAndWaitOnce(text, about, onSent); } finally { inFlight.delete(k); }
+  }
+  async function sendAndWaitOnce(text, about, onSent) {
     let id = null;
-    try { const row = await q(sb.rpc('submit_command', { p_verb: 'eplus_send', p_payload: about ? { text, about } : { text } })); id = (Array.isArray(row) ? row[0] : row || {}).id; }
+    const dup = await sameSend(text, about);
+    if (dup) id = dup.id;
+    else try { const row = await q(sb.rpc('submit_command', { p_verb: 'eplus_send', p_payload: about ? { text, about } : { text } })); id = (Array.isArray(row) ? row[0] : row || {}).id; }
     catch (e) { if (isNetErr(e)) { const x = new Error(t('netUnknown')); x.unknown = true; throw x; } throw e; }
     if (onSent) onSent();
     let cmd = null;
@@ -906,7 +949,7 @@
       }
       if (marked) { delete inboxBusy[m.id]; inboxOpen.delete(m.id); }
       else inboxBusy[m.id] = { cls: 'small bad', msg: t('sentNotMarked'), failed: true };
-    } catch (e) { inboxBusy[m.id] = { cls: 'small bad', msg: e.unknown ? t('sentUnknown') : t('actFailed') + ': ' + (e.message || e), failed: true }; }
+    } catch (e) { inboxBusy[m.id] = { cls: 'small bad', msg: e.dup ? t('dupSent') : e.unknown ? t('sentUnknown') : t('actFailed') + ': ' + (e.message || e), failed: true }; }
     finally { writes--; }
     rerender();
   }
