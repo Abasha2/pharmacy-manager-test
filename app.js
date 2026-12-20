@@ -53,10 +53,10 @@
     mzCompExp: 'المتوقع للشركات', mzAllDebt: 'الديون كلها', mzNotes: 'أسئلة مفتوحة', mzEvery: 'كل ربع ساعة', mzOffErr: 'آخر تحديث للمكاتب فشل',
     mzNoOff: 'لسه مفيش أرقام للمكاتب', mzComp: 'حساب الشركة', mzUpdAt: 'اتحدث' });
   // v28: credit-cycle labels for the balance screen
-  Object.assign(X.en, { mzNext: 'Next claim', mzRun: 'Current cycle', mzWithdrawn: 'Purchases (Eplus net)', mzInv: 'invoices', mzExpected: 'Expected to pay',
+  Object.assign(X.en, { mzPaidClaim: 'Last claim, paid', mzPaidDone: 'Paid', mzPaidDiff: 'vs to pay', mzPays: 'Company payments (sheet)', mzNext: 'Next claim', mzRun: 'Current cycle', mzWithdrawn: 'Purchases (Eplus net)', mzInv: 'invoices', mzExpected: 'Expected to pay',
     mzRealClaim: 'Actual claim', mzToPay: 'To pay per claim', mzDiff: 'vs expected', mzSoFar: 'So far, after discount', mzProj: 'Expected at cycle end',
     mzByLast: 'like the last cycle', mzByPace: 'at the buying pace so far', mzDay: 'day {d} of {n}', mzNoOpen: 'No open claim. Last payment', mzCoDebt: 'Owed now', mzDiscRule: 'Discount' });
-  Object.assign(X.ar, { mzNext: 'المطالبة الجاية', mzRun: 'الدورة الحالية', mzWithdrawn: 'المسحوبات (صافي Eplus)', mzInv: 'فاتورة', mzExpected: 'المتوقع سداده',
+  Object.assign(X.ar, { mzPaidClaim: 'المطالبة اللي اتسددت', mzPaidDone: 'اتسددت', mzPaidDiff: 'الفرق عن المطلوب', mzPays: 'سداد الشركات (الشيت)', mzNext: 'المطالبة الجاية', mzRun: 'الدورة الحالية', mzWithdrawn: 'المسحوبات (صافي Eplus)', mzInv: 'فاتورة', mzExpected: 'المتوقع سداده',
     mzRealClaim: 'المطالبة الفعلية', mzToPay: 'المطلوب سداده بالمطالبة', mzDiff: 'الفرق عن المتوقع', mzSoFar: 'لحد دلوقتي بعد الخصم', mzProj: 'المتوقع آخر الدورة',
     mzByLast: 'زي الدورة اللي فاتت', mzByPace: 'بمعدل الشراء لحد دلوقتي', mzDay: 'يوم {d} من {n}', mzNoOpen: 'مفيش مطالبة مفتوحة. آخر سداد', mzCoDebt: 'المديونية دلوقتي', mzDiscRule: 'الخصم' });
   Object.assign(X.en, { mzShift: 'If moved to Ibnsina', mzShiftHow: 'Purchases of the last {d} days, cash discount only (not item prices)', mzShiftGain: 'gain',
@@ -1169,18 +1169,23 @@
     // v28 (19/12, owner): each company split by credit cycle: the next claim to pay (last closed cycle) and the running cycle
     const CY = arr(D.cycles);
     const has = (v) => v !== null && v !== undefined;
-    const cyDebt = (y) => (y.last ? n0(has(y.last.claim_pay) ? y.last.claim_pay : y.last.expected) : 0) + n0(y.run && y.run.so_far);
+    // v31 (20/12): a claim paid in the monthly sheet (D.cycles[].last.paid) is closed: no longer owed
+    const isPaid = (L) => !!(L && n0(L.paid) > 0);
+    const cyDebt = (y) => (y.last && !isPaid(y.last) ? n0(has(y.last.claim_pay) ? y.last.claim_pay : y.last.expected) : 0) + n0(y.run && y.run.so_far);
     const coCard = (y) => {
       const L = y.last, R = y.run || {}, paid = cl.find((c) => c.company === y.company);
       const sub = (txt) => h('div', { class: 'sub', style: 'margin-top:10px;font-weight:600' }, txt);
       const estRow = (label, v, note) => h('div', { class: 'row' }, h('span', {}, label, ' ', est()), h('span', {}, h('b', {}, nf(v)), note ? h('span', { class: 'muted small' }, ' · ' + note) : null));
       return h('div', { class: 'card' }, h('h2', {}, lb(y.company)),
-        sub(t('mzNext') + (L ? ' (' + L.from + ' ← ' + L.to + ')' : '')),
+        sub(t(isPaid(L) ? 'mzPaidClaim' : 'mzNext') + (L ? ' (' + L.from + ' ← ' + L.to + ')' : '')),
         L ? [kv(t('mzWithdrawn'), nf(L.withdrawn), nf(L.n) + ' ' + t('mzInv')), estRow(t('mzExpected'), L.expected),
           has(L.claim) ? kv(t('mzRealClaim'), nf(L.claim)) : null,
           has(L.claim_pay) ? kv(t('mzToPay'), nf(L.claim_pay), t('mzDiff') + ' ' + (L.claim_pay - L.expected >= 0 ? '+' : '') + nf(L.claim_pay - L.expected)) : null,
-          kv(t('mzDue'), L.due)]
-          : h('p', { class: 'muted small' }, t('mzNoOpen') + (paid && n0(paid.paid) ? ': ' + nf(paid.paid) + ' · ' + (paid.paid_on || '') : '')),
+          isPaid(L) ? h('div', { class: 'row' }, h('span', {}, h('b', {}, t('mzPaidDone'))), h('span', {}, h('b', {}, L.paid_on + ' · ' + nf(L.paid)),
+              has(L.claim_pay) ? h('span', { class: 'muted small' }, ' · ' + t('mzPaidDiff') + ' ' + (L.paid - L.claim_pay >= 0 ? '+' : '') + nf(L.paid - L.claim_pay)) : null))
+            : kv(t('mzDue'), L.due)]
+          : h('p', { class: 'muted small' }, t('mzNoOpen') + (y.last_paid ? ': ' + nf(y.last_paid.amount) + ' · ' + y.last_paid.on
+              : paid && n0(paid.paid) ? ': ' + nf(paid.paid) + ' · ' + (paid.paid_on || '') : '')),
         sub(t('mzRun') + ' (' + R.from + ' ← ' + R.to + ' · ' + t('mzDay').replace('{d}', R.days).replace('{n}', R.of) + ')'),
         kv(t('mzWithdrawn'), nf(R.withdrawn), nf(R.n) + ' ' + t('mzInv')), estRow(t('mzSoFar'), R.so_far),
         has(R.projected) ? estRow(t('mzProj'), R.projected, R.proj_by === 'pace' ? t('mzByPace') : t('mzByLast')) : null,
@@ -1195,7 +1200,7 @@
         h('p', { class: 'muted small' }, t('mzUnderNote'))] : h('p', { class: 'muted' }, t('mzNoOff')),
       D.office_err ? h('p', { class: 'small bad' }, t('mzOffErr') + ': ' + D.office_err.at) : null);
     return [h('a', { href: '#more', class: 'muted' }, t('back')), h('h1', {}, t('mzTitle')),
-      h('div', { class: 'card' }, h('h2', {}, t('mzUpd')), syncLine('sheets', t('mzSheets')), syncLine('claims', t('mzClaims')), syncLine('purchases', t('mzPurch')),
+      h('div', { class: 'card' }, h('h2', {}, t('mzUpd')), syncLine('sheets', t('mzSheets')), syncLine('payments', t('mzPays')), syncLine('claims', t('mzClaims')), syncLine('purchases', t('mzPurch')),
         h('div', { class: 'row' }, h('span', {}, t('mzOffices')), h('span', { class: 'muted small' }, O ? O.at + ' · ' + t('mzEvery') : t('mzNever')))),
       h('h1', {}, t('mzGeneral')),
       sumCard(t('mzYtd'), T, t('mzFormula').replace('{m}', Math.round(100 * M * 100) / 100)),
