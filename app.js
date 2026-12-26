@@ -219,7 +219,7 @@
       box.classList.add('alert'); view.dataset.dirty = '1';
       clearTimeout(armT); armT = setTimeout(() => { if (box.isConnected) { disarm(); draw(); } }, 60000);
       box.replaceChildren(head(null), h('p', { class: 'small', dir: 'auto' }, t('pcWarn')), h('p', { class: 'small bad', dir: 'auto' }, t('pcWarnExtra')),
-        h('div', { class: 'actions' }, b(t('pcKeep'), 'quiet', () => { disarm(); draw(); }), b(t('pcYes'), 'danger', (el) => { disarm(); sendCmd('pc_shutdown', { force: false }, out, el); })), out);
+        h('div', { class: 'actions' }, b(t('pcKeep'), 'quiet', () => { disarm(); draw(); }), b(t('pcYes'), 'danger', (el) => { if (!confirm(t('pcSure'))) return; disarm(); sendCmd('pc_shutdown', { force: false }, out, el); })), out);
     };
     draw();
     // live said busy: list what runs and ask once more (as live); yes -> force
@@ -1147,7 +1147,7 @@
     const link = (href, label) => h('a', { href }, h('span', {}, label), h('span', { class: 'muted' }, '›'));
     return [h('h1', {}, t('moreTitle')),
       estopCard(td, cmds),
-      h('div', { class: 'card list' }, link('#tasks', t('tasks')), own ? link('#mizan', t('mzLink')) : null, own ? link('#notify', t('ntTitle')) : null, own ? link('#pcs', t('pcTitle')) : null),
+      h('div', { class: 'card list' }, link('#tasks', t('tasks')), own ? link('#mizan', t('mzLink')) : null, own ? link('#notify', t('ntTitle')) : null, own ? link('#pcs', t('phTitle')) : null),
       h('div', { class: 'card' }, h('div', { class: 'row' }, h('span', {}, t('laptopSync')), syncPill(s))),
       h('div', { class: 'card' }, h('div', { class: 'row' }, h('span', {}, t('language')), h('button', { class: 'quiet', type: 'button', onclick: toggleLang }, lang === 'ar' ? 'English' : 'عربي'))),
       h('div', { class: 'card' }, h('div', { class: 'row' }, h('span', {}, t('signOut')), h('button', { class: 'quiet', type: 'button', onclick: async () => { try { await pushStop(); } catch (e) { /* sign out anyway */ } sb.auth.signOut(); } }, t('signOut')))),
@@ -1356,12 +1356,12 @@
   // ---------------- shut the pharmacy PCs down (v36) ----------------
   // No laptop in between: the "pc" edge function sends a signed message over a public relay; the PCs know nothing about this project.
   // The order rule (second PC first, then the Eplus one) is kept by the database, not here.
-  Object.assign(X.en, { pcTitle: 'Shut the pharmacy PCs down', pcOn: 'On', pcAsk: 'Asking…', pcQuiet: 'No answer', pcNot: 'Not connected yet', pcSeen: 'Last answer', pcAll: 'Shut both PCs down', pcSec: 'Shut only the second PC', pcMain: 'The second PC is off: shut the main one',
+  Object.assign(X.en, { pcSure: 'Last check: shut THIS LAPTOP down? This is not the pharmacy PCs.', phTitle: 'Shut the pharmacy PCs down', pcOn: 'On', pcAsk: 'Asking…', pcQuiet: 'No answer', pcNot: 'Not connected yet', pcSeen: 'Last answer', pcAll: 'Shut both PCs down', pcSec: 'Shut only the second PC', pcMain: 'The second PC is off: shut the main one',
     pcAskAll: 'The second PC is shut down first, then the main one (Eplus). Anything open and not saved is lost.\n\nIs all Eplus work finished?', pcAskSec: 'Shut the second PC down? Anything open and not saved on it is lost.',
     pcAskMain: 'Are you sure the second PC is really off? The main PC (Eplus) shuts down now and anything not saved is lost.\n\nIs all Eplus work finished?', pcText: 'The second PC goes first, then the main one a minute later. A PC that does not take the order within 2 minutes stays on.',
     pcS_waiting: 'Waiting for the second PC', pcS_sent: 'Order sent', pcS_shutting_down: 'Shutting down', pcS_failed: 'The PC could not shut down', pcS_canceled: 'Stopped: the second PC did not shut down', pcS_expired: 'Not done: the PC did not answer in time',
     pcAgain: 'Ask again' });
-  Object.assign(X.ar, { pcTitle: 'اقفل أجهزة الصيدلية', pcOn: 'شغال', pcAsk: 'بسأله…', pcQuiet: 'مش بيرد', pcNot: 'لسه ماتوصلش', pcSeen: 'آخر رد', pcAll: 'اقفل الجهازين', pcSec: 'اقفل الجهاز الثاني بس', pcMain: 'الثاني مقفول، اقفل الرئيسي',
+  Object.assign(X.ar, { pcSure: 'آخر تأكيد: تقفل اللابتوب نفسه؟ ده مش أجهزة الصيدلية.', phTitle: 'اقفل أجهزة الصيدلية', pcOn: 'شغال', pcAsk: 'بسأله…', pcQuiet: 'مش بيرد', pcNot: 'لسه ماتوصلش', pcSeen: 'آخر رد', pcAll: 'اقفل الجهازين', pcSec: 'اقفل الجهاز الثاني بس', pcMain: 'الثاني مقفول، اقفل الرئيسي',
     pcAskAll: 'الجهاز الثاني هيتقفل الأول، وبعده الرئيسي (بتاع Eplus). أي حاجة مفتوحة ومش محفوظة هتضيع.\n\nشغل Eplus كله خلص؟', pcAskSec: 'تقفل الجهاز الثاني؟ أي حاجة مفتوحة عليه ومش محفوظة هتضيع.',
     pcAskMain: 'متأكد إن الجهاز الثاني مقفول فعلا؟ الجهاز الرئيسي (بتاع Eplus) هيتقفل دلوقتي وأي حاجة مش محفوظة هتضيع.\n\nشغل Eplus كله خلص؟', pcText: 'الثاني بيتقفل الأول، والرئيسي بعده بدقيقة. الجهاز اللي مايستلمش الأمر خلال دقيقتين بيفضل شغال.',
     pcS_waiting: 'مستني الجهاز الثاني', pcS_sent: 'الأمر اتبعت', pcS_shutting_down: 'بيقفل', pcS_failed: 'الجهاز ماعرفش يقفل', pcS_canceled: 'وقف: الجهاز الثاني ماقفلش', pcS_expired: 'ماتنفذش: الجهاز ماردش في الوقت',
@@ -1381,7 +1381,7 @@
       .then(() => { if (location.hash === '#pcs') route(true); });
   }
   async function pcsView() {
-    const head = [h('a', { href: '#more', class: 'muted' }, t('back')), h('h1', {}, t('pcTitle'))];
+    const head = [h('a', { href: '#more', class: 'muted' }, t('back')), h('h1', {}, t('phTitle'))];
     if (!(await isOwner())) return [...head, h('div', { class: 'card' }, t('ntOwner'))];
     if (!pcPing || (pcPing.on && Date.now() - pcPing.local > 60000)) pcAskNow();
     const D = await q(sb.rpc('api_pcs')), asking = !pcPing.on, ms = (x) => (x ? new Date(x).getTime() : 0);
