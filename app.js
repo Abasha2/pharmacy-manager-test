@@ -134,7 +134,7 @@
   const sortCards = (cs) => cs.sort((a, b) => (RANK[a.kind] || 9) - (RANK[b.kind] || 9) || String((b.context || {}).at || b.source_at || '').localeCompare(String((a.context || {}).at || a.source_at || '')));
   const syncPill = (s) => { if (!s) return pill(t('notYetSync'), 'warn'); const age = (Date.now() - new Date(s.at).getTime()) / 1000; return pill(fmtTime(s.at), age < 90 ? 'ok' : 'bad'); };
   function setDot(s) { const age = s ? (Date.now() - new Date(s.at).getTime()) / 1000 : 1e9; $('#dot').className = 'dot ' + (age < 90 ? 'ok' : age < 600 ? 'warn' : 'bad'); }
-  function setBadge(n) { const b = $('#apprBadge'); if (n) { b.textContent = n; b.classList.remove('hidden'); } else b.classList.add('hidden'); }
+  function setBadge(n) { if ('setAppBadge' in navigator && pushFlag()) (n ? navigator.setAppBadge(n) : navigator.clearAppBadge()).catch(() => {}); const b = $('#apprBadge'); if (n) { b.textContent = n; b.classList.remove('hidden'); } else b.classList.add('hidden'); }
 
   // ---------------- views ----------------
   const testNote = () => null;     // 17/12: the page is the daily app now (no TEST footer)
@@ -152,7 +152,7 @@
     const n = (k) => cards.filter((c) => c.kind === k).length;
     const parts = [[n('request') + n('check') + n('dontorder'), 'dReq'], [n('question'), 'dQ'], [n('approval'), 'dAppr'], [n('urgent') + n('missed') + n('held'), 'dMsg'], [n('run') + n('invoices'), 'dRun']]
       .filter(([c]) => c > 0).map(([c, k]) => c + ' ' + t(k)).join(' · ');
-    const H = r.health || { ok: true, problems: [] }, P = arr(H.problems), ord = r.order, rep = r.report, push = r.push || {};
+    const H = r.health || { ok: true, problems: [] }, P = arr(H.problems), ord = r.order, rep = r.report, pushOn = pushFlag();
     const orderStatus = ord ? runStatus(ord) : (r.ordering && r.ordering.paused ? pill(t('orderingPaused'), 'warn') : pill(t('notYet'), ''));
     const has = r && r.at;
     return [
@@ -179,8 +179,8 @@
             h('div', {}, h('b', {}, rep.confirmed), h('span', {}, t('sConfirmed'))),
             h('div', {}, h('b', {}, rep.pendingDeliveries), h('span', {}, t('sPending')))) : null,
           btn(t('open'), 'quiet', '#report')) : null,
-        has ? widget((push.live ? 'good' : 'warn') + ' i-bell', '#today', t('notifications'), pill(push.live ? t('on') : t('off'), push.live ? 'ok' : 'warn'),
-          sum(push.live ? (push.devices + ' ' + t('devicesWord')) : t('notifSetup'))) : null,
+        widget((pushOn ? 'good' : 'warn') + ' i-bell', '#notify', t('notifications'), pill(pushOn ? t('on') : t('off'), pushOn ? 'ok' : 'warn'),
+          sum(pushOn ? t('ntReady') : t('ntTap'))),
         widget((s && (Date.now() - new Date(s.at).getTime()) < 90000 ? 'good' : 'alert') + ' i-monitor', '#more', t('laptopSync'), syncPill(s),
           sum(s && s.info ? (s.info.tasks + ' ' + t('tasks')) : null))),
       has ? pcCard(r.shutdownAt, r.laptop || {}, cmds) : null,
@@ -1147,10 +1147,10 @@
     const link = (href, label) => h('a', { href }, h('span', {}, label), h('span', { class: 'muted' }, '›'));
     return [h('h1', {}, t('moreTitle')),
       estopCard(td, cmds),
-      h('div', { class: 'card list' }, link('#tasks', t('tasks')), own ? link('#mizan', t('mzLink')) : null),
+      h('div', { class: 'card list' }, link('#tasks', t('tasks')), own ? link('#mizan', t('mzLink')) : null, own ? link('#notify', t('ntTitle')) : null),
       h('div', { class: 'card' }, h('div', { class: 'row' }, h('span', {}, t('laptopSync')), syncPill(s))),
       h('div', { class: 'card' }, h('div', { class: 'row' }, h('span', {}, t('language')), h('button', { class: 'quiet', type: 'button', onclick: toggleLang }, lang === 'ar' ? 'English' : 'عربي'))),
-      h('div', { class: 'card' }, h('div', { class: 'row' }, h('span', {}, t('signOut')), h('button', { class: 'quiet', type: 'button', onclick: () => sb.auth.signOut() }, t('signOut')))),
+      h('div', { class: 'card' }, h('div', { class: 'row' }, h('span', {}, t('signOut')), h('button', { class: 'quiet', type: 'button', onclick: async () => { try { await pushStop(); } catch (e) { /* sign out anyway */ } sb.auth.signOut(); } }, t('signOut')))),
       testNote()];
   }
 
@@ -1288,7 +1288,72 @@
       arr(D.notes).length ? [h('h1', {}, t('mzNotes')), arr(D.notes).map((n) => h('div', { class: 'card' }, h('h2', {}, n.topic), h('p', {}, n.body), h('p', { class: 'muted small' }, n.at)))] : null];
   }
 
-  const routes = { today, decide, orders, inbox, ai, eplus: eplusView, more, tasks, report, mizan };
+  // ---------------- phone notifications (v35) ----------------
+  // The phone's subscription is kept in Supabase by the "push" function, which sends every new row of public.notify.
+  // iPhone: works only from the Home Screen icon (iOS 16.4+); in Safari itself the browser has no push at all.
+  Object.assign(X.en, { ntTitle: 'Notifications', ntOn: 'Turn on notifications', ntTest: 'Send a test', ntOff: 'Turn off', ntThis: 'This phone', ntWhat: 'New questions and Decide cards, finished or failed runs, and system problems.',
+    ntHome: 'Open the page from its Home Screen icon first: in Safari tap Share, then "Add to Home Screen", open it from the new icon and come back here.', ntNo: 'This browser does not support notifications.',
+    ntDenied: 'Notifications are blocked for this page. On the iPhone: Settings, Notifications, Manager, Allow Notifications. Then come back here.', ntSent: 'Test sent. It arrives within a few seconds.',
+    ntFail: 'Did not work', ntOwner: 'Only for the owner.', ntLast: 'Last delivered', ntTap: 'Off. Tap to turn on.', ntReady: 'On for this phone.' });
+  Object.assign(X.ar, { ntTitle: 'الإشعارات', ntOn: 'شغّل الإشعارات', ntTest: 'ابعت تجربة', ntOff: 'اقفل الإشعارات', ntThis: 'الموبايل ده', ntWhat: 'الأسئلة وكروت القرار الجديدة، والشغل اللي خلص أو وقف، ومشاكل النظام.',
+    ntHome: 'افتح الصفحة من الأيقونة على الشاشة الرئيسية الأول: من سفاري دوس مشاركة، وبعدين "إضافة إلى الشاشة الرئيسية"، وافتحها من الأيقونة الجديدة وارجع هنا.', ntNo: 'المتصفح ده مش بيدعم الإشعارات.',
+    ntDenied: 'الإشعارات مقفولة للصفحة دي. من الآيفون: الإعدادات، الإشعارات، Manager، السماح بالإشعارات. وبعدين ارجع هنا.', ntSent: 'التجربة اتبعتت. هتوصل خلال ثواني.',
+    ntFail: 'مانفعش', ntOwner: 'للمدير بس.', ntLast: 'آخر إشعار وصل', ntTap: 'مقفولة. دوس عشان تشغلها.', ntReady: 'شغالة على الموبايل ده.' });
+  const pushOk = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+  const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const pushFlag = () => pushOk && Notification.permission === 'granted' && localStorage.getItem('pushOn') === '1';
+  async function pushCall(body) {
+    const { data, error } = await sb.functions.invoke('push', { method: 'POST', body });
+    if (error) { let m = ''; try { m = (await error.context.json()).error; } catch (e) { /* not JSON */ } throw new Error(m || error.message); }
+    return data;
+  }
+  const swReg = async () => { await navigator.serviceWorker.register('sw.js'); return navigator.serviceWorker.ready; };
+  const curSub = async () => { const r = await navigator.serviceWorker.getRegistration(); return r ? r.pushManager.getSubscription() : null; };
+  const unb64u = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
+  async function pushRegister() {
+    const reg = await swReg(), { publicKey } = await pushCall({ action: 'key' }), want = unb64u(publicKey);
+    let s = await reg.pushManager.getSubscription();
+    const have = s && s.options && s.options.applicationServerKey ? new Uint8Array(s.options.applicationServerKey) : null;
+    if (s && have && !(have.length === want.length && have.every((v, i) => v === want[i]))) { await s.unsubscribe(); s = null; }     // made for another key
+    if (!s) s = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: want });
+    const j = s.toJSON();
+    await pushCall({ action: 'subscribe', endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth, device: isIOS ? 'iPhone' : (navigator.platform || '') });
+    localStorage.setItem('pushOn', '1');
+  }
+  async function pushStop() {
+    localStorage.removeItem('pushOn');
+    if (!pushOk) return;
+    const s = await curSub(); if (!s) return;
+    try { await pushCall({ action: 'unsubscribe', endpoint: s.endpoint }); } finally { await s.unsubscribe(); }
+  }
+  // once per page load: iOS may drop or change a subscription quietly, so an "on" phone registers itself again
+  let pushKept = false;
+  function pushKeep() { if (pushKept || !pushFlag()) return; pushKept = true; pushRegister().catch(() => { pushKept = false; }); }
+  if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', (e) => { const g = e.data && e.data.go; if (routes[g]) { if (location.hash === '#' + g) route(); else location.hash = g; } });
+  async function notifyView() {
+    const head = [h('a', { href: '#more', class: 'muted' }, t('back')), h('h1', {}, t('ntTitle'))];
+    const note = (k, cls) => h('div', { class: 'card' }, h('p', { class: cls || '', dir: 'auto' }, t(k)));
+    if (!(await isOwner())) return [...head, note('ntOwner')];
+    if (!pushOk) return [...head, note(isIOS ? 'ntHome' : 'ntNo')];
+    if (Notification.permission === 'denied') return [...head, note('ntDenied')];
+    const sub = pushFlag() ? await curSub() : null;
+    let st = null; if (sub) { try { st = await pushCall({ action: 'status', endpoint: sub.endpoint }); } catch (e) { /* shown as registered on this phone only */ } }
+    const on = !!sub && !(st && !st.me), out = h('div', { class: 'small', dir: 'auto' });
+    const act = (label, cls, fn) => h('button', { class: cls, type: 'button', onclick: async (e) => {
+      const b = e.currentTarget; b.disabled = true; writes++; out.className = 'small muted'; out.textContent = '…';
+      try { await fn(); } catch (x) { out.className = 'small bad'; out.textContent = t('ntFail') + ': ' + (isNetErr(x) ? t('phoneOff') : x.message); } finally { writes--; b.disabled = false; } } }, label);
+    return [...head, h('div', { class: 'card' },
+      h('div', { class: 'row' }, h('strong', {}, t('ntThis')), pill(on ? t('on') : t('off'), on ? 'ok' : 'warn')),
+      h('p', { class: 'small muted', dir: 'auto' }, t('ntWhat')),
+      st && st.me && st.me.last_ok ? h('p', { class: 'small muted' }, t('ntLast') + ': ' + fmtTime(st.me.last_ok)) : null,
+      h('div', { class: 'actions' },
+        on ? [act(t('ntTest'), 'primary', async () => { await pushCall({ action: 'test', endpoint: sub.endpoint }); out.className = 'small ok'; out.textContent = t('ntSent'); }),
+          act(t('ntOff'), 'quiet', async () => { await pushStop(); route(); })]
+          // the permission question must be the first thing after the tap (iOS)
+          : act(t('ntOn'), 'primary', async () => { const p = await Notification.requestPermission(); if (p === 'granted') await pushRegister(); route(); })), out)];
+  }
+
+  const routes = { today, decide, orders, inbox, ai, eplus: eplusView, more, tasks, report, mizan, notify: notifyView };
   let busy = false, again = false, retryT = null, pollT = null;
   // v25: one timer for the "still working" re-read of the AI and Eplus chats (each redraw used to add another)
   const pollSoon = (hash) => { clearTimeout(pollT); pollT = setTimeout(() => { pollT = null; if (location.hash === hash) route(true); }, 3000); };
@@ -1299,7 +1364,7 @@
     busy = true;
     const name = (location.hash || '#today').slice(1);
     const fn = routes[name] || today;
-    document.querySelectorAll('.tabs a').forEach((a) => a.classList.toggle('on', a.dataset.tab === name || ((name === 'tasks' || name === 'mizan') && a.dataset.tab === 'more') || (name === 'eplus' && a.dataset.tab === 'ai')));
+    document.querySelectorAll('.tabs a').forEach((a) => a.classList.toggle('on', a.dataset.tab === name || ((name === 'tasks' || name === 'mizan' || name === 'notify') && a.dataset.tab === 'more') || (name === 'eplus' && a.dataset.tab === 'ai')));
     const y = window.scrollY;
     if (!soft) view.replaceChildren(h('p', { class: 'muted' }, t('loading')));
     try { const out = await fn(); view.replaceChildren(...[out].flat(Infinity).filter((x) => x !== null && x !== undefined && x !== false)); if (soft) window.scrollTo(0, y); }
@@ -1329,7 +1394,7 @@
     if (!session) { authed = false; if (chan) { sb.removeChannel(chan); chan = null; } showLogin(); return; }
     if (ev === 'TOKEN_REFRESHED') return;
     if (authed) { if (!chan) subscribe(); route(true); return; }
-    authed = true; $('#tabs').classList.remove('hidden'); subscribe(); route();
+    authed = true; $('#tabs').classList.remove('hidden'); subscribe(); route(); pushKeep();
   });
   // 17/12: a clear banner when the laptop link is stale (bridge silent > 2 min) or the live app behind it stopped answering
   // v25: the same check also notices when THIS PHONE cannot reach the server (no network, or the sign-in is no longer
