@@ -1147,7 +1147,7 @@
     const link = (href, label) => h('a', { href }, h('span', {}, label), h('span', { class: 'muted' }, '›'));
     return [h('h1', {}, t('moreTitle')),
       estopCard(td, cmds),
-      h('div', { class: 'card list' }, link('#tasks', t('tasks')), own ? link('#mizan', t('mzLink')) : null, own ? link('#notify', t('ntTitle')) : null),
+      h('div', { class: 'card list' }, link('#tasks', t('tasks')), own ? link('#mizan', t('mzLink')) : null, own ? link('#notify', t('ntTitle')) : null, own ? link('#pcs', t('pcTitle')) : null),
       h('div', { class: 'card' }, h('div', { class: 'row' }, h('span', {}, t('laptopSync')), syncPill(s))),
       h('div', { class: 'card' }, h('div', { class: 'row' }, h('span', {}, t('language')), h('button', { class: 'quiet', type: 'button', onclick: toggleLang }, lang === 'ar' ? 'English' : 'عربي'))),
       h('div', { class: 'card' }, h('div', { class: 'row' }, h('span', {}, t('signOut')), h('button', { class: 'quiet', type: 'button', onclick: async () => { try { await pushStop(); } catch (e) { /* sign out anyway */ } sb.auth.signOut(); } }, t('signOut')))),
@@ -1353,7 +1353,69 @@
           : act(t('ntOn'), 'primary', async () => { const p = await Notification.requestPermission(); if (p === 'granted') await pushRegister(); route(); })), out)];
   }
 
-  const routes = { today, decide, orders, inbox, ai, eplus: eplusView, more, tasks, report, mizan, notify: notifyView };
+  // ---------------- shut the pharmacy PCs down (v36) ----------------
+  // No laptop in between: the "pc" edge function sends a signed message over a public relay; the PCs know nothing about this project.
+  // The order rule (second PC first, then the Eplus one) is kept by the database, not here.
+  Object.assign(X.en, { pcTitle: 'Shut the pharmacy PCs down', pcOn: 'On', pcAsk: 'Asking…', pcQuiet: 'No answer', pcNot: 'Not connected yet', pcSeen: 'Last answer', pcAll: 'Shut both PCs down', pcSec: 'Shut only the second PC', pcMain: 'The second PC is off: shut the main one',
+    pcAskAll: 'The second PC is shut down first, then the main one (Eplus). Anything open and not saved is lost.\n\nIs all Eplus work finished?', pcAskSec: 'Shut the second PC down? Anything open and not saved on it is lost.',
+    pcAskMain: 'Are you sure the second PC is really off? The main PC (Eplus) shuts down now and anything not saved is lost.\n\nIs all Eplus work finished?', pcText: 'The second PC goes first, then the main one a minute later. A PC that does not take the order within 2 minutes stays on.',
+    pcS_waiting: 'Waiting for the second PC', pcS_sent: 'Order sent', pcS_shutting_down: 'Shutting down', pcS_failed: 'The PC could not shut down', pcS_canceled: 'Stopped: the second PC did not shut down', pcS_expired: 'Not done: the PC did not answer in time',
+    pcAgain: 'Ask again' });
+  Object.assign(X.ar, { pcTitle: 'اقفل أجهزة الصيدلية', pcOn: 'شغال', pcAsk: 'بسأله…', pcQuiet: 'مش بيرد', pcNot: 'لسه ماتوصلش', pcSeen: 'آخر رد', pcAll: 'اقفل الجهازين', pcSec: 'اقفل الجهاز الثاني بس', pcMain: 'الثاني مقفول، اقفل الرئيسي',
+    pcAskAll: 'الجهاز الثاني هيتقفل الأول، وبعده الرئيسي (بتاع Eplus). أي حاجة مفتوحة ومش محفوظة هتضيع.\n\nشغل Eplus كله خلص؟', pcAskSec: 'تقفل الجهاز الثاني؟ أي حاجة مفتوحة عليه ومش محفوظة هتضيع.',
+    pcAskMain: 'متأكد إن الجهاز الثاني مقفول فعلا؟ الجهاز الرئيسي (بتاع Eplus) هيتقفل دلوقتي وأي حاجة مش محفوظة هتضيع.\n\nشغل Eplus كله خلص؟', pcText: 'الثاني بيتقفل الأول، والرئيسي بعده بدقيقة. الجهاز اللي مايستلمش الأمر خلال دقيقتين بيفضل شغال.',
+    pcS_waiting: 'مستني الجهاز الثاني', pcS_sent: 'الأمر اتبعت', pcS_shutting_down: 'بيقفل', pcS_failed: 'الجهاز ماعرفش يقفل', pcS_canceled: 'وقف: الجهاز الثاني ماقفلش', pcS_expired: 'ماتنفذش: الجهاز ماردش في الوقت',
+    pcAgain: 'اسأل تاني' });
+  const pcErr = (m) => (lang !== 'ar' ? m : ({ 'already sent, waiting for the PC': 'الأمر اتبعت قبل كده ومستني الجهاز.', 'the secondary PC must be shut down first': 'لازم الجهاز الثاني يتقفل الأول.', 'the main PC is not connected yet': 'الجهاز الرئيسي لسه ماتوصلش.',
+    'the secondary PC is not connected yet': 'الجهاز الثاني لسه ماتوصلش.' })[m] || m);
+  async function pcCall(body) {
+    const { data, error } = await sb.functions.invoke('pc', { method: 'POST', body });
+    if (error) { let m = ''; try { m = (await error.context.json()).error; } catch (e) { /* not JSON */ } throw new Error(m || error.message); }
+    return data;
+  }
+  let pcPing = null, pcT = null;     // pcPing = { local, on: null while asking, then the PCs that answered }
+  const pcLater = (ms) => { clearTimeout(pcT); pcT = setTimeout(() => { if (location.hash === '#pcs') route(true); }, ms); };
+  function pcAskNow() {
+    const p = pcPing = { local: Date.now(), on: null, err: '' };
+    pcCall({ action: 'ping' }).then((r) => { p.on = arr(r.on); p.err = arr(r.errors)[0] || ''; }, (e) => { p.on = []; p.err = isNetErr(e) ? t('phoneOff') : e.message; })
+      .then(() => { if (location.hash === '#pcs') route(true); });
+  }
+  async function pcsView() {
+    const head = [h('a', { href: '#more', class: 'muted' }, t('back')), h('h1', {}, t('pcTitle'))];
+    if (!(await isOwner())) return [...head, h('div', { class: 'card' }, t('ntOwner'))];
+    if (!pcPing || (pcPing.on && Date.now() - pcPing.local > 60000)) pcAskNow();
+    const D = await q(sb.rpc('api_pcs')), asking = !pcPing.on, ms = (x) => (x ? new Date(x).getTime() : 0);
+    const last = {}; arr(D.commands).forEach((c) => { last[c.pc_id] = c; });
+    const P = {}; arr(D.pcs).forEach((p) => { P[p.id] = p; });
+    const live = (c) => !!c && (c.state === 'waiting' || c.state === 'sent');
+    const off = (p) => { const c = last[p.id]; return !!c && c.state === 'shutting_down' && ms(p.last_seen) <= ms(c.updated_at); };
+    const up = (p) => !off(p) && !asking && pcPing.on.includes(p.id);
+    const busyCmd = arr(D.commands).some(live);
+    if (busyCmd) pcLater(5000);     // the realtime event redraws sooner; this only catches an order that ran out
+    const out = h('div', { class: 'small', dir: 'auto' });
+    const act = (label, cls, ask, fn) => h('button', { class: cls, type: 'button', disabled: busyCmd, onclick: async (e) => {
+      if (ask && !confirm(ask)) return;
+      const b = e.currentTarget; b.disabled = true; writes++; out.className = 'small muted'; out.textContent = '…';
+      try { await fn(); route(true); } catch (x) { out.className = 'small bad'; out.textContent = t('ntFail') + ': ' + (isNetErr(x) ? t('phoneOff') : pcErr(x.message)); b.disabled = false; } finally { writes--; } } }, label);
+    const shut = (which, secOff) => () => pcCall({ action: 'shutdown', which, eplusDone: which !== 'secondary', secondaryOff: !!secOff });
+    const state = (p) => (off(p) ? pill(t('off')) : asking ? pill(t('pcAsk')) : up(p) ? pill(t('pcOn'), 'ok') : !p.last_seen ? pill(t('pcNot')) : pill(t('pcQuiet'), 'warn'));
+    const cmdLine = (p) => { const c = last[p.id];
+      if (!c || (!live(c) && ms(D.now) - ms(c.created_at) > 12 * 3600000)) return null;
+      return h('p', { class: 'small ' + (live(c) ? 'muted' : c.state === 'shutting_down' ? 'ok' : 'bad') }, t('pcS_' + c.state) + ' · ' + fmtTime(c.updated_at)); };
+    const S = P.secondary || {}, M = P.main || {}, sIn = !!S.last_seen, mIn = !!M.last_seen, secGone = !asking && !up(S);
+    return [...head,
+      arr(D.pcs).map((p) => h('div', { class: 'card' }, h('div', { class: 'row' }, h('strong', {}, p.name), state(p)),
+        p.last_seen ? h('p', { class: 'small muted' }, t('pcSeen') + ': ' + fmtTime(p.last_seen)) : null, cmdLine(p))),
+      h('div', { class: 'card' }, h('p', { class: 'small muted', dir: 'auto' }, t('pcText')),
+        !asking && pcPing.err ? h('p', { class: 'small bad', dir: 'auto' }, t('ntFail') + ': ' + pcPing.err) : null,
+        h('div', { class: 'actions' },
+          sIn && mIn && !secGone ? act(t('pcAll'), 'danger', t('pcAskAll'), shut('all')) : null,
+          mIn && secGone && !off(M) ? act(t('pcMain'), 'danger', t('pcAskMain'), shut('main', true)) : null,
+          sIn && !off(S) ? act(t('pcSec'), 'quiet', t('pcAskSec'), shut('secondary')) : null,
+          act(t('pcAgain'), 'quiet', null, async () => { pcPing = null; }))), out];
+  }
+
+  const routes = { today, decide, orders, inbox, ai, eplus: eplusView, more, tasks, report, mizan, notify: notifyView, pcs: pcsView };
   let busy = false, again = false, retryT = null, pollT = null;
   // v25: one timer for the "still working" re-read of the AI and Eplus chats (each redraw used to add another)
   const pollSoon = (hash) => { clearTimeout(pollT); pollT = setTimeout(() => { pollT = null; if (location.hash === hash) route(true); }, 3000); };
@@ -1364,7 +1426,7 @@
     busy = true;
     const name = (location.hash || '#today').slice(1);
     const fn = routes[name] || today;
-    document.querySelectorAll('.tabs a').forEach((a) => a.classList.toggle('on', a.dataset.tab === name || ((name === 'tasks' || name === 'mizan' || name === 'notify') && a.dataset.tab === 'more') || (name === 'eplus' && a.dataset.tab === 'ai')));
+    document.querySelectorAll('.tabs a').forEach((a) => a.classList.toggle('on', a.dataset.tab === name || ((name === 'tasks' || name === 'mizan' || name === 'notify' || name === 'pcs') && a.dataset.tab === 'more') || (name === 'eplus' && a.dataset.tab === 'ai')));
     const y = window.scrollY;
     if (!soft) view.replaceChildren(h('p', { class: 'muted' }, t('loading')));
     try { const out = await fn(); view.replaceChildren(...[out].flat(Infinity).filter((x) => x !== null && x !== undefined && x !== false)); if (soft) window.scrollTo(0, y); }
@@ -1383,6 +1445,8 @@
       .on('postgres_changes', { event: '*', schema: 'public', table: 'owner_command' }, () => { const n = (location.hash || '#today').slice(1); if (n === 'orders' || n === 'ai' || n === 'eplus' || n === 'today' || n === 'tasks' || n === 'more') route(true); })
       .on('postgres_changes', { event: '*', schema: 'public', table: 'card_action' }, () => { const n = (location.hash || '#today').slice(1); if (n === 'decide') route(true); })
       .on('postgres_changes', { event: '*', schema: 'public', table: 'task' }, () => { const n = (location.hash || '#today').slice(1); if (n === 'today' || n === 'tasks') route(true); })
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'pc' }, () => { if (location.hash === '#pcs') route(true); })
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'pc_command' }, () => { if (location.hash === '#pcs') route(true); })
       .on('postgres_changes', { event: '*', schema: 'public', table: 'bridge_status' }, (p) => { setDot(p.new); const n = (location.hash || '#today').slice(1); if (n === 'today' || n === 'more') route(true); })
       .subscribe();
   }
