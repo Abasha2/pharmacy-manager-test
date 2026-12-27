@@ -1242,7 +1242,7 @@
               : paid && n0(paid.paid) ? ': ' + nf(paid.paid) + ' · ' + (paid.paid_on || '') : '')),
         sub(t('mzRun') + ' (' + R.from + ' ← ' + R.to + ' · ' + t('mzDay').replace('{d}', R.days).replace('{n}', R.of) + ')'),
         kv(t('mzWithdrawn'), nf(R.withdrawn), nf(R.n) + ' ' + t('mzInv')), estRow(t('mzSoFar'), R.so_far),
-        has(R.projected) ? estRow(t('mzProj'), R.projected, R.proj_by === 'pace' ? t('mzByPace') : t('mzByLast')) : null,
+        has(R.projected) ? estRow(t('mzProj'), R.projected, R.proj_by === 'pace' ? t('mzByPace') : t('mzByLast')) : null, has(R.due) ? kv(t('mzDue'), R.due) : null,
         h('div', { class: 'row', style: 'margin-top:8px' }, h('span', {}, h('b', {}, t('mzCoDebt')), ' ', est()), h('b', {}, nf(cyDebt(y)))),
         y.basis ? h('p', { class: 'muted small' }, t('mzDiscRule') + ': ' + y.basis) : null);
     };
