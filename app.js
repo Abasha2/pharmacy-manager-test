@@ -34,6 +34,8 @@
       ovUnknown: 'النتيجة مش معروفة (مفيش رد). القايمة اتحدّثت: راجعها قبل ما تجرب تاني.', phoneOff: 'مفيش اتصال من الموبايل ده: اللي قدامك ممكن يكون قديم.' },
   };
   // v26 (19/12): the owner's balance screen (#mizan). Names come from the DB at run time, never from this file.
+  Object.assign(X.en, { coverDays: 'How many days of sales should the order cover?', coverHelp: '15 = the order tops the stock up to about 15 days of sales', coverRun: 'covers {d} days of sales' });
+  Object.assign(X.ar, { coverDays: 'الطلبية تكفي كام يوم بيع؟', coverHelp: '15 = الكمية تكمّل الرصيد لحوالي 15 يوم بيع', coverRun: 'تكفي {d} يوم بيع' });
   Object.assign(X.en, { mzTitle: 'Balance', mzLink: 'Balance', mzUpd: 'Last update', mzSheets: 'Monthly sheets', mzClaims: 'Company claims', mzPurch: 'Eplus purchases',
     mzOffices: 'Offices', mzNever: 'not yet', mzGeneral: 'Overall', mzYtd: 'Year to date', mzThisMonth: 'This month (still open)', mzSales: 'Sales', mzGross: 'Profit',
     mzCashDisc: 'Payment discount', mzNet: 'Net', mzFormula: 'Profit = sales × {m}% (Eplus average) + payment discounts from companies (EST) − salaries − pharmacy expenses',
@@ -652,7 +654,7 @@
     const p = x.params || {}, out = h('div', { class: 'small' }), seqs = arr(p.sequence).filter(Boolean);
     return h('div', { class: 'card rsec' },
       h('div', { class: 'row' }, h('strong', {}, x.task + ' · ' + t(SKILL_LABEL[x.skill] || x.skill || '')), h('span', {}, p.dryRun ? pill(t('testTag'), 'info') : null, ' ', statePill(x.state))),
-      seqs.length ? h('div', { class: 'small muted' }, seqs.join(' → ') + (p.supplyDays ? ' · ' + p.supplyDays + ' ' + t('daysWord') : '')) : null,
+      seqs.length ? h('div', { class: 'small muted' }, seqs.join(' → ') + (p.supplyDays ? ' · ' + p.supplyDays + ' ' + t('daysWord') : '') + (p.coverDays ? ' · ' + t('coverRun').replace('{d}', p.coverDays) : '')) : null,
       p.note ? h('div', { class: 'small muted', dir: 'auto' }, p.note) : null,
       arr(x.events).filter((e) => e.event !== 'created').map((e) => h('div', { class: 'rline small' }, h('span', { class: 'muted' }, fmtTime(e.at) + ' · '), h('span', { dir: 'auto' }, e.text || e.event))),
       x.summary && FINAL.includes(x.state) ? h('div', { class: 'small', dir: 'auto' }, x.summary) : null,
@@ -673,10 +675,13 @@
     note.addEventListener('input', dirty); dry.addEventListener('change', dirty);
     const SENDS = ['order', 'close'];
     const start = (skill, params, btn) => { if (SENDS.includes(skill) && blocked(out)) return; if (SENDS.includes(skill) && !dry.checked && !confirm(t(skill === 'order' ? 'startOrder' : 'closeDay') + ': ' + t('confirmSendRun'))) return; delete view.dataset.dirty; params.note = note.value.trim(); params.dryRun = dry.checked; sendCmd('skill_start', { skill, params }, out, btn); };
-    let days = 8;
-    const DAYS = [3, 5, 8, 10];
-    const dayBtns = DAYS.map((dd) => h('button', { type: 'button', class: dd === days ? 'primary' : 'quiet', 'aria-pressed': dd === days ? 'true' : 'false', onclick: () => { dirty(); days = dd; dayBtns.forEach((b, i) => { const on = DAYS[i] === dd; b.className = on ? 'primary' : 'quiet'; b.setAttribute('aria-pressed', on ? 'true' : 'false'); }); } }, String(dd)));
-    const daysRow = h('div', { class: 'daysrow' }, h('label', { class: 'small' }, t('supplyDays')), h('div', { class: 'daybtns', role: 'group', 'aria-label': t('supplyDays') }, dayBtns, h('span', { class: 'small muted' }, t('daysWord'))));
+    let days = 8, cover = 15;     // days = which items enter the reorder report; cover = how many days of sales the quantity lasts (29/12)
+    const pickRow = (label, LIST, def, set, help) => {
+      const btns = LIST.map((dd) => h('button', { type: 'button', class: dd === def ? 'primary' : 'quiet', 'aria-pressed': dd === def ? 'true' : 'false', onclick: () => { dirty(); set(dd); btns.forEach((b, i) => { const on = LIST[i] === dd; b.className = on ? 'primary' : 'quiet'; b.setAttribute('aria-pressed', on ? 'true' : 'false'); }); } }, String(dd)));
+      return h('div', { class: 'daysrow' }, h('label', { class: 'small' }, t(label)), h('div', { class: 'daybtns', role: 'group', 'aria-label': t(label) }, btns, h('span', { class: 'small muted' }, t('daysWord'))), help ? h('div', { class: 'small muted' }, t(help)) : null);
+    };
+    const daysRow = pickRow('supplyDays', [3, 5, 8, 10], days, (v) => { days = v; });
+    const coverRow = pickRow('coverDays', [10, 15, 20, 30], cover, (v) => { cover = v; }, 'coverHelp');
     const MAIN = arr(d.mainSup), ALL = arr(d.allOrder);
     const sunday = new Date().toLocaleDateString('en-US', tz({ weekday: 'long' })) === 'Sunday';
     let seq = arr(d.defaultSeq).filter((x) => !(sunday && x === d.sundaySkip));
@@ -684,7 +689,7 @@
     const chipWrap = h('div', { class: 'seqchips', role: 'group', 'aria-label': t('seqLabel') });
     const startBtn = h('button', { class: 'primary', type: 'button', disabled: busy || linkDown, onclick: (e) => {
       if (!seq.length) return; const sq = seq.slice();
-      start('order', { firstSupplier: sq[0], sequence: sq, skip: MAIN.filter((x) => !sq.includes(x)), supplyDays: days }, e.target); } }, t('startOrder'));
+      start('order', { firstSupplier: sq[0], sequence: sq, skip: MAIN.filter((x) => !sq.includes(x)), supplyDays: days, coverDays: cover }, e.target); } }, t('startOrder'));
     const draw = () => {
       chipWrap.replaceChildren(...ALL.map((sname) => {
         const n = seq.indexOf(sname) + 1;
@@ -696,7 +701,7 @@
     };
     draw();
     const clearBtn = h('button', { class: 'ghost seqclear', type: 'button', onclick: () => { dirty(); seq = []; draw(); } }, t('seqClear'));
-    const orderForm = h('details', { class: 'rdetails', open: !busy }, h('summary', {}, t('startOrder')), daysRow,
+    const orderForm = h('details', { class: 'rdetails', open: !busy }, h('summary', {}, t('startOrder')), daysRow, coverRow,
       h('div', { class: 'row' }, h('label', {}, t('seqLabel')), clearBtn), chipWrap, preview, h('div', { class: 'actions' }, startBtn));
     const simple = (skill, key) => h('button', { class: 'quiet', type: 'button', disabled: busy || (linkDown && SENDS.includes(skill)), onclick: (e) => start(skill, {}, e.target) }, t(key));
     return [
