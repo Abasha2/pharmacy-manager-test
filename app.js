@@ -34,8 +34,8 @@
       ovUnknown: 'النتيجة مش معروفة (مفيش رد). القايمة اتحدّثت: راجعها قبل ما تجرب تاني.', phoneOff: 'مفيش اتصال من الموبايل ده: اللي قدامك ممكن يكون قديم.' },
   };
   // v26 (19/12): the owner's balance screen (#mizan). Names come from the DB at run time, never from this file.
-  Object.assign(X.en, { coverDays: 'How many days of sales should the order cover?', coverHelp: '15 = the order tops the stock up to about 15 days of sales', coverRun: 'covers {d} days of sales' });
-  Object.assign(X.ar, { coverDays: 'الطلبية تكفي كام يوم بيع؟', coverHelp: '15 = الكمية تكمّل الرصيد لحوالي 15 يوم بيع', coverRun: 'تكفي {d} يوم بيع' });
+  Object.assign(X.en, { supplyDays: 'Items whose stock lasts less than how many days?', coverDays: 'How many days of sales should the order cover?', coverHelp: '15 = the order tops the stock up to about 15 days of sales', coverRun: 'covers {d} days of sales' });
+  Object.assign(X.ar, { supplyDays: 'الأصناف اللي رصيدها يكفي أقل من كام يوم؟', coverDays: 'الطلبية تكفي كام يوم بيع؟', coverHelp: '15 = الكمية تكمّل الرصيد لحوالي 15 يوم بيع', coverRun: 'تكفي {d} يوم بيع' });
   Object.assign(X.en, { mzTitle: 'Balance', mzLink: 'Balance', mzUpd: 'Last update', mzSheets: 'Monthly sheets', mzClaims: 'Company claims', mzPurch: 'Eplus purchases',
     mzOffices: 'Offices', mzNever: 'not yet', mzGeneral: 'Overall', mzYtd: 'Year to date', mzThisMonth: 'This month (still open)', mzSales: 'Sales', mzGross: 'Profit',
     mzCashDisc: 'Payment discount', mzNet: 'Net', mzFormula: 'Profit = sales × {m}% (Eplus average) + payment discounts from companies (EST) − salaries − pharmacy expenses',
