@@ -386,8 +386,9 @@
     recentActs = {}; rows.forEach((a) => { recentActs[a.card_id] = a; });
   };
   // v10: an optional box for his own words; with text, the team gets exactly that (through the Eplus chat) instead of the standard reply
+  // owner 02/01/2027 22:40: OFF by default; the team hears about a decision only when he ticks it on that card
   const ackBox = (withText = true, bind) => {
-    const cb = h('input', { type: 'checkbox', checked: true });
+    const cb = h('input', { type: 'checkbox', checked: false });
     const tx = h('textarea', { class: 'teammsg' + (withText ? '' : ' hidden'), dir: 'auto', rows: '2', maxlength: '500', placeholder: t('teamMsg'), 'aria-label': t('teamMsg') });
     // v25: on a Decide card (bind given) the tick and the text are kept across redraws; elsewhere typing holds the redraw as before
     if (bind) { bind('ack', cb); bind('ackText', tx); } else tx.addEventListener('input', () => { view.dataset.dirty = '1'; });
